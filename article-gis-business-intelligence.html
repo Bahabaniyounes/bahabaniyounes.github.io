@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIS في ذكاء الأعمال: من المؤشرات المكانية إلى قرارات الموقع | بهاء الدين بني يونس</title>
+<meta name="description" content="دليل علمي لدمج نظم المعلومات الجغرافية في ذكاء الأعمال: المؤشرات المكانية Spatial KPIs، معمارية البيانات، تحليل النقاط الساخنة Gi*، مؤشر موران، نموذج Huff بمثال محسوب، الانحدار الموزون جغرافيًا GWR، كود Python، والأخطاء الشائعة.">
+<meta name="keywords" content="location intelligence, spatial business intelligence, Huff model, hot spot analysis, Getis-Ord Gi*, Moran&#x27;s I, GWR, site selection, ذكاء الموقع, ذكاء الأعمال المكاني">
+<link rel="canonical" href="https://bahabaniyounes.github.io/article-gis-business-intelligence.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><meta name="theme-color" content="#1C2023"><meta name="author" content="Baha Aldeen Bani Younes">
+<meta property="og:type" content="article"><meta property="og:title" content="GIS في ذكاء الأعمال: من المؤشرات المكانية إلى قرارات الموقع"><meta property="og:description" content="دليل علمي لدمج نظم المعلومات الجغرافية في ذكاء الأعمال: المؤشرات المكانية Spatial KPIs، معمارية البيانات، تحليل النقاط الساخنة Gi*، مؤشر موران، نموذج Huff بمثال محسوب، الانحدار الموزون جغرافيًا GWR، كود Python، والأخطاء الشائعة."><meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/riyadh-saudi-arabia-s-capital-and-largest-city-i-1280.webp">
+<meta property="article:published_time" content="2026-07-11"><meta property="article:modified_time" content="2026-11-24">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/article-gis-business-intelligence.html"><link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/article-gis-business-intelligence.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/article-gis-business-intelligence.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2E4C'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=5.0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "headline": "GIS في ذكاء الأعمال: من المؤشرات المكانية إلى قرارات الموقع", "inLanguage": "ar", "datePublished": "2026-07-11", "dateModified": "2026-11-24", "author": {"@type": "Person", "name": "Baha Aldeen Bani Younes", "url": "https://bahabaniyounes.github.io/"}, "image": "https://bahabaniyounes.github.io/assets/img/riyadh-saudi-arabia-s-capital-and-largest-city-i-1280.webp", "keywords": "location intelligence, spatial business intelligence, Huff model, hot spot analysis, Getis-Ord Gi*, Moran's I, GWR, site selection, ذكاء الموقع, ذكاء الأعمال المكاني", "citation": ["https://doi.org/10.2307/3144521", "https://doi.org/10.1111/j.1538-4632.1992.tb00261.x", "https://doi.org/10.2307/2332142"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما الفرق بين ذكاء الأعمال التقليدي وذكاء الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "ذكاء الأعمال التقليدي يحلل البيانات عبر الزمن والفئات، أما ذكاء الموقع فيضيف العلاقات المكانية: القرب والتجمع والتأثير المتبادل بين المواقع، وهي علاقات لا تظهر في الجداول والمخططات العادية."}}, {"@type": "Question", "name": "هل أحتاج برنامج GIS متخصصًا؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس دائمًا؛ يمكن البدء بـ PostGIS وPython ثم العرض في Power BI أو ArcGIS Dashboards أو Kepler.gl، لكن التحليل الإحصائي المكاني الجاد يحتاج أدوات متخصصة."}}, {"@type": "Question", "name": "ما أكبر خطأ في التحليل المكاني للأعمال؟", "acceptedAnswer": {"@type": "Answer", "text": "تجاهل مشكلة الوحدة المساحية القابلة للتعديل MAUP، أي أن النتائج تتغير بتغيير حدود المناطق أو حجمها، ولذلك يجب اختبار النتائج على أكثر من مستوى تجميع."}}]}]}</script>
+<!--seo-v1-->
+<meta property="og:url" content="https://bahabaniyounes.github.io/article-gis-business-intelligence.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="بهاء الدين بني يونس — GeoAI Lab">
+<meta property="og:image:alt" content="GIS في ذكاء الأعمال: من المؤشرات المكانية إلى قرارات الموقع">
+<meta name="twitter:title" content="GIS في ذكاء الأعمال: من المؤشرات المكانية إلى قرارات الموقع">
+<meta name="twitter:description" content="دليل علمي لدمج نظم المعلومات الجغرافية في ذكاء الأعمال: المؤشرات المكانية Spatial KPIs، معمارية البيانات، تحليل النقاط الساخنة Gi*، مؤشر موران، نموذج Huff بمثال محسوب، الانحدار الموزون جغرافيًا GWR، كود Python، والأخطاء الشائعة.">
+<meta name="twitter:image" content="https://bahabaniyounes.github.io/assets/img/riyadh-saudi-arabia-s-capital-and-largest-city-i-1280.webp">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bahabaniyounes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "المقالات العلمية", "item": "https://bahabaniyounes.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "GIS في ذكاء الأعمال: من المؤشرات المكانية إلى قرارات الموقع", "item": "https://bahabaniyounes.github.io/article-gis-business-intelligence.html"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+<div class="progress"><i></i></div>
+<header class="hdr on-dark">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html" class="on">المقالات</a><div class="nav-dd"><button type="button" class="nav-dt" aria-expanded="false" aria-controls="dd-k">المعرفة</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">المراجع</span><a href="research.html"><b>قاعدة الأبحاث</b><small>أكثر من 100 دراسة محكّمة بملخصات عربية</small></a><a href="arcgis-tools.html"><b>موسوعة ArcGIS Pro</b><small>77 أداة بالمعاملات وكود ArcPy</small></a><a href="geoai.html"><b>مركز GeoAI</b><small>الخوارزميات والنماذج الأساسية</small></a><a href="glossary.html"><b>مسرد المصطلحات</b><small>عربي – إنجليزي</small></a><a href="data-sources.html"><b>دليل مصادر البيانات المجانية</b><small>USGS وOSM وبوابات السعودية والأردن</small></a><a href="library.html"><b>المكتبة</b><small>الكتب والمراجع والمواقع التعليمية</small></a></div><div class="dd-col"><span class="dd-h">تعلّم وأدوات</span><a href="learn.html"><b>مسارات التعلّم</b><small>من المبتدئ إلى المتقدم</small></a><a href="tools.html"><b>الأدوات التفاعلية</b><small>حاسبة AHP وأدوات تحسب فعليًا</small></a><a href="coordinates.html"><b>محوّل الإحداثيات</b><small>UTM وDMS والمسافة ومقياس الرسم</small></a><a href="courses.html"><b>المواد الجامعية</b><small>موضوعات كل مادة ومراجعها</small></a><a href="software.html"><b>دليل البرمجيات</b><small>برامج GIS والصور والليدار وبايثون</small></a><a href="maps.html"><b>الخرائط التفاعلية</b><small>مقارنات قبل وبعد من الأرشيف</small></a><a href="resources.html"><b>مكتبة الموارد</b><small>سكربتات جاهزة والسيرة الذاتية</small></a><a href="researchers.html"><b>للباحثين وطلاب الدراسات العليا</b><small>إرشاد منهجي بنزاهة أكاديمية</small></a></div></div></div><a href="about.html">عني</a><a href="en/article-gis-business-intelligence.html" lang="en" hreflang="en" class="lang-sw">EN</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع الليلي"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">ابدأ مشروعك</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="ahero">
+  <div class="ahero-bg"><img src="assets/img/riyadh-saudi-arabia-s-capital-and-largest-city-i-1600.webp" alt="مدينة الرياض من محطة الفضاء الدولية — شبكة الطرق والنسيج العمراني"></div><div class="img-credit ltr">Riyadh from the ISS (iss072e445326) — NASA Johnson Space Center · <a href="credits.html">Public domain</a></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="blog.html">المقالات</a><span>/</span><span>ذكاء الموقع والأعمال</span></div>
+    <span class="cat-pill">GIS × Business Intelligence</span>
+    <h1>GIS في ذكاء الأعمال: من المؤشرات المكانية إلى قرارات الموقع</h1>
+    <p class="dek">لوحات ذكاء الأعمال التقليدية تجيب عن «كم؟» و«متى؟»، لكن أهم قرارات التوسع والتسعير والتوزيع تبدأ بسؤال «أين؟». دليل يبني معمارية ذكاء موقع متكاملة، ويشرح أدوات التحليل المكاني الإحصائي بأمثلة محسوبة، ويحذّر من الأخطاء التي تقود لقرارات مكلفة.</p>
+    <div class="ameta"><span class="au"><span class="av">BB</span>بهاء الدين بني يونس</span><span><svg class="ic ic-sm"><use href="#i-cal"/></svg>نُشر 11 يوليو 2026 · حُدّث 24 نوفمبر 2026</span><span><svg class="ic ic-sm"><use href="#i-clock"/></svg>16 دقيقة قراءة</span><span><svg class="ic ic-sm"><use href="#i-book"/></svg>9 مرجعًا محكّمًا</span></div>
+  </div>
+</section>
+
+<div class="alayout">
+  <aside class="aside"><div class="toc-t">محتوى المقال</div><ol class="toc" data-toc></ol></aside>
+  <article class="prose">
+    <div class="toc-m"><details><summary>محتوى المقال</summary><ol class="toc" data-toc></ol></details></div>
+
+    <div class="tldr">
+      <h4><svg class="ic ic-sm"><use href="#i-check"/></svg> الخلاصة في 60 ثانية</h4>
+      <ul>
+        <li>ذكاء الموقع يضيف إلى BI ما لا تظهره الجداول: <strong>القرب، والتجمع، والتنافس المكاني</strong>.</li>
+        <li>ابدأ بـ <strong>مؤشرات أداء مكانية</strong> (المبيعات للفرد، الاختراق السوقي، التغطية الزمنية) لا بخرائط جميلة فقط.</li>
+        <li>تحليل <strong>Gi*</strong> يفرّق بين التجمع الحقيقي والصدفة إحصائيًا، و<strong>Huff</strong> يقدّر احتمال اختيار العميل لكل فرع.</li>
+        <li><strong>GWR</strong> يكشف أن محركات الأداء تختلف من حي لآخر — ما ينجح في شمال المدينة قد يفشل في جنوبها.</li>
+        <li>احذر <strong>MAUP</strong> وأخطاء الترميز الجغرافي، والتزم بأنظمة حماية البيانات الشخصية.</li>
+      </ul>
+    </div>
+
+    <p class="lead">تخيّل سلسلة متاجر تملك عشرين فرعًا، ولوحة تحكم تُظهر أن فرعين يحققان نصف المبيعات. التقرير التقليدي يتوقف هنا. ذكاء الموقع يسأل: هل السبب كثافة السكان حولهما؟ أم غياب المنافسين؟ أم سهولة الوصول من الطرق الرئيسية؟ وأين يقع الموقع الذي يحمل الخصائص نفسها ولم نفتتح فيه بعد؟</p>
+    <p>دمج GIS مع ذكاء الأعمال (BI) أصبح من أسرع مجالات GeoAI نموًا في الصناعة<sup><a href="#r9">[9]</a></sup>. في هذا الدليل نبني إطارًا عمليًا متكاملًا ونفهم أدواته الإحصائية بعمق.</p>
+
+    <h2 id="why"><span class="num">01</span>لماذا يحتاج ذكاء الأعمال إلى بُعد مكاني؟</h2>
+    <p>قانون توبلر الأول في الجغرافيا: «كل شيء مرتبط بكل شيء، لكن الأشياء القريبة أكثر ارتباطًا». في الأعمال، هذا يعني أن أداء الفرع يتأثر بما حوله: السكان ودخلهم، والمنافسين، والمكمّلات (مثل المدارس قرب المكتبات)، وشبكة الطرق. هذه العلاقات <strong>مكانية بطبيعتها</strong> ولا تلتقطها النماذج التي تعامل كل فرع كسجل مستقل.</p>
+    <div class="compare">
+      <div class="cmp"><h5>BI تقليدي</h5><p>المبيعات حسب الشهر والفئة والفرع — «ماذا حدث؟».</p></div>
+      <div class="cmp"><h5>BI مكاني</h5><p>المبيعات لكل نسمة ضمن 10 دقائق قيادة — «لماذا هنا؟».</p></div>
+      <div class="cmp"><h5>ذكاء موقع تنبؤي</h5><p>المبيعات المتوقعة لموقع مرشح جديد — «أين بعد ذلك؟».</p></div>
+    </div>
+
+    <h2 id="kpis"><span class="num">02</span>بناء المؤشرات المكانية (Spatial KPIs)</h2>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>المؤشر</th><th>الصيغة</th><th>ما يكشفه</th></tr></thead>
+      <tbody>
+        <tr><td><b>سكان منطقة الخدمة</b></td><td>مجموع السكان ضمن زمن قيادة t (Isochrone)</td><td>حجم السوق المحتمل الحقيقي لا الدائري</td></tr>
+        <tr><td><b>المبيعات للفرد</b></td><td class="num">Sales ÷ Catchment population</td><td>الأداء معدّلًا بحجم السوق</td></tr>
+        <tr><td><b>الاختراق السوقي</b></td><td class="num">Customers ÷ Households</td><td>الفرص غير المستغلة داخل منطقة الخدمة</td></tr>
+        <tr><td><b>كثافة المنافسة</b></td><td>عدد المنافسين ÷ المساحة أو السكان</td><td>التشبع السوقي</td></tr>
+        <tr><td><b>نسبة التغطية</b></td><td>% السكان ضمن 15 دقيقة من أقرب فرع</td><td>فجوات الشبكة ومواقع التوسع</td></tr>
+        <tr><td><b>تداخل مناطق الخدمة</b></td><td>المساحة المشتركة بين فرعين ÷ مساحة أحدهما</td><td>الافتراس الذاتي (Cannibalization)</td></tr>
+      </tbody></table></div>
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>زمن القيادة لا الدائرة</b>النطاق الدائري (Buffer) بنصف قطر 3 كم يتجاهل الطرق السريعة والجسور والحواجز. استخدم مناطق الزمن المتساوي (Isochrones) المحسوبة على شبكة الطرق الفعلية، وخاصة في المدن الممتدة كالرياض حيث تعتمد الحركة على السيارة.</div></div>
+
+    <h2 id="architecture"><span class="num">03</span>المعمارية: من قاعدة البيانات إلى القرار</h2>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 960 360" role="img" aria-label="معمارية ذكاء الموقع">
+          <defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--ink-faint)"/></marker></defs>
+          <text x="105" y="30" text-anchor="middle" class="tf" font-size="12" font-weight="700">مصادر البيانات</text>
+          <g font-size="12.5">
+            <rect x="20" y="44" width="170" height="40" rx="10" class="bg"/><text x="105" y="69" text-anchor="middle" class="t">ERP · CRM · POS</text>
+            <rect x="20" y="94" width="170" height="40" rx="10" class="bg"/><text x="105" y="119" text-anchor="middle" class="t">بيانات سكانية</text>
+            <rect x="20" y="144" width="170" height="40" rx="10" class="bg"/><text x="105" y="169" text-anchor="middle" class="t">نقاط الاهتمام POI</text>
+            <rect x="20" y="194" width="170" height="40" rx="10" class="bg"/><text x="105" y="219" text-anchor="middle" class="t">شبكة الطرق</text>
+            <rect x="20" y="244" width="170" height="40" rx="10" class="bg"/><text x="105" y="269" text-anchor="middle" class="t">صور فضائية</text>
+            <rect x="20" y="294" width="170" height="40" rx="10" class="bg"/><text x="105" y="319" text-anchor="middle" class="t">بيانات التنقل</text>
+          </g>
+          <g stroke="var(--ink-faint)" stroke-width="1.3" fill="none"><path d="M192 64 C 230 64 230 190 262 190"/><path d="M192 114 C 230 114 230 190 262 190"/><path d="M192 164 C 230 164 230 190 262 190"/><path d="M192 214 C 230 214 230 190 262 190"/><path d="M192 264 C 230 264 230 190 262 190"/><path d="M192 314 C 230 314 230 190 262 190" marker-end="url(#ar8)"/></g>
+          <rect x="266" y="140" width="150" height="100" rx="14" class="sf" stroke="var(--line)"/><text x="341" y="178" text-anchor="middle" class="t" font-size="14" font-weight="700">ETL + ترميز</text><text x="341" y="200" text-anchor="middle" class="ts" font-size="12">Geocoding · QA</text><text x="341" y="220" text-anchor="middle" class="tf mono" font-size="11">Python / FME</text>
+          <path d="M418 190h30" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar8)"/>
+          <g><ellipse cx="520" cy="150" rx="66" ry="14" class="fn"/><rect x="454" y="150" width="132" height="80" class="fn"/><ellipse cx="520" cy="230" rx="66" ry="14" class="fn"/><ellipse cx="520" cy="150" rx="66" ry="14" fill="none" stroke="rgba(255,255,255,.3)"/>
+            <text x="520" y="190" text-anchor="middle" class="tw" font-size="14" font-weight="700">قاعدة مكانية</text><text x="520" y="212" text-anchor="middle" class="tw mono" font-size="11" opacity=".85">PostGIS</text></g>
+          <path d="M590 190h30" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar8)"/>
+          <rect x="624" y="70" width="150" height="240" rx="14" class="ft" opacity=".12"/><rect x="624" y="70" width="150" height="240" rx="14" fill="none" class="sT"/>
+          <text x="699" y="98" text-anchor="middle" class="t" font-size="14" font-weight="700">التحليل</text>
+          <g font-size="12" class="ts"><text x="699" y="132" text-anchor="middle">Hot spots (Gi*)</text><text x="699" y="160" text-anchor="middle">Moran's I</text><text x="699" y="188" text-anchor="middle">Huff model</text><text x="699" y="216" text-anchor="middle">GWR</text><text x="699" y="244" text-anchor="middle">Isochrones</text><text x="699" y="272" text-anchor="middle">ML forecasting</text></g>
+          <path d="M778 190h30" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar8)"/>
+          <rect x="812" y="110" width="130" height="80" rx="14" class="fg" opacity=".16"/><rect x="812" y="110" width="130" height="80" rx="14" fill="none" class="sG"/><text x="877" y="146" text-anchor="middle" class="t" font-size="14" font-weight="700">لوحات تفاعلية</text><text x="877" y="168" text-anchor="middle" class="tf" font-size="11">Dashboards</text>
+          <path d="M877 192v34" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar8)"/>
+          <rect x="812" y="230" width="130" height="60" rx="14" class="fr"/><text x="877" y="266" text-anchor="middle" class="tw" font-size="14" font-weight="700">القرار</text>
+        </svg>
+      </div>
+      <figcaption><b>شكل 1</b><span>معمارية مرجعية لذكاء الموقع: بيانات المؤسسة تُدمج مع بيانات مكانية خارجية، وتُرمَّز جغرافيًا وتُخزّن في قاعدة مكانية، ثم تُحلّل إحصائيًا وتُعرض في لوحات تدعم قرارًا محددًا.</span></figcaption>
+    </figure>
+
+    <h2 id="hotspots"><span class="num">04</span>التجمع الحقيقي أم الصدفة؟ Moran's I وGi*</h2>
+    <p>رؤية تجمع للعملاء أو الشكاوى على الخريطة لا يعني أنه تجمع ذو دلالة. <strong>مؤشر موران العام</strong><sup><a href="#r4">[4]</a></sup> يختبر وجود ارتباط ذاتي مكاني على مستوى المنطقة كلها:</p>
+    <div class="formula"><span class="lbl">Global Moran's I</span>
+      <div class="eq">I = <span class="frac"><span>n</span><span>W</span></span> · <span class="frac"><span>Σ<sub>i</sub> Σ<sub>j</sub> w<sub>ij</sub> (x<sub>i</sub> − x̄)(x<sub>j</sub> − x̄)</span><span>Σ<sub>i</sub> (x<sub>i</sub> − x̄)<sup>2</sup></span></span></div>
+      <div class="where"><code>wᵢⱼ</code> وزن الجوار بين المنطقتين i وj، و<code>W</code> مجموع الأوزان. القيم الموجبة = تجمع (القيم المتشابهة متجاورة)، والسالبة = تشتت، والقريبة من القيمة المتوقعة <code>−1/(n−1)</code> = عشوائية.</div>
+    </div>
+    <p>أما لتحديد <em>أين</em> تقع البؤر، فنستخدم إحصاء <strong>Getis-Ord Gi*</strong><sup><a href="#r2">[2]</a></sup><sup><a href="#r3">[3]</a></sup> الذي يعطي لكل منطقة درجة z: قيمة موجبة كبيرة = بؤرة ساخنة (قيم عالية محاطة بقيم عالية)، وسالبة كبيرة = بؤرة باردة.</p>
+    <div class="formula"><span class="lbl">Getis-Ord Gi*</span>
+      <div class="eq">G<sub>i</sub><sup>*</sup> = <span class="frac"><span>Σ<sub>j</sub> w<sub>ij</sub> x<sub>j</sub> − X̄ Σ<sub>j</sub> w<sub>ij</sub></span><span>S · √[ (n Σ<sub>j</sub> w<sub>ij</sub><sup>2</sup> − (Σ<sub>j</sub> w<sub>ij</sub>)<sup>2</sup>) / (n − 1) ]</span></span></div>
+      <div class="where">النتيجة درجة z مباشرة: |z| &gt; 1.96 تعني دلالة عند 95%، و|z| &gt; 2.58 عند 99%. مع اختبارات متعددة لآلاف المناطق، طبّق تصحيح FDR لتجنب البؤر الزائفة.</div>
+    </div>
+
+    <h2 id="huff"><span class="num">05</span>نموذج Huff: أين سيتسوق العميل؟</h2>
+    <p>نموذج Huff (1963)<sup><a href="#r1">[1]</a></sup> من أقدم نماذج ذكاء الموقع وأكثرها استخدامًا حتى اليوم. يفترض أن احتمال توجه عميل من المنطقة i إلى المتجر j يتناسب طرديًا مع جاذبية المتجر (كالمساحة) وعكسيًا مع المسافة أو الزمن مرفوعًا لأس:</p>
+    <div class="formula"><span class="lbl">Huff 1963</span>
+      <div class="eq">P<sub>ij</sub> = <span class="frac"><span>S<sub>j</sub><sup>α</sup> / T<sub>ij</sub><sup>β</sup></span><span>Σ<sub>k</sub> S<sub>k</sub><sup>α</sup> / T<sub>ik</sub><sup>β</sup></span></span></div>
+      <div class="where"><code>S</code> جاذبية المتجر (مساحة، تنوع، تقييم)، <code>T</code> زمن الوصول، <code>α</code> حساسية العميل للجاذبية، <code>β</code> مقاومة المسافة (عادة بين 1 و3 وتُعاير من بيانات فعلية).</div>
+    </div>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 340" role="img" aria-label="مثال محسوب لنموذج Huff">
+          <circle cx="300" cy="180" r="130" class="ft" opacity=".05"/>
+          <g stroke-width="5" stroke-linecap="round"><path d="M300 180 L170 80" class="sT" opacity=".9"/><path d="M300 180 L420 110" class="sT" opacity=".7"/><path d="M300 180 L470 300" class="sT" opacity=".35" stroke-dasharray="2 0"/></g>
+          <circle cx="300" cy="180" r="16" class="fn"/><text x="300" y="185" text-anchor="middle" class="tw" font-size="12" font-weight="700">i</text>
+          <text x="300" y="220" text-anchor="middle" class="t" font-size="12.5" font-weight="700">حي سكني</text>
+          <g><rect x="140" y="52" width="60" height="44" rx="8" class="fg"/><text x="170" y="80" text-anchor="middle" class="tw" font-weight="700" font-size="14">A</text><text x="170" y="36" text-anchor="middle" class="ts mono" font-size="11.5">2000 m² · 5 min</text></g>
+          <g><rect x="398" y="88" width="44" height="40" rx="8" class="fg" opacity=".85"/><text x="420" y="114" text-anchor="middle" class="tw" font-weight="700" font-size="14">B</text><text x="420" y="76" text-anchor="middle" class="ts mono" font-size="11.5">1000 m² · 4 min</text></g>
+          <g><rect x="435" y="280" width="70" height="50" rx="8" class="fg" opacity=".7"/><text x="470" y="311" text-anchor="middle" class="tw" font-weight="700" font-size="14">C</text><text x="470" y="270" text-anchor="end" dx="-40" class="ts mono" font-size="11.5">4000 m² · 12 min</text></g>
+          <g class="ft mono" font-size="14" font-weight="700"><text x="222" y="122">47.0%</text><text x="352" y="134">36.7%</text><text x="395" y="250">16.3%</text></g>
+          <g font-size="12.5"><rect x="580" y="40" width="300" height="270" rx="14" class="bg"/>
+            <text x="730" y="68" text-anchor="middle" class="t" font-weight="700">الحساب (α = 1، β = 2)</text>
+            <text x="600" y="102" class="ts mono" font-size="12">A: 2000 / 5² = 80.0</text>
+            <text x="600" y="128" class="ts mono" font-size="12">B: 1000 / 4² = 62.5</text>
+            <text x="600" y="154" class="ts mono" font-size="12">C: 4000 / 12² = 27.8</text>
+            <line x1="600" y1="168" x2="860" y2="168" class="st"/>
+            <text x="600" y="192" class="t mono" font-size="12">Σ = 170.3</text>
+            <text x="600" y="222" class="ft mono" font-size="12" font-weight="700">P(A)=0.470 P(B)=0.367</text>
+            <text x="600" y="246" class="ft mono" font-size="12" font-weight="700">P(C)=0.163</text>
+            <text x="730" y="286" text-anchor="middle" class="tf" font-size="11.5">أكبر متجر يخسر بسبب بعده</text></g>
+        </svg>
+      </div>
+      <figcaption><b>شكل 2</b><span>مثال محسوب: رغم أن المتجر C الأكبر مساحة بفارق كبير، فإن بعده (12 دقيقة) مع β = 2 يخفض حصته إلى 16.3%، بينما يستحوذ A الأقرب نسبيًا والمتوسط الحجم على 47%. بضرب هذه الاحتمالات في إنفاق سكان كل حي ثم الجمع، نحصل على المبيعات المتوقعة لكل فرع.</span></figcaption>
+    </figure>
+
+    <h2 id="gwr"><span class="num">06</span>الانحدار الموزون جغرافيًا (GWR)</h2>
+    <p>الانحدار العادي يفترض أن أثر كل متغير ثابت في كل مكان: مثلًا أن كل ألف نسمة إضافية ترفع المبيعات بالمقدار نفسه في كل الأحياء. GWR<sup><a href="#r5">[5]</a></sup> يرفع هذا الافتراض بتقدير معاملات محلية لكل موقع:</p>
+    <div class="formula"><span class="lbl">GWR</span>
+      <div class="eq">y<sub>i</sub> = β<sub>0</sub>(u<sub>i</sub>, v<sub>i</sub>) + Σ<sub>k</sub> β<sub>k</sub>(u<sub>i</sub>, v<sub>i</sub>) · x<sub>ik</sub> + ε<sub>i</sub></div>
+      <div class="where"><code>(uᵢ, vᵢ)</code> إحداثيات الموقع i. تُقدّر المعاملات بأوزان تتناقص مع المسافة (نواة غاوسية أو Bi-square) ويُختار عرض النطاق بمعيار AICc. خرائط المعاملات المحلية هي القيمة الحقيقية: تُظهر أين يكون الدخل محركًا قويًا للمبيعات وأين لا يكون.</div>
+    </div>
+    <p>هذا النهج طُبّق حديثًا في اختيار مواقع التجزئة بدمجه مع تحليل المكونات الرئيسية ومقاييس الارتباط الذاتي المكاني<sup><a href="#r7">[7]</a></sup>، وهو شائع كذلك في <strong>التقييم العقاري</strong> بنماذج الأسعار الهيدونية المكانية، حيث تختلف قيمة «متر إضافي» أو «القرب من محطة» بين حي وآخر.</p>
+
+    <h2 id="cases"><span class="num">07</span>حالات تطبيقية</h2>
+    <div class="compare">
+      <div class="cmp"><h5>التجزئة والمطاعم</h5><p>تقدير المبيعات المتوقعة لمواقع مرشحة بنموذج Huff المعاير + بيانات سكانية، وترتيبها قبل التفاوض على الإيجار.</p></div>
+      <div class="cmp"><h5>البنوك والاتصالات</h5><p>تحسين شبكة الفروع والصرافات: دمج الفروع المتداخلة وسد فجوات التغطية الزمنية.</p></div>
+      <div class="cmp"><h5>التقييم العقاري</h5><p>نماذج أسعار مكانية (GWR) تفسّر تباين القيم بين الأحياء وتدعم التقييم الشامل.</p></div>
+      <div class="cmp"><h5>اللوجستيات</h5><p>اختيار مواقع المستودعات بتقليل زمن التوصيل الموزون بالطلب (Location-allocation).</p></div>
+    </div>
+
+    <h2 id="code"><span class="num">08</span>الكود: Moran's I وGi* وHuff في Python</h2>
+    <div class="code"><div class="code-h"><span>location_intelligence.py</span><button type="button">Copy</button></div><pre><span class="k">import</span> geopandas <span class="k">as</span> gpd, numpy <span class="k">as</span> np
+<span class="k">from</span> libpysal.weights <span class="k">import</span> Queen
+<span class="k">from</span> esda.moran <span class="k">import</span> Moran
+<span class="k">from</span> esda.getisord <span class="k">import</span> G_Local
+
+zones = gpd.read_file(<span class="s">"districts.gpkg"</span>)                  <span class="c"># polygons with 'sales' and 'pop'</span>
+zones[<span class="s">"spc"</span>] = zones.sales / zones["pop"]               <span class="c"># sales per capita (spatial KPI)</span>
+
+w = Queen.from_dataframe(zones); w.transform = <span class="s">"r"</span>
+mi = Moran(zones.spc, w, permutations=<span class="n">999</span>)
+print(<span class="f">f</span><span class="s">"Moran's I = {mi.I:.3f}, pseudo p = {mi.p_sim:.3f}"</span>)
+
+gi = G_Local(zones.spc, w, star=<span class="k">True</span>, permutations=<span class="n">999</span>)
+zones[<span class="s">"gi_z"</span>] = gi.Zs
+zones[<span class="s">"hotspot"</span>] = np.select([(gi.Zs &gt; <span class="n">1.96</span>) &amp; (gi.p_sim &lt; <span class="n">.05</span>), (gi.Zs &lt; -<span class="n">1.96</span>) &amp; (gi.p_sim &lt; <span class="n">.05</span>)],
+                             [<span class="s">"hot"</span>, <span class="s">"cold"</span>], default=<span class="s">"ns"</span>)
+
+<span class="c"># Huff model: probabilities from a travel-time matrix T (zones x stores)</span>
+<span class="k">def</span> <span class="f">huff</span>(S, T, alpha=<span class="n">1.0</span>, beta=<span class="n">2.0</span>):
+    U = (S ** alpha)[<span class="k">None</span>, :] / (T ** beta)                <span class="c"># utility</span>
+    <span class="k">return</span> U / U.sum(axis=<span class="n">1</span>, keepdims=<span class="k">True</span>)
+
+S = np.array([<span class="n">2000</span>, <span class="n">1000</span>, <span class="n">4000</span>])                       <span class="c"># store size (m²)</span>
+T = np.array([[<span class="n">5</span>, <span class="n">4</span>, <span class="n">12</span>]])                              <span class="c"># minutes from one zone</span>
+print(huff(S, T).round(<span class="n">3</span>))                               <span class="c"># [[0.47  0.367 0.163]]</span></pre></div>
+
+    <h2 id="pitfalls"><span class="num">09</span>أخطاء شائعة يجب تجنبها</h2>
+    <div class="call warn"><div class="ci"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>مشكلة الوحدة المساحية القابلة للتعديل (MAUP)</b>النتائج الإحصائية تتغير بتغيير حدود المناطق أو مستوى التجميع (أحياء مقابل شبكة سداسية مقابل بلديات)<sup><a href="#r6">[6]</a></sup>. اختبر النتائج على أكثر من مستوى، واستخدم شبكات منتظمة (مثل H3) عند الإمكان.</div></div>
+    <ul>
+      <li><strong>المغالطة البيئية:</strong> خصائص الحي لا تنطبق بالضرورة على كل فرد فيه.</li>
+      <li><strong>دقة الترميز الجغرافي:</strong> عناوين غير موحدة قد تضع العميل في حي خاطئ؛ قِس نسبة المطابقة ودقتها قبل التحليل. في السعودية، استخدام العنوان الوطني يحسّن الدقة كثيرًا.</li>
+      <li><strong>بيانات سكانية قديمة:</strong> المدن سريعة النمو تتغير خلال سنوات قليلة؛ حدّث الطبقات بصور الأقمار الصناعية ومنتجات مثل WorldPop.</li>
+      <li><strong>الخصوصية والامتثال:</strong> بيانات مواقع العملاء بيانات شخصية؛ التزم بأنظمة حماية البيانات المعمول بها (كنظام حماية البيانات الشخصية في السعودية)، وجمّع البيانات قبل العرض.</li>
+      <li><strong>الخلط بين الارتباط والسببية:</strong> بؤرة ساخنة للمبيعات قرب مدرسة لا تعني أن المدرسة هي السبب.</li>
+    </ul>
+
+    <h2 id="research"><span class="num">10</span>الاتجاهات البحثية الحديثة</h2>
+    <p>مراجعة منهجية نُشرت في 2026 لـ 189 دراسة عن اختيار المواقع وجدت تحولًا واضحًا من نماذج القرار متعدد المعايير الكلاسيكية إلى <strong>أطر هجينة تدمج MCDM مع تعلم الآلة</strong>، تجمع بين الشفافية التي يحتاجها أصحاب القرار والقدرة التنبؤية، مع تحديات قائمة أبرزها غياب البيانات المعيارية وصعوبة التحقق عبر المجالات<sup><a href="#r8">[8]</a></sup>. ولمن يريد تطبيقًا مباشرًا لاختيار المواقع بالتحليل متعدد المعايير، راجع <a href="article-gis-renewable-energy-site-selection.html">دليل اختيار مواقع الطاقة بـ AHP</a>.</p>
+
+    <h2 id="faq"><span class="num">11</span>أسئلة شائعة</h2>
+    <div class="faq">
+      <details><summary>ما الفرق بين ذكاء الأعمال التقليدي وذكاء الموقع؟</summary><p>ذكاء الأعمال التقليدي يحلل البيانات عبر الزمن والفئات، أما ذكاء الموقع فيضيف العلاقات المكانية: القرب والتجمع والتأثير المتبادل بين المواقع، وهي علاقات لا تظهر في الجداول والمخططات العادية.</p></details>
+      <details><summary>هل أحتاج برنامج GIS متخصصًا؟</summary><p>ليس دائمًا؛ يمكن البدء بـ PostGIS وPython (GeoPandas وPySAL) ثم العرض في Power BI أو ArcGIS Dashboards أو Kepler.gl، لكن التحليل الإحصائي المكاني الجاد يحتاج فهمًا للأدوات المتخصصة.</p></details>
+      <details><summary>ما أكبر خطأ في التحليل المكاني للأعمال؟</summary><p>تجاهل مشكلة MAUP، أي أن النتائج تتغير بتغيير حدود المناطق أو حجمها، ولذلك يجب اختبار النتائج على أكثر من مستوى تجميع.</p></details>
+      <details><summary>كيف أعاير معامل β في نموذج Huff؟</summary><p>باستخدام بيانات فعلية لأماكن سكن العملاء (من بطاقات الولاء مثلًا)، ثم البحث عن قيم α وβ التي تجعل الحصص المتوقعة أقرب ما يمكن إلى الحصص الفعلية (بالمربعات الصغرى أو الإمكان الأعظم).</p></details>
+    </div>
+
+    <h2 id="refs"><span class="num">12</span>المراجع</h2>
+    <ol class="refs">
+      <li id="r1">Huff, D. L. (1963). A probabilistic analysis of shopping center trade areas. <i>Land Economics</i>, 39(1), 81–90. <a href="https://doi.org/10.2307/3144521" target="_blank" rel="noopener">doi:10.2307/3144521</a></li>
+      <li id="r2">Getis, A., &amp; Ord, J. K. (1992). The analysis of spatial association by use of distance statistics. <i>Geographical Analysis</i>, 24(3), 189–206. <a href="https://doi.org/10.1111/j.1538-4632.1992.tb00261.x" target="_blank" rel="noopener">doi:10.1111/j.1538-4632.1992.tb00261.x</a></li>
+      <li id="r3">Ord, J. K., &amp; Getis, A. (1995). Local spatial autocorrelation statistics: distributional issues and an application. <i>Geographical Analysis</i>, 27(4), 286–306. <a href="https://doi.org/10.1111/j.1538-4632.1995.tb00912.x" target="_blank" rel="noopener">doi:10.1111/j.1538-4632.1995.tb00912.x</a></li>
+      <li id="r4">Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. <i>Biometrika</i>, 37(1/2), 17–23. <a href="https://doi.org/10.2307/2332142" target="_blank" rel="noopener">doi:10.2307/2332142</a></li>
+      <li id="r5">Fotheringham, A. S., Brunsdon, C., &amp; Charlton, M. (2002). <i>Geographically Weighted Regression: The Analysis of Spatially Varying Relationships</i>. Wiley.</li>
+      <li id="r6">Openshaw, S. (1984). <i>The Modifiable Areal Unit Problem</i>. CATMOG 38. Norwich: Geo Books.</li>
+      <li id="r7">Chumakova, O., et al. (2025). Optimizing Retail Site Selection Using Geospatial Analytics. <i>International Journal of Science and Research</i>. <a href="https://consensus.app/papers/details/w:d6aae1d0-aa7e-49b5-9eb5-e1cf2cd1c486/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r8">Upadhyay, D., et al. (2026). Machine learning assisted multi-criteria decision-making approaches for site selection: A systematic review. <i>MethodsX</i>. <a href="https://consensus.app/papers/details/w:d1c70e53-fa40-4c8e-b63a-c011a35a9e75/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r9">Yehia, Z. (2024). Artificial Intelligence Geographic Information Systems — AI GIS. <i>International Journal of Advanced Engineering and Business Science</i>. <a href="https://consensus.app/papers/details/w:723bb145-7ccd-4c86-a441-5d0d90fbf71c/" target="_blank" rel="noopener">Link</a></li>
+    </ol>
+
+    <div class="cite">
+      <h4>استشهد بهذا المقال</h4>
+      <div class="txt" id="cite-txt">Bani Younes, B. (2026). GIS in business intelligence: from spatial KPIs to location decisions [in Arabic]. GeoAI Lab. https://bahabaniyounes.github.io/article-gis-business-intelligence.html</div>
+      <button class="mini" data-copy="#cite-txt" data-msg="تم نسخ الاستشهاد ✓"><svg class="ic ic-sm"><use href="#i-copy"/></svg>نسخ الاستشهاد</button>
+    </div>
+    <div class="author">
+      <div class="av">BB</div>
+      <div><h4>بهاء الدين بني يونس</h4><small>MEng · GIS, GeoAI &amp; Remote Sensing</small>
+        <p>أبني حلول ذكاء الموقع ولوحات التحكم المكانية، وأوظّف خبرتي في التقييم العقاري والتحليل الجيومكاني لدعم قرارات التوسع والاستثمار.</p>
+        <a href="index.html#contact" class="btn btn-p btn-sm">اطلب حل ذكاء موقع</a></div>
+    </div>
+  </article>
+  <aside class="aside aside-r">
+    <div class="box"><h6>شارك المقال</h6><div class="share">
+      <button data-share aria-label="مشاركة"><svg class="ic ic-sm"><use href="#i-share"/></svg></button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahabaniyounes.github.io%2Farticle-gis-business-intelligence.html" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a>
+      <button data-copy="url" data-msg="تم نسخ الرابط ✓" aria-label="نسخ الرابط"><svg class="ic ic-sm"><use href="#i-link"/></svg></button>
+      <button data-print aria-label="طباعة"><svg class="ic ic-sm"><use href="#i-print"/></svg></button></div></div>
+    <div class="box"><h6>بطاقة المنهجية</h6><div class="kf"><div><span>قاعدة البيانات</span><b>PostGIS</b></div><div><span>الإحصاء المكاني</span><b>Gi* · Moran&#x27;s I</b></div><div><span>نموذج الجذب</span><b>Huff</b></div><div><span>الانحدار</span><b>GWR</b></div><div><span>الأدوات</span><b>GeoPandas · PySAL</b></div><div><span>العرض</span><b>Dashboards</b></div></div></div>
+    <div class="box"><h6>في قاعدة الأبحاث</h6><a href="research.html" class="link-arrow" style="font-size:13px">دراسات ذكاء الموقع واختيار المواقع <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+  </aside>
+</div>
+
+<section class="rel">
+  <div class="wrap">
+    <div class="split"><div class="sh" style="margin:0"><div class="eyebrow">تابع القراءة</div><h2 style="font-size:28px">مقالات ذات صلة</h2></div><a href="blog.html" class="btn btn-g btn-sm">كل المقالات</a></div>
+    <div class="cards"><a class="card" href="article-gis-renewable-energy-site-selection.html"><div class="card-img"><img src="assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--960.webp" alt="مجمّع بنبان للطاقة الشمسية في صحراء مصر كما يظهر في صور Sentinel-2" loading="lazy" decoding="async"><span class="card-cat">الطاقة المتجددة</span></div><div class="card-b"><h3>اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-sentinel2-urban-change.html"><div class="card-img"><img src="assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="مدينة الرياض كما يلتقطها القمر الصناعي Sentinel-2 — برنامج كوبرنيكوس" loading="lazy" decoding="async"><span class="card-cat">التغير العمراني</span></div><div class="card-b"><h3>رصد التوسع العمراني بصور Sentinel-2</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-svm-land-use-change.html"><div class="card-img"><img src="assets/img/agriculture-in-saudi-arabia-esa344584-960.webp" alt="حقول الري المحوري الدائرية في المملكة العربية السعودية من صور الأقمار الصناعية — مثال كلاسيكي لتصنيف الغطاء الأرضي" loading="lazy" decoding="async"><span class="card-cat">تصنيف الغطاء الأرضي</span></div><div class="card-b"><h3>تصنيف استخدامات الأراضي بخوارزمية SVM</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a></div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab</small></span></a><p>منصة علمية ومهنية في نظم المعلومات الجغرافية والاستشعار عن بعد والذكاء الاصطناعي.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="البريد"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>المعرفة</h5><a href="research.html">قاعدة الأبحاث</a><a href="arcgis-tools.html">موسوعة ArcGIS Pro</a><a href="geoai.html">مركز GeoAI</a><a href="glossary.html">مسرد المصطلحات</a><a href="learn.html">مسارات التعلّم</a><a href="tools.html">الأدوات التفاعلية</a><a href="coordinates.html">محوّل الإحداثيات</a><a href="data-sources.html">مصادر البيانات</a><a href="library.html">المكتبة</a><a href="courses.html">المواد الجامعية</a><a href="software.html">البرمجيات</a><a href="maps.html">الخرائط التفاعلية</a><a href="resources.html">مكتبة الموارد</a></div>
+      <div class="ftr-l"><h5>الموقع</h5><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html">المقالات</a><a href="about.html">عني</a><a href="quote.html">اطلب عرضًا</a><a href="researchers.html">للباحثين</a><a href="index.html#contact">تواصل</a><a href="assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>السيرة الذاتية (PDF)</a><a href="en/article-gis-business-intelligence.html" lang="en">English</a></div>
+      <div><h5>النشرة العلمية</h5><p style="margin:0 0 4px">ملخص شهري بأحدث الأبحاث والمقالات.</p><form class="nl"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" dir="ltr"><button type="submit">اشتراك</button></form></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> بهاء الدين بني يونس — جميع الحقوق محفوظة</span><span><a href="credits.html" style="text-decoration:underline">مصادر الصور وتراخيصها</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="العودة للأعلى"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="assets/js/config.js?v=5.0"></script>
+<script src="assets/js/site.js?v=5.0"></script>
+<script src="assets/js/site-content.js?v=5.0"></script>
+<script src="assets/js/integrations.js?v=5.0"></script>
+<script src="assets/js/assistant.js?v=5.0"></script>
+<script src="assets/js/search.js?v=5.0"></script>
+</body>
+</html>

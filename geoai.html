@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مركز GeoAI: الذكاء الاصطناعي الجيومكاني والنماذج الأساسية لرصد الأرض | GeoAI Lab</title>
+<meta name="description" content="دليل عربي متخصص في الذكاء الاصطناعي الجيومكاني: خوارزميات التعلم الآلي والعميق للصور الفضائية، النماذج الأساسية لرصد الأرض (Prithvi، Clay، DOFA، CROMA، AnySat، GeoRSCLIP، EO-DINO)، التضمينات، التكامل مع ArcGIS Pro وPython، ومستكشف تفاعلي للمؤشرات الطيفية وحاسبة لمصفوفة الالتباس.">
+<meta name="keywords" content="GeoAI, الذكاء الاصطناعي الجيومكاني, Earth Observation Foundation Models, Prithvi, Clay, DOFA, GeoRSCLIP, EO-DINO, U-Net, Vision Transformer, Random Forest GIS, NDVI EVI SAVI, مصفوفة الالتباس">
+<meta name="author" content="Baha Aldeen Bani Younes">
+<link rel="canonical" href="https://bahabaniyounes.github.io/geoai.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#1C2023">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="بهاء الدين بني يونس — GeoAI Lab">
+<meta property="og:title" content="مركز GeoAI: الذكاء الاصطناعي الجيومكاني والنماذج الأساسية لرصد الأرض | GeoAI Lab"><meta property="og:description" content="دليل عربي متخصص في الذكاء الاصطناعي الجيومكاني: خوارزميات التعلم الآلي والعميق للصور الفضائية، النماذج الأساسية لرصد الأرض (Prithvi، Clay، DOFA، CROMA، AnySat، GeoRSCLIP، EO-DINO)، التضمينات، التكامل مع ArcGIS Pro وPython، ومستكشف تفاعلي للمؤشرات الطيفية وحاسبة لمصفوفة الالتباس."><meta property="og:url" content="https://bahabaniyounes.github.io/geoai.html">
+<meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/dead-sea-satellite-2019-07-1280.webp"><meta property="og:image:alt" content="مركز GeoAI: الذكاء الاصطناعي الجيومكاني والنماذج الأساسية لرصد الأرض | GeoAI Lab">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="مركز GeoAI: الذكاء الاصطناعي الجيومكاني والنماذج الأساسية لرصد الأرض | GeoAI Lab"><meta name="twitter:description" content="دليل عربي متخصص في الذكاء الاصطناعي الجيومكاني: خوارزميات التعلم الآلي والعميق للصور الفضائية، النماذج الأساسية لرصد الأرض (Prithvi، Clay، DOFA، CROMA، AnySat، GeoRSCLIP، EO-DINO)، التضمينات، التكامل مع ArcGIS Pro وPython، ومستكشف تفاعلي للمؤشرات الطيفية وحاسبة لمصفوفة الالتباس."><meta name="twitter:image" content="https://bahabaniyounes.github.io/assets/img/dead-sea-satellite-2019-07-1280.webp">
+
+<link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/geoai.html"><link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/geoai.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/geoai.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2E4C'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=5.0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "مركز GeoAI: الذكاء الاصطناعي الجيومكاني", "inLanguage": "ar", "author": {"@type": "Person", "name": "Baha Aldeen Bani Younes", "url": "https://bahabaniyounes.github.io/about.html"}, "datePublished": "2026-11-25", "dateModified": "2026-11-25", "about": ["GeoAI", "Earth observation foundation models", "Deep learning", "Remote sensing"], "mainEntityOfPage": "https://bahabaniyounes.github.io/geoai.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bahabaniyounes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "مركز GeoAI", "item": "https://bahabaniyounes.github.io/geoai.html"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-5.5 6L8 18M16 6l5.5 6-5.5 6"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+  <symbol id="i-mount" viewBox="0 0 24 24"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></symbol>
+</svg>
+<header class="hdr on-dark">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html">المقالات</a><div class="nav-dd"><button type="button" class="nav-dt on" aria-expanded="false" aria-controls="dd-k">المعرفة</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">المراجع</span><a href="research.html"><b>قاعدة الأبحاث</b><small>أكثر من 100 دراسة محكّمة بملخصات عربية</small></a><a href="arcgis-tools.html"><b>موسوعة ArcGIS Pro</b><small>77 أداة بالمعاملات وكود ArcPy</small></a><a href="geoai.html" class="on"><b>مركز GeoAI</b><small>الخوارزميات والنماذج الأساسية</small></a><a href="glossary.html"><b>مسرد المصطلحات</b><small>عربي – إنجليزي</small></a><a href="data-sources.html"><b>دليل مصادر البيانات المجانية</b><small>USGS وOSM وبوابات السعودية والأردن</small></a><a href="library.html"><b>المكتبة</b><small>الكتب والمراجع والمواقع التعليمية</small></a></div><div class="dd-col"><span class="dd-h">تعلّم وأدوات</span><a href="learn.html"><b>مسارات التعلّم</b><small>من المبتدئ إلى المتقدم</small></a><a href="tools.html"><b>الأدوات التفاعلية</b><small>حاسبة AHP وأدوات تحسب فعليًا</small></a><a href="coordinates.html"><b>محوّل الإحداثيات</b><small>UTM وDMS والمسافة ومقياس الرسم</small></a><a href="courses.html"><b>المواد الجامعية</b><small>موضوعات كل مادة ومراجعها</small></a><a href="software.html"><b>دليل البرمجيات</b><small>برامج GIS والصور والليدار وبايثون</small></a><a href="maps.html"><b>الخرائط التفاعلية</b><small>مقارنات قبل وبعد من الأرشيف</small></a><a href="resources.html"><b>مكتبة الموارد</b><small>سكربتات جاهزة والسيرة الذاتية</small></a><a href="researchers.html"><b>للباحثين وطلاب الدراسات العليا</b><small>إرشاد منهجي بنزاهة أكاديمية</small></a></div></div></div><a href="about.html">عني</a><a href="en/geoai.html" lang="en" hreflang="en" class="lang-sw">EN</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع الليلي"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">ابدأ مشروعك</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="phero">
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>مركز GeoAI</span></div>
+    <div class="eyebrow" style="color:var(--teal-2)">Geospatial Artificial Intelligence</div>
+    <h1>مركز <span class="grad-t">GeoAI</span>: الذكاء الاصطناعي الجيومكاني</h1>
+    <p>من خوارزميات التعلم الآلي الكلاسيكية إلى النماذج الأساسية لرصد الأرض ونماذج الرؤية واللغة — مع أدوات تفاعلية تحسب فعليًا، وربط مباشر بأدوات ArcGIS Pro ومكتبات Python.</p>
+    <div class="phero-stats"><div><b>8</b><small>خوارزميات تعلم آلي</small></div><div><b>9</b><small>معماريات تعلم عميق</small></div><div><b>12</b><small>نموذجًا أساسيًا موثّقًا</small></div><div><b>2</b><small>أداتان تفاعليتان</small></div></div><div class="hero-jump"><a href="#models">النماذج الأساسية</a><a href="#spectral">مستكشف المؤشرات</a><a href="#accuracy">حاسبة الدقة</a><a href="#workflow">سير العمل في ArcGIS</a></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:64px">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">تمييز ضروري</div><h2>GeoAI ليس هو <span class="grad-t">الذكاء الاصطناعي التوليدي</span></h2><p>مجالان متكاملان لكنهما مختلفان في الهدف والبيانات وطرق التقييم.</p></div>
+    <div class="vs">
+      <div class="vs-c"><h3>GeoAI — الذكاء الاصطناعي الجيومكاني</h3><p>نماذج تتعلم من البيانات المكانية نفسها (صور، سحب نقاط، معالم، سلاسل زمنية) مع مراعاة العلاقات المكانية.</p><ul><li>التصنيف والتجزئة واكتشاف الأجسام والتغير</li><li>التنبؤ المكاني والزمكاني</li><li>التقييم بمقاييس كمية: OA، F1، IoU، RMSE، مع تحقق مكاني</li><li>المخرجات: خرائط وطبقات قابلة للقياس</li></ul></div>
+      <div class="vs-c g"><h3>Generative AI — النماذج اللغوية والتوليدية</h3><p>نماذج تفهم اللغة وتولّد النصوص والأكواد وتساعد في تنفيذ المهام وتفسير النتائج.</p><ul><li>تحويل السؤال إلى خطة تحليل أو استعلام</li><li>توليد مسودات ArcPy وشرح المعاملات</li><li>تلخيص الدراسات واستخراج المعلومات من التقارير</li><li>يحتاج دائمًا مراجعة بشرية: قد يقدّم إجابات واثقة وخاطئة</li></ul></div>
+    </div>
+    <p class="vs-n">نقطة الالتقاء الأحدث: <b>نماذج الرؤية واللغة</b> (مثل GeoRSCLIP) و<b>التضمينات</b> التي تتيح البحث في الصور الفضائية بالوصف النصي — انظر <a href="arcgis-tools.html#tool-find-features-by-description">Find Features By Description</a>.</p>
+  </div>
+</section>
+
+<section class="sec tint" id="ml">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">Machine Learning in GIS</div><h2>خوارزميات التعلم الآلي وتطبيقاتها المكانية</h2><p>المبدأ المبسّط، والبيانات المناسبة، والاستخدام الجيومكاني، والتحذيرات المنهجية، ومكان كل خوارزمية في ArcGIS Pro وPython.</p></div>
+    <div class="tbl-wrap"><table class="dt">
+      <thead><tr><th>الخوارزمية</th><th>المبدأ باختصار</th><th>الاستخدام الجيومكاني</th><th>تحذير منهجي</th><th>ArcGIS Pro</th><th>Python</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">Random Forest</td><td>مئات أشجار القرار على عينات ومتغيرات عشوائية، والنتيجة بالتصويت أو المتوسط.</td><td>تصنيف الغطاء الأرضي، قابلية الانهيارات والفيضانات.</td><td>أهمية المتغيرات تنبؤية لا سببية؛ والتحقق العشوائي يضخّم الدقة مع العينات المتجمعة.</td><td><a href="arcgis-tools.html#tool-train-random-trees-classifier">Random Trees</a> · <a href="arcgis-tools.html#tool-forest-based">Forest-based</a></td><td dir="ltr"><code>RandomForestClassifier</code></td></tr>
+        <tr><td dir="ltr">SVM</td><td>مستوى فاصل بأكبر هامش بين الفئات، مع دوال نواة للفصل غير الخطي.</td><td>تصنيف الصور بعينات تدريب قليلة نسبيًا.</td><td>حساس لتقييس المتغيرات واختيار C وgamma.</td><td>Train Support Vector Machine Classifier</td><td dir="ltr"><code>SVC</code></td></tr>
+        <tr><td dir="ltr">XGBoost</td><td>أشجار متتابعة تصحح كل منها أخطاء سابقتها (Gradient Boosting) مع تنظيم.</td><td>التنبؤ بالمتغيرات المستمرة: الأسعار، العائد، الملوثات.</td><td>يميل للإفراط في التوافق دون ضبط العمق ومعدل التعلم.</td><td><a href="arcgis-tools.html#tool-forest-based">Forest-based (GRADIENT_BOOSTED)</a> · <a href="arcgis-tools.html#tool-train-using-automl">AutoML</a></td><td dir="ltr"><code>xgboost.XGBRegressor</code></td></tr>
+        <tr><td dir="ltr">Decision Tree</td><td>تقسيم متتابع للبيانات بقواعد إذا/فإن.</td><td>قواعد قرار قابلة للتفسير لتصنيف الأراضي.</td><td>غير مستقر: تغيير بسيط في البيانات يغيّر الشجرة.</td><td>Classification and Regression Trees (ضمن AutoML)</td><td dir="ltr"><code>DecisionTreeClassifier</code></td></tr>
+        <tr><td dir="ltr">Gradient Boosting / LightGBM</td><td>تعزيز تدرجي سريع بأشجار ورقية النمو.</td><td>بيانات جدولية مكانية كبيرة.</td><td>يحتاج تحققًا دقيقًا وإيقافًا مبكرًا.</td><td><a href="arcgis-tools.html#tool-train-using-automl">Train Using AutoML</a></td><td dir="ltr"><code>lightgbm.LGBMRegressor</code></td></tr>
+        <tr><td dir="ltr">K-Means</td><td>تقسيم البيانات إلى K مجموعات بتقليل التباين داخلها.</td><td>تصنيف غير موجّه للصور، أنماط الأحياء.</td><td>يجب تحديد K، ويفترض مجموعات كروية متقاربة الحجم.</td><td><a href="arcgis-tools.html#tool-multivariate-clustering">Multivariate Clustering</a> · Iso Cluster</td><td dir="ltr"><code>KMeans</code></td></tr>
+        <tr><td dir="ltr">DBSCAN / HDBSCAN</td><td>تجمعات حسب الكثافة مع عزل الضوضاء ودون تحديد عددها.</td><td>تجمعات الحوادث والحرائق بأشكال غير منتظمة.</td><td>اختيار مسافة البحث في DBSCAN حاسم.</td><td><a href="arcgis-tools.html#tool-density-based-clustering">Density-based Clustering</a></td><td dir="ltr"><code>DBSCAN</code> · <code>HDBSCAN</code></td></tr>
+        <tr><td dir="ltr">Isolation Forest</td><td>عزل القيم الشاذة بتقسيمات عشوائية؛ الشاذ يُعزل أسرع.</td><td>اكتشاف قراءات حساسات أو بكسلات غير طبيعية.</td><td>"شاذ" إحصائيًا لا يعني خطأً بالضرورة.</td><td>Spatial Outlier Detection (مقاربة مكانية بديلة)</td><td dir="ltr"><code>IsolationForest</code></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><b>قاعدة ذهبية:</b> في البيانات المكانية تكون العينات المتجاورة متشابهة (الارتباط الذاتي المكاني)، لذا استخدم <b>التحقق المتقاطع المكاني</b> (Spatial / Block Cross-Validation) بدل التقسيم العشوائي، وإلا ستنشر دقة متفائلة لا تتكرر في منطقة جديدة.</div>
+  </div>
+</section>
+
+<section class="sec" id="dl">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">Deep Learning in Remote Sensing</div><h2>معماريات التعلم العميق: أيّها لأي مهمة؟</h2><p>اختيار المعمارية يبدأ من نوع المخرج المطلوب: فئة للصورة كلها، أم لكل بكسل، أم صناديق حول الأجسام، أم أقنعة لكل كائن.</p></div>
+    <div class="dlg">
+      <div class="dl-i"><span class="dl-t">تصنيف الصورة/الرقعة</span><h4 dir="ltr">CNN · ResNet</h4><p>شبكات التفافية تستخرج خصائص مكانية هرمية؛ ResNet أضاف الوصلات المتبقية لتدريب شبكات عميقة جدًا (He et al., 2016). تُستخدم كعمود فقري (Backbone) لمعظم النماذج.</p><small>ArcGIS: <code dir="ltr">FEATURE_CLASSIFIER</code></small></div>
+      <div class="dl-i"><span class="dl-t">تجزئة دلالية (لكل بكسل)</span><h4 dir="ltr">U-Net · DeepLabv3+ · PSPNet</h4><p>U-Net (Ronneberger et al., 2015) بمسار ترميز وفك ترميز ووصلات تخطٍّ، ممتاز مع بيانات تدريب محدودة. DeepLab يلتقط السياق متعدد المقاييس.</p><small>ArcGIS: <code dir="ltr">UNET · DEEPLAB · PSPNET</code></small></div>
+      <div class="dl-i"><span class="dl-t">اكتشاف الأجسام (صناديق)</span><h4 dir="ltr">YOLO · Faster R-CNN · RetinaNet</h4><p>YOLO أحادي المرحلة وسريع، وFaster R-CNN ثنائي المرحلة وأدق غالبًا للأجسام الصغيرة. مناسب للسيارات والخزانات والسفن.</p><small>ArcGIS: <code dir="ltr">YOLOV3 · FASTERRCNN · RETINANET</code></small></div>
+      <div class="dl-i"><span class="dl-t">تجزئة الكائنات (أقنعة)</span><h4 dir="ltr">Mask R-CNN</h4><p>يضيف قناعًا لكل كائن فوق اكتشاف الصناديق (He et al., 2017)، وهو المعيار الشائع لاستخراج آثار المباني.</p><small>ArcGIS: <code dir="ltr">MASKRCNN</code></small></div>
+      <div class="dl-i"><span class="dl-t">محولات بصرية</span><h4 dir="ltr">ViT · Swin Transformer</h4><p>تقسم الصورة إلى رقع وتتعلم العلاقات بينها بآلية الانتباه (Dosovitskiy et al., 2021)؛ Swin يضيف نوافذ هرمية مناسبة للصور الكبيرة. أساس معظم النماذج الأساسية الحديثة.</p><small>تتطلب بيانات أو تدريبًا مسبقًا أكبر من CNN</small></div>
+      <div class="dl-i"><span class="dl-t">اكتشاف التغير</span><h4 dir="ltr">Siamese · ChangeDetector</h4><p>شبكات توأمية تعالج صورتي التاريخين بأوزان مشتركة ثم تقارن الخصائص لإنتاج خريطة تغير ثنائية أو دلالية.</p><small>ArcGIS: <code dir="ltr">CHANGEDETECTOR</code></small></div>
+      <div class="dl-i"><span class="dl-t">سلاسل زمنية للمحاصيل</span><h4 dir="ltr">PSETAE</h4><p>مُرمِّز مجموعات البكسل مع انتباه زمني، صُمم لتصنيف المحاصيل من سلاسل Sentinel-2 الزمنية.</p><small>ArcGIS: <code dir="ltr">PSETAE</code></small></div>
+      <div class="dl-i"><span class="dl-t">تجزئة بالتلقين</span><h4 dir="ltr">SAM · SAM-LoRA</h4><p>نموذج Segment Anything للتجزئة العامة بالنقاط أو الصناديق، مع ضبط خفيف (LoRA) لمهام الاستشعار عن بعد.</p><small>ArcGIS: <code dir="ltr">SAM · SAMLORA</code></small></div>
+      <div class="dl-i"><span class="dl-t">تحسين الدقة</span><h4 dir="ltr">Super-resolution</h4><p>رفع الدقة المكانية الظاهرية (مثل Sen2SR لـ Sentinel-2). مفيد للعرض، لكنه لا يضيف معلومات قياسية حقيقية ويجب التعامل معه بحذر في التحليل الكمي.</p><small>ArcGIS: <code dir="ltr">SUPERRESOLUTION</code></small></div>
+    </div>
+    <p class="src-n">قيم <code dir="ltr">model_type</code> مأخوذة من توثيق أداة <a href="arcgis-tools.html#tool-train-deep-learning-model">Train Deep Learning Model</a> في ArcGIS Pro.</p>
+  </div>
+</section>
+
+<section class="sec dark" id="models">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">Earth Observation Foundation Models</div><h2>النماذج الأساسية لرصد الأرض</h2><p>بدل تدريب نموذج جديد لكل مهمة، تُدرَّب هذه النماذج مسبقًا ذاتيًا (Self-Supervised) على كميات ضخمة من الصور غير الموسومة، ثم تُضبط (Fine-tuning) أو تُستخدم تضميناتها مباشرة بعينات قليلة.</p></div>
+    <div class="fm-flow"><div><b>1</b><span>تدريب مسبق ذاتي على ملايين الصور (MAE، تعلم تبايني، DINO)</span></div><div><b>2</b><span>تمثيلات عامة / تضمينات</span></div><div><b>3</b><span>ضبط دقيق بعينات قليلة أو تحليل مباشر بالتضمينات</span></div><div><b>4</b><span>تصنيف، تجزئة، تغير، بحث بالتشابه أو بالنص</span></div></div>
+    <div class="tbl-wrap"><table class="dt fm">
+      <thead><tr><th>النموذج</th><th>الجهة / المرجع</th><th>البيانات والمستشعرات</th><th>الفكرة الأساسية</th><th>في مكتبة نماذج ArcGIS</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr"><b>Prithvi-EO-2.0</b></td><td>NASA وIBM وشركاء — <a href="https://arxiv.org/abs/2412.02732" target="_blank" rel="noopener">arXiv 2412.02732</a> (2024)؛ الإصدار الأول <a href="https://arxiv.org/abs/2310.18660" target="_blank" rel="noopener">2310.18660</a></td><td>بيانات HLS متعددة الأطياف ومتعددة الأزمنة</td><td>محوّل بصري مدرب بأسلوب Masked Autoencoder مع ترميز زمني ومكاني</td><td>نعم: 300M و600M (يونيو 2026)</td></tr>
+        <tr><td dir="ltr"><b>Clay</b></td><td>Clay Foundation — <a href="https://github.com/Clay-foundation/model" target="_blank" rel="noopener">مستودع مفتوح المصدر</a></td><td>متعدد المستشعرات (بصري ورادار وغيرها)</td><td>نموذج يراعي الطول الموجي لكل نطاق (Wavelength-aware) لتوليد تضمينات</td><td>نعم (يوليو 2026)</td></tr>
+        <tr><td dir="ltr"><b>DOFA</b></td><td>Xiong et al. — <a href="https://arxiv.org/abs/2403.15356" target="_blank" rel="noopener">arXiv 2403.15356</a> (2024)</td><td>بيانات متعددة المستشعرات بأعداد نطاقات مختلفة</td><td>أوزان ديناميكية مشروطة بالطول الموجي: نموذج واحد لكل المستشعرات (مستوحى من المرونة العصبية)</td><td>نعم: DOFA Large (يونيو 2026)</td></tr>
+        <tr><td dir="ltr"><b>SatMAE</b></td><td>Cong et al. — NeurIPS 2022، <a href="https://arxiv.org/abs/2207.08051" target="_blank" rel="noopener">arXiv 2207.08051</a></td><td>صور متعددة الأطياف ومتعددة الأزمنة</td><td>توسيع MAE بترميز زمني وتجميع النطاقات الطيفية</td><td>—</td></tr>
+        <tr><td dir="ltr"><b>SatlasPretrain</b></td><td>Bastani et al. (Allen Institute for AI) — ICCV 2023، <a href="https://arxiv.org/abs/2211.15660" target="_blank" rel="noopener">arXiv 2211.15660</a></td><td>Sentinel-2 وNAIP بموسومات لعشرات المهام</td><td>مجموعة بيانات ضخمة متعددة المهام ونماذج مدربة عليها</td><td>—</td></tr>
+        <tr><td dir="ltr"><b>CROMA</b></td><td>Fuller et al. — NeurIPS 2023، <a href="https://arxiv.org/abs/2311.00566" target="_blank" rel="noopener">arXiv 2311.00566</a></td><td>Sentinel-1 (رادار) + Sentinel-2 (بصري)</td><td>دمج التعلم التبايني مع إعادة البناء المقنّعة للربط بين الرادار والبصري</td><td>—</td></tr>
+        <tr><td dir="ltr"><b>AnySat</b></td><td>Astruc et al. — CVPR 2025، <a href="https://arxiv.org/abs/2412.14123" target="_blank" rel="noopener">arXiv 2412.14123</a></td><td>دقات ومقاييس ومستشعرات متعددة</td><td>نموذج واحد يقبل أي دقة أو مقياس أو نوع بيانات</td><td>—</td></tr>
+        <tr><td dir="ltr"><b>GeoRSCLIP</b></td><td>Zhang et al. — <a href="https://arxiv.org/abs/2306.11300" target="_blank" rel="noopener">arXiv 2306.11300</a> (مجموعة RS5M)</td><td>ملايين أزواج صورة–نص للاستشعار عن بعد</td><td>نموذج رؤية–لغة يضع الصور والأوصاف النصية في فضاء تضمين مشترك</td><td>نعم (نوفمبر 2026)</td></tr>
+        <tr><td dir="ltr"><b>EO-DINO</b></td><td>بحسب وصف <a href="https://doc.arcgis.com/en/pretrained-models/latest/get-started/what-s-new.htm" target="_blank" rel="noopener">Esri</a></td><td>صور متعددة المستشعرات</td><td>نموذج أساسي لتوليد تضمينات دلالية لتحليلات قائمة على التضمينات</td><td>نعم (نوفمبر 2026)</td></tr>
+        <tr><td dir="ltr"><b>TerraMind</b></td><td>IBM وESA — بحسب <a href="https://doc.arcgis.com/en/pretrained-models/latest/get-started/what-s-new.htm" target="_blank" rel="noopener">Esri</a></td><td>صور متعددة الأطياف ومتعددة الوسائط</td><td>نموذج أساسي متعدد الوسائط لتوليد تضمينات دلالية</td><td>نعم: Base (يونيو 2026)</td></tr>
+        <tr><td dir="ltr"><b>AlphaEarth Foundations</b></td><td>Google DeepMind — <a href="https://arxiv.org/abs/2507.22291" target="_blank" rel="noopener">arXiv 2507.22291</a> (2025)</td><td>دمج مصادر رصد متعددة</td><td>"حقل تضمين" عالمي يتيح خرائط دقيقة من عينات موسومة قليلة</td><td>— (متاح كمجموعة تضمينات في Google Earth Engine)</td></tr>
+        <tr><td dir="ltr"><b>DINOv2 / DINOv3</b></td><td>Meta — نماذج رؤية عامة ذاتية التدريب</td><td>صور RGB</td><td>تمثيلات بصرية عامة تُستخدم لتوليد تضمينات للصور الفضائية</td><td>نعم (يونيو ويوليو 2026)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout dk"><b>قبل اعتماد أي نموذج:</b> تحقق من الإصدار والترخيص ومصادر بيانات التدريب ونطاقها الجغرافي، واختبره على منطقتك؛ الأداء المنشور على مجموعات اختبار عالمية لا يضمن الأداء في بيئات جافة أو عمرانية عربية. التواريخ في العمود الأخير من صفحة "What's new in ArcGIS AI models" الرسمية.</div>
+  </div>
+</section>
+
+<section class="sec" id="spectral">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">أداة تفاعلية 1</div><h2>مستكشف <span class="grad-t">المؤشرات الطيفية</span></h2><p>حرّك قيم الانعكاسية السطحية لنطاقات Sentinel-2 أو اختر سطحًا نموذجيًا، وشاهد كيف تُحسب ستة مؤشرات بمعادلاتها الأصلية في اللحظة نفسها.</p></div>
+    <div class="spx" id="spx">
+      <div class="spx-l">
+        <div class="chips spx-pre" id="spx-pre" aria-label="أسطح نموذجية"></div>
+        <div class="spx-sl" id="spx-sl"></div>
+        <div class="spx-chart" id="spx-chart"></div>
+        <p class="spx-note" id="spx-note" aria-live="polite"></p>
+      </div>
+      <div class="spx-out" id="spx-out" aria-live="polite"></div>
+    </div>
+    <p class="src-n">القيم المعدّة مسبقًا تقريبية لأغراض تعليمية وتختلف فعليًا حسب المستشعر والموسم والتصحيح الجوي. الحسابات تتم بالمعادلات المنشورة كما هي.</p>
+  </div>
+</section>
+
+<section class="sec tint" id="accuracy">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">أداة تفاعلية 2</div><h2>حاسبة <span class="grad-t">مصفوفة الالتباس</span></h2><p>أدخل نتائج نقاط التحقق (الصفوف = الخريطة المصنَّفة، الأعمدة = المرجع الأرضي) لتحصل على الدقة الكلية وكابا ودقة المستخدم والمنتج وF1، إضافة إلى مقياسي <b>اختلاف الكمية والتوزيع</b> اللذين يوصي بهما Pontius وMillones (2011) بديلًا لكابا.</p></div>
+    <div class="cm" id="cm">
+      <div class="cm-top"><label>عدد الفئات <select class="sel" id="cm-n"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><span class="src-n" style="margin:0">يمكنك تعديل أسماء الفئات والأعداد. القيم الافتراضية مثال توضيحي.</span></div>
+      <div class="tbl-wrap"><div id="cm-grid"></div></div>
+      <div id="cm-res" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="workflow">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">GeoAI داخل ArcGIS Pro</div><h2>سير عمل قابل للتكرار: من الصورة إلى خريطة موثوقة</h2><p>كل خطوة مرتبطة بأداتها في <a href="arcgis-tools.html">موسوعة ArcGIS Pro</a>.</p></div>
+    <ol class="gw">
+      <li><b>تجهيز البيانات</b><p>توحيد الإسقاط والدقة والتصحيح الجوي، واختيار صور بلا غيوم من الموسم المناسب.</p><a href="arcgis-tools.html#tool-project">Project</a></li>
+      <li><b>وسم العينات</b><p>رسم عينات ممثلة ومتوازنة عبر Training Samples Manager أو Label Objects for Deep Learning.</p><a href="arcgis-tools.html#tool-export-training-data-for-deep-learning">Export Training Data</a></li>
+      <li><b>اختيار النموذج</b><p>نموذج جاهز من مكتبة ArcGIS، أو ضبط نموذج أساسي، أو تدريب من الصفر، أو AutoDL.</p><a href="arcgis-tools.html#tool-train-deep-learning-model">Train Deep Learning Model</a></li>
+      <li><b>الاستدلال</b><p>تطبيق النموذج على منطقة الدراسة مع ضبط padding وعتبة الثقة.</p><a href="arcgis-tools.html#tool-classify-pixels-using-deep-learning">Classify Pixels</a> · <a href="arcgis-tools.html#tool-detect-objects-using-deep-learning">Detect Objects</a></li>
+      <li><b>المعالجة اللاحقة</b><p>تنظيم المضلعات، وإزالة التكرار، وتحويل الراستر إلى معالم.</p><a href="arcgis-tools.html#tool-regularize-building-footprint">Regularize</a></li>
+      <li><b>التحقق</b><p>نقاط تقييم مستقلة، مصفوفة الالتباس، وتحقق على منطقة جغرافية لم يرها النموذج.</p><a href="arcgis-tools.html#tool-compute-confusion-matrix">Confusion Matrix</a></li>
+      <li><b>النشر والتوثيق</b><p>نشر الطبقة إلى ArcGIS Online عبر ArcGIS API for Python، مع توثيق البيانات والنموذج والدقة والقيود.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec tint" id="llm">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">LLMs + GIS</div><h2>النماذج اللغوية في العمل المكاني: ما الذي تفعله جيدًا وما حدودها؟</h2></div>
+    <div class="vs">
+      <div class="vs-c"><h3>استخدامات مفيدة</h3><ul><li>تحويل سؤال بلغة طبيعية إلى خطة تحليل مقترحة</li><li>اقتراح أداة Geoprocessing المناسبة وشرح معاملاتها</li><li>توليد مسودات أكواد ArcPy وGeoPandas</li><li>تلخيص الدراسات واستخراج الكيانات والمواقع من التقارير</li><li>كتابة مسودات توثيق سير العمل والتقارير</li></ul></div>
+      <div class="vs-c g"><h3>حدود يجب احترامها</h3><ul><li>قد يخترع أسماء أدوات أو معاملات غير موجودة؛ تحقق من التوثيق الرسمي</li><li>اختيار المعايير والأوزان قرار علمي يجب تبريره، لا يُترك للنموذج</li><li>لا يحسب نتائج مكانية فعلية ما لم يُربط بأدوات تنفيذ حقيقية</li><li>حماية البيانات: لا ترسل بيانات حساسة إلى خدمات خارجية دون موافقة</li></ul></div>
+    </div>
+    <div class="example">
+      <h4>مثال: "كيف أحدد أفضل المواقع لمحطة رصد بيئي؟" — خطة يقترحها مساعد ويراجعها مختص</h4>
+      <ol><li>تحديد منطقة الدراسة وتوحيد الإسقاط (<a href="arcgis-tools.html#tool-project">Project</a>)</li><li>تحديد المعايير: الارتفاع والانحدار، البعد عن الطرق، استخدامات الأرض، القرب من السكان ومصادر التلوث</li><li>تجهيز الطبقات وحساب المسافات (<a href="arcgis-tools.html#tool-distance-accumulation">Distance Accumulation</a>)</li><li>توحيد المقاييس (<a href="arcgis-tools.html#tool-reclassify">Reclassify</a>)</li><li>اشتقاق الأوزان بمبرر علمي (مثل AHP مع فحص الاتساق)</li><li>التراكب (<a href="arcgis-tools.html#tool-weighted-overlay">Weighted Overlay</a>) ثم تحليل الحساسية</li><li>توثيق الافتراضات وعرض النتائج للمراجعة</li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="python">
+  <div class="wrap">
+    <div class="sh"><div class="eyebrow">Python Geospatial Stack</div><h2>منظومة Python المكانية</h2><p>المكتبات الأساسية ودور كل منها في سير عمل يجمع ArcGIS Pro والمصادر المفتوحة.</p></div>
+    <div class="pyg">
+      <div><b dir="ltr">ArcPy</b><p>تشغيل أدوات Geoprocessing وأتمتتها وبناء Script Tools وPython Toolboxes داخل ArcGIS Pro.</p></div>
+      <div><b dir="ltr">ArcGIS API for Python</b><p>إدارة المحتوى والنشر في ArcGIS Online/Enterprise، والتحليل، ووحدة arcgis.learn للتعلم العميق.</p></div>
+      <div><b dir="ltr">GeoPandas · Shapely</b><p>البيانات المتجهية كجداول، والعمليات الهندسية (تقاطع، نطاق، اتحاد).</p></div>
+      <div><b dir="ltr">Rasterio · GDAL</b><p>قراءة الرسترات وكتابتها وإعادة إسقاطها، والتحويل بين الصيغ ومعالجة COG.</p></div>
+      <div><b dir="ltr">PyProj</b><p>أنظمة الإحداثيات والتحويل بينها بدقة.</p></div>
+      <div><b dir="ltr">scikit-learn</b><p>خوارزميات التعلم الآلي الكلاسيكية والتحقق والمقاييس.</p></div>
+      <div><b dir="ltr">PyTorch · TorchGeo</b><p>بناء نماذج التعلم العميق، ومجموعات بيانات ونماذج مدربة مسبقًا خاصة بالاستشعار عن بعد.</p></div>
+      <div><b dir="ltr">Jupyter · ArcGIS Notebooks</b><p>تجارب قابلة لإعادة الإنتاج وتوثيق التحليل خطوة بخطوة.</p></div>
+    </div>
+    <div class="code" style="margin-top:28px"><div class="code-h"><span>Python · ArcPy + scikit-learn (مثال توضيحي)</span><button type="button">Copy</button></div><pre><span class="c"># استخراج قيم الرسترات عند نقاط التدريب ثم تدريب Random Forest مع تحقق مكاني بالكتل</span>
+<span class="k">import</span> <span class="f">arcpy</span>, pandas <span class="k">as</span> pd
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> RandomForestClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> GroupKFold, cross_val_score
+<span class="k">from</span> arcpy.sa <span class="k">import</span> ExtractMultiValuesToPoints
+ExtractMultiValuesToPoints(<span class="s">r"C:\data\samples.shp"</span>, [[<span class="s">r"C:\out\slope.tif"</span>, <span class="s">"slope"</span>], [<span class="s">r"C:\out\ndvi.tif"</span>, <span class="s">"ndvi"</span>]])
+rows = <span class="f">arcpy</span>.da.TableToNumPyArray(<span class="s">r"C:\data\samples.shp"</span>, [<span class="s">"slope"</span>, <span class="s">"ndvi"</span>, <span class="s">"cls"</span>, <span class="s">"block_id"</span>])
+df = pd.DataFrame(rows)
+rf = RandomForestClassifier(n_estimators=<span class="n">300</span>, random_state=<span class="n">0</span>)
+scores = cross_val_score(rf, df[[<span class="s">"slope"</span>, <span class="s">"ndvi"</span>]], df[<span class="s">"cls"</span>], groups=df[<span class="s">"block_id"</span>], cv=GroupKFold(<span class="n">5</span>))
+print(<span class="s">"Spatial CV accuracy:"</span>, scores.mean())</pre></div>
+    <div class="cta-row"><a class="btn btn-p" href="research.html?topic=ai">أحدث أبحاث GeoAI في قاعدة البيانات</a><a class="btn btn-g" href="arcgis-tools.html">موسوعة أدوات ArcGIS Pro</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab</small></span></a><p>منصة علمية ومهنية في نظم المعلومات الجغرافية والاستشعار عن بعد والذكاء الاصطناعي.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="البريد"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>المعرفة</h5><a href="research.html">قاعدة الأبحاث</a><a href="arcgis-tools.html">موسوعة ArcGIS Pro</a><a href="geoai.html">مركز GeoAI</a><a href="glossary.html">مسرد المصطلحات</a><a href="learn.html">مسارات التعلّم</a><a href="tools.html">الأدوات التفاعلية</a><a href="coordinates.html">محوّل الإحداثيات</a><a href="data-sources.html">مصادر البيانات</a><a href="library.html">المكتبة</a><a href="courses.html">المواد الجامعية</a><a href="software.html">البرمجيات</a><a href="maps.html">الخرائط التفاعلية</a><a href="resources.html">مكتبة الموارد</a></div>
+      <div class="ftr-l"><h5>الموقع</h5><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html">المقالات</a><a href="about.html">عني</a><a href="quote.html">اطلب عرضًا</a><a href="researchers.html">للباحثين</a><a href="index.html#contact">تواصل</a><a href="assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>السيرة الذاتية (PDF)</a><a href="en/geoai.html" lang="en">English</a></div>
+      <div><h5>النشرة العلمية</h5><p style="margin:0 0 4px">ملخص شهري بأحدث الأبحاث والمقالات.</p><form class="nl"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" dir="ltr"><button type="submit">اشتراك</button></form></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> بهاء الدين بني يونس — جميع الحقوق محفوظة</span><span><a href="credits.html" style="text-decoration:underline">مصادر الصور وتراخيصها</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="العودة للأعلى"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="assets/js/config.js?v=5.0"></script>
+<script src="assets/js/site.js?v=5.0"></script>
+<script src="assets/js/site-content.js?v=5.0"></script>
+<script src="assets/js/integrations.js?v=5.0"></script>
+<script src="assets/js/assistant.js?v=5.0"></script>
+<script src="assets/js/geoai.js?v=5.0"></script>
+<script src="assets/js/search.js?v=5.0"></script>
+</body>
+</html>

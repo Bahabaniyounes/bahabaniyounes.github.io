@@ -1,0 +1,112 @@
+# Netlify headers — security & performance
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.firebaseio.com https://*.firebasedatabase.app https://*.goatcounter.com; form-action 'self' https://formspree.io https://buttondown.com https://buttondown.email https://assets.mailerlite.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-site
+  X-Permitted-Cross-Domain-Policies: none
+
+/assets/css/site.css
+  Cache-Control: public, max-age=604800
+
+/assets/js/site.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/admin.js
+  Cache-Control: public, max-age=604800
+
+# Edited from the admin panel / updated often — always revalidate
+/assets/js/site-content.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/js/research-data.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+
+/assets/cv/*
+  Cache-Control: public, max-age=86400
+
+/assets/js/ahp.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/arcgis.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/arcgis-en.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/assistant.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/geoai.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/geomap.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/integrations.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/maps.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/ndvi.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/page-blog.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/page-glossary.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/page-index.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/page-research.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/quote.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/research-en.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/research-live.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/search.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/work.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/workmap.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/arcgis-data.js
+  Cache-Control: public, max-age=86400
+
+/assets/js/search-index.js
+  Cache-Control: public, max-age=86400
+
+/assets/js/geotools.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/quiz.js
+  Cache-Control: public, max-age=604800
+
+/assets/js/datasources.js
+  Cache-Control: public, max-age=86400
+
+/assets/data/boundaries/*
+  Content-Type: application/geo+json; charset=utf-8
+  Cache-Control: public, max-age=604800
+  Access-Control-Allow-Origin: *
+
+/assets/js/encyclo.js
+  Cache-Control: public, max-age=86400

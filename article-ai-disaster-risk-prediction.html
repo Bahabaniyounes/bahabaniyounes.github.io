@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التنبؤ بقابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR: المنهجية الكاملة | بهاء الدين بني يونس</title>
+<meta name="description" content="دليل علمي متكامل لنمذجة قابلية الانهيارات الأرضية بدمج LiDAR والاستشعار عن بعد مع الغابات العشوائية وXGBoost وتفسير SHAP والتحقق بـ ROC-AUC، مبني على بحث ماجستير منشور عن شرق عمّان ومحدّث بأبحاث 2024–2026.">
+<link rel="canonical" href="https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><meta name="theme-color" content="#1C2023"><meta name="author" content="Baha Aldeen Bani Younes">
+<meta property="og:type" content="article"><meta property="og:title" content="التنبؤ بقابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR: المنهجية الكاملة"><meta property="og:description" content="من جرد الانهيارات إلى SHAP وROC-AUC — دليل علمي مبني على بحث منشور."><meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-1280.webp">
+<meta property="article:published_time" content="2026-07-11"><meta property="article:modified_time" content="2026-11-24">
+<link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html"><link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/article-ai-disaster-risk-prediction.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2E4C'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=5.0">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ScholarlyArticle","headline":"التنبؤ بقابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR: المنهجية الكاملة","inLanguage":"ar","datePublished":"2026-07-11","dateModified":"2026-11-24","author":{"@type":"Person","name":"Baha Aldeen Bani Younes","url":"https://bahabaniyounes.github.io/"},"image":"https://bahabaniyounes.github.io/assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-1280.webp","keywords":"landslide susceptibility, LiDAR, random forest, XGBoost, SHAP, ROC-AUC, Amman","citation":[{"@type":"Thesis","name":"The Use of Artificial Intelligence \"AI\", Remote Sensing and LiDAR Data to Investigate Landslide Susceptibility and Disaster Management in the East of Amman, Jordan","datePublished":"2023","url":"https://search.mandumah.com/Record/1489777"},"https://doi.org/10.1016/S0169-555X(99)00078-1","https://doi.org/10.1023/A:1010933404324"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"هل تتنبأ خريطة القابلية بموعد حدوث الانهيار؟","acceptedAnswer":{"@type":"Answer","text":"لا. خريطة القابلية تحدد أين يُرجّح حدوث الانهيار مكانيًا بناءً على العوامل الثابتة، أما التوقيت فيتطلب نماذج عتبات الأمطار وأنظمة رصد لحظي."}},
+{"@type":"Question","name":"ما أفضل نموذج ذكاء اصطناعي لقابلية الانهيارات؟","acceptedAnswer":{"@type":"Answer","text":"لا يوجد نموذج أفضل مطلقًا. الغابات العشوائية وXGBoost تعطي عادة أداءً مرتفعًا ومتقاربًا مع قابلية للتفسير عبر SHAP، والنماذج العميقة تتفوق حين تتوفر بيانات زمنية كثيفة."}},
+{"@type":"Question","name":"هل يمكن العمل دون بيانات LiDAR؟","acceptedAnswer":{"@type":"Answer","text":"نعم. أظهرت دراسة Abedin وزملائه 2026 أن دمج عدة نماذج ارتفاع بدقة 30 م يقترب من أداء LiDAR بدقة 1 م."}}
+]}]}
+</script>
+<!--seo-v1-->
+<meta property="og:url" content="https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="بهاء الدين بني يونس — GeoAI Lab">
+<meta property="og:image:alt" content="التنبؤ بقابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR: المنهجية الكاملة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="التنبؤ بقابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR: المنهجية الكاملة">
+<meta name="twitter:description" content="من جرد الانهيارات إلى SHAP وROC-AUC — دليل علمي مبني على بحث منشور.">
+<meta name="twitter:image" content="https://bahabaniyounes.github.io/assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-1280.webp">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bahabaniyounes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "المقالات العلمية", "item": "https://bahabaniyounes.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "التنبؤ بقابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR: المنهجية الكاملة", "item": "https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+<div class="progress"><i></i></div>
+
+<header class="hdr on-dark">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html" class="on">المقالات</a><div class="nav-dd"><button type="button" class="nav-dt" aria-expanded="false" aria-controls="dd-k">المعرفة</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">المراجع</span><a href="research.html"><b>قاعدة الأبحاث</b><small>أكثر من 100 دراسة محكّمة بملخصات عربية</small></a><a href="arcgis-tools.html"><b>موسوعة ArcGIS Pro</b><small>77 أداة بالمعاملات وكود ArcPy</small></a><a href="geoai.html"><b>مركز GeoAI</b><small>الخوارزميات والنماذج الأساسية</small></a><a href="glossary.html"><b>مسرد المصطلحات</b><small>عربي – إنجليزي</small></a><a href="data-sources.html"><b>دليل مصادر البيانات المجانية</b><small>USGS وOSM وبوابات السعودية والأردن</small></a><a href="library.html"><b>المكتبة</b><small>الكتب والمراجع والمواقع التعليمية</small></a></div><div class="dd-col"><span class="dd-h">تعلّم وأدوات</span><a href="learn.html"><b>مسارات التعلّم</b><small>من المبتدئ إلى المتقدم</small></a><a href="tools.html"><b>الأدوات التفاعلية</b><small>حاسبة AHP وأدوات تحسب فعليًا</small></a><a href="coordinates.html"><b>محوّل الإحداثيات</b><small>UTM وDMS والمسافة ومقياس الرسم</small></a><a href="courses.html"><b>المواد الجامعية</b><small>موضوعات كل مادة ومراجعها</small></a><a href="software.html"><b>دليل البرمجيات</b><small>برامج GIS والصور والليدار وبايثون</small></a><a href="maps.html"><b>الخرائط التفاعلية</b><small>مقارنات قبل وبعد من الأرشيف</small></a><a href="resources.html"><b>مكتبة الموارد</b><small>سكربتات جاهزة والسيرة الذاتية</small></a><a href="researchers.html"><b>للباحثين وطلاب الدراسات العليا</b><small>إرشاد منهجي بنزاهة أكاديمية</small></a></div></div></div><a href="about.html">عني</a><a href="en/article-ai-disaster-risk-prediction.html" lang="en" hreflang="en" class="lang-sw">EN</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع الليلي"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">ابدأ مشروعك</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="ahero">
+  <div class="ahero-bg"><img src="assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-1600.webp" alt="نموذج ارتفاع LiDAR مظلل يكشف آثار انهيارات أرضية قديمة على ضفاف نهر سيدر — واشنطن"></div><div class="img-credit ltr">Landslides — Cedar River (LiDAR hillshade) — Washington State Department of Natural Resources · <a href="credits.html">CC BY-SA 2.0</a></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="blog.html">المقالات</a><span>/</span><span>المخاطر والكوارث</span></div>
+    <span class="cat-pill">المخاطر والكوارث · مبني على بحث ماجستير منشور</span>
+    <h1>التنبؤ بقابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR: المنهجية الكاملة</h1>
+    <p class="dek">دليل علمي خطوة بخطوة: من بناء جرد الانهيارات واشتقاق العوامل من LiDAR، إلى تدريب الغابات العشوائية وXGBoost، وتفسير النموذج بقيم SHAP، والتحقق الصارم بمنحنى ROC — مع دروس من بحثي في شرق عمّان وأحدث دراسات 2024–2026.</p>
+    <div class="ameta"><span class="au"><span class="av">BB</span>بهاء الدين بني يونس</span><span><svg class="ic ic-sm"><use href="#i-cal"/></svg>نُشر 11 يوليو 2026 · حُدّث 24 نوفمبر 2026</span><span><svg class="ic ic-sm"><use href="#i-clock"/></svg>22 دقيقة قراءة</span><span><svg class="ic ic-sm"><use href="#i-book"/></svg>12 مرجعًا محكّمًا</span></div>
+  </div>
+</section>
+
+<div class="alayout">
+  <aside class="aside"><div class="toc-t">محتوى المقال</div><ol class="toc" data-toc></ol></aside>
+
+  <article class="prose">
+    <div class="toc-m"><details><summary>محتوى المقال</summary><ol class="toc" data-toc></ol></details></div>
+
+    <div class="tldr">
+      <h4><svg class="ic ic-sm"><use href="#i-check"/></svg> الخلاصة في 60 ثانية</h4>
+      <ul>
+        <li>خريطة <strong>القابلية</strong> تجيب عن سؤال «أين؟» لا «متى؟»؛ وهي الخطوة الأولى نحو تقييم المخاطرة الكاملة.</li>
+        <li>جودة <strong>جرد الانهيارات</strong> وطريقة اختيار نقاط «عدم الانهيار» تؤثر في الدقة بقدر تأثير اختيار الخوارزمية نفسها.</li>
+        <li>LiDAR يمنح عوامل طبوغرافية بدقة متر واحد، لكن دمج عدة نماذج ارتفاع مجانية بدقة 30 م بديل عملي موثّق.</li>
+        <li>RF وXGBoost خياران قويان؛ والتفسير بـ <strong>SHAP</strong> أصبح معيارًا لا غنى عنه لإقناع صانع القرار.</li>
+        <li>استخدم <strong>التحقق المكاني</strong> (Spatial CV) لا التقسيم العشوائي وحده، وإلا ستحصل على AUC متفائل زائف.</li>
+      </ul>
+    </div>
+
+    <p class="lead">الانهيارات الأرضية من أكثر المخاطر الطبيعية فتكًا وأصعبها توقعًا زمنيًا، لكنها ليست عشوائية مكانيًا: فهي تتكرر حيث تجتمع منحدرات حادة، وتكوينات صخرية ضعيفة، وتصريف مائي مركّز، وتدخل بشري كقطوع الطرق. هذه «البصمة المكانية» هي ما يتعلّمه الذكاء الاصطناعي من البيانات التاريخية ليرسم خريطة احتمالية تغطي كل متر من منطقة الدراسة.</p>
+    <p>هذا الموضوع كان محور رسالة الماجستير التي أنجزتها عن منطقة شرق عمّان في الأردن<sup><a href="#r1">[1]</a></sup>، حيث دمجت بيانات LiDAR والصور الفضائية مع نماذج تعلم الآلة. في هذا الدليل أعرض المنهجية كاملة كما يجب أن تُطبّق اليوم، بعد تحديثها بما نشرته المجلات المحكّمة خلال 2024–2026.</p>
+
+    <h2 id="concepts"><span class="num">01</span>القابلية، الخطر، والمخاطرة: تمييز ضروري</h2>
+    <p>أكثر خطأ شائع في الأدبيات العربية هو الخلط بين ثلاثة مفاهيم حدّدها Guzzetti وزملاؤه بوضوح منذ 1999<sup><a href="#r2">[2]</a></sup>:</p>
+    <ul>
+      <li><strong>القابلية (Susceptibility):</strong> الاحتمال المكاني لحدوث انهيار في وحدة أرضية معينة بناءً على ظروفها الطبيعية الثابتة نسبيًا. لا تتضمن زمنًا ولا حجمًا.</li>
+      <li><strong>الخطر (Hazard):</strong> القابلية مضافًا إليها البعد الزمني (احتمال الحدوث خلال فترة) والشدة (حجم الانهيار أو سرعته).</li>
+      <li><strong>المخاطرة (Risk):</strong> ناتج تفاعل الخطر مع <em>التعرّض</em> (السكان والمباني والطرق في المنطقة) و<em>الهشاشة</em> (مدى قابلية هذه العناصر للتضرر).</li>
+    </ul>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 340" role="img" aria-label="مخطط مكونات المخاطرة">
+          <circle cx="330" cy="140" r="110" class="ft" opacity=".16"/><circle cx="330" cy="140" r="110" fill="none" class="sT" stroke-width="2"/>
+          <circle cx="570" cy="140" r="110" class="fg" opacity=".16"/><circle cx="570" cy="140" r="110" fill="none" class="sG" stroke-width="2"/>
+          <circle cx="450" cy="235" r="110" class="fn" opacity=".16"/><circle cx="450" cy="235" r="110" fill="none" class="sN" stroke-width="2"/>
+          <text x="290" y="110" text-anchor="middle" class="t" font-size="19" font-weight="700">الخطر</text><text x="290" y="134" text-anchor="middle" class="ts mono" font-size="13">Hazard</text><text x="290" y="156" text-anchor="middle" class="tf" font-size="12">قابلية + زمن + شدة</text>
+          <text x="612" y="110" text-anchor="middle" class="t" font-size="19" font-weight="700">التعرّض</text><text x="612" y="134" text-anchor="middle" class="ts mono" font-size="13">Exposure</text><text x="612" y="156" text-anchor="middle" class="tf" font-size="12">سكان · مبانٍ · طرق</text>
+          <text x="450" y="292" text-anchor="middle" class="t" font-size="19" font-weight="700">الهشاشة</text><text x="450" y="316" text-anchor="middle" class="ts mono" font-size="13">Vulnerability</text>
+          <circle cx="450" cy="172" r="34" class="fr"/><text x="450" y="168" text-anchor="middle" class="tw" font-size="14" font-weight="700">المخاطرة</text><text x="450" y="186" text-anchor="middle" class="tw mono" font-size="11">RISK</text>
+          <text x="90" y="40" class="ts mono" font-size="14">R = H × E × V</text>
+          <rect x="70" y="250" width="170" height="64" rx="12" class="bg"/><text x="155" y="276" text-anchor="middle" class="t" font-size="13" font-weight="700">هذا المقال يغطي</text><text x="155" y="298" text-anchor="middle" class="ft" font-size="13" font-weight="700">طبقة القابلية ←</text>
+        </svg>
+      </div>
+      <figcaption><b>شكل 1</b><span>المخاطرة حاصل تقاطع الخطر مع التعرّض والهشاشة. خريطة القابلية هي المدخل الأساسي لطبقة الخطر، ولا تكفي وحدها لتقدير الخسائر المحتملة.</span></figcaption>
+    </figure>
+
+    <div class="call note"><div class="ci"><svg class="ic"><use href="#i-info"/></svg></div><div><b>لماذا يهم هذا لصانع القرار؟</b>منطقة ذات قابلية «مرتفعة جدًا» لكنها غير مأهولة قد تكون أقل أولوية من منطقة قابليتها «متوسطة» وتمر بها طريق رئيسية. لذلك نُسلّم خرائط القابلية دائمًا مع طبقات التعرّض كي لا تُفسَّر خطأً.</div></div>
+
+    <h2 id="data"><span class="num">02</span>البيانات: LiDAR والصور الفضائية والطبقات المساعدة</h2>
+    <p>نموذج الذكاء الاصطناعي لا يكون أفضل من البيانات التي يتغذى بها. تنقسم المدخلات إلى ثلاث مجموعات: <strong>عوامل طبوغرافية</strong> مشتقة من نموذج الارتفاع، و<strong>عوامل جيولوجية وهيدرولوجية</strong>، و<strong>عوامل بيئية وبشرية</strong>.</p>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 330" role="img" aria-label="اشتقاق العوامل من LiDAR">
+          <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="ft"/></marker></defs>
+          <rect x="20" y="95" width="170" height="140" rx="16" class="bg"/>
+          <g class="ft"><circle cx="50" cy="200" r="2.2"/><circle cx="62" cy="190" r="2.2"/><circle cx="74" cy="180" r="2.2"/><circle cx="86" cy="165" r="2.2"/><circle cx="98" cy="150" r="2.2"/><circle cx="110" cy="140" r="2.2"/><circle cx="122" cy="146" r="2.2"/><circle cx="134" cy="160" r="2.2"/><circle cx="146" cy="172" r="2.2"/><circle cx="158" cy="185" r="2.2"/><circle cx="56" cy="205" r="1.6" opacity=".6"/><circle cx="80" cy="176" r="1.6" opacity=".6"/><circle cx="104" cy="148" r="1.6" opacity=".6"/><circle cx="128" cy="152" r="1.6" opacity=".6"/><circle cx="152" cy="180" r="1.6" opacity=".6"/></g>
+          <g class="fgr" opacity=".8"><circle cx="92" cy="128" r="2"/><circle cx="96" cy="122" r="2"/><circle cx="140" cy="140" r="2"/></g>
+          <text x="105" y="120" text-anchor="middle" class="t" font-size="14" font-weight="700" dy="-10">سحابة نقاط LiDAR</text>
+          <text x="105" y="225" text-anchor="middle" class="tf mono" font-size="11">LAS · ground + non-ground</text>
+          <path d="M195 165h50" class="sT" stroke-width="2" marker-end="url(#ar1)"/>
+          <rect x="250" y="105" width="150" height="120" rx="16" class="fn"/>
+          <g stroke="rgba(255,255,255,.25)"><path d="M270 135h110M270 160h110M270 185h110M295 120v95M325 120v95M355 120v95"/></g>
+          <text x="325" y="152" text-anchor="middle" class="tw" font-size="15" font-weight="700">DTM</text><text x="325" y="176" text-anchor="middle" class="tw mono" font-size="11" opacity=".8">1 m grid</text><text x="325" y="200" text-anchor="middle" class="tw" font-size="11" opacity=".8">الأرض العارية</text>
+          <g class="sT" stroke-width="1.6" fill="none"><path d="M405 165 C 470 165 470 40 540 40" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 92 540 92" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 144 540 144" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 196 540 196" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 248 540 248" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 300 540 300" marker-end="url(#ar1)"/></g>
+          <g font-size="13">
+            <rect x="545" y="22" width="335" height="36" rx="10" class="bg"/><text x="562" y="45" class="t mono" font-weight="600">Slope</text><text x="865" y="45" text-anchor="end" class="ts">الانحدار (درجات)</text>
+            <rect x="545" y="74" width="335" height="36" rx="10" class="bg"/><text x="562" y="97" class="t mono" font-weight="600">Aspect</text><text x="865" y="97" text-anchor="end" class="ts">اتجاه المنحدر</text>
+            <rect x="545" y="126" width="335" height="36" rx="10" class="bg"/><text x="562" y="149" class="t mono" font-weight="600">Plan / Profile Curvature</text><text x="865" y="149" text-anchor="end" class="ts">الانحناء</text>
+            <rect x="545" y="178" width="335" height="36" rx="10" class="bg"/><text x="562" y="201" class="t mono" font-weight="600">TWI</text><text x="865" y="201" text-anchor="end" class="ts">مؤشر الرطوبة الطبوغرافي</text>
+            <rect x="545" y="230" width="335" height="36" rx="10" class="bg"/><text x="562" y="253" class="t mono" font-weight="600">TPI · TRI</text><text x="865" y="253" text-anchor="end" class="ts">الموقع والوعورة</text>
+            <rect x="545" y="282" width="335" height="36" rx="10" class="bg"/><text x="562" y="305" class="t mono" font-weight="600">Drainage distance</text><text x="865" y="305" text-anchor="end" class="ts">المسافة من الأودية</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>شكل 2</b><span>من سحابة النقاط إلى طبقات العوامل: تُصنَّف نقاط LiDAR إلى أرضية وغير أرضية، ويُبنى منها نموذج أرض عارية (DTM) تُشتق منه ستة عوامل طبوغرافية على الأقل بالدقة نفسها.</span></figcaption>
+    </figure>
+
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>العامل</th><th>المصدر</th><th>طريقة الاشتقاق</th><th>المنطق الفيزيائي</th></tr></thead>
+      <tbody>
+        <tr><td><b>الانحدار</b></td><td>LiDAR / DEM</td><td>Slope (Horn)</td><td>يزيد إجهاد القص؛ الانزلاقات الضحلة تتركز غالبًا في نطاقات انحدار متوسطة إلى عالية تبعًا للصخور.</td></tr>
+        <tr><td><b>الانحناء</b></td><td>LiDAR / DEM</td><td>Curvature (Plan/Profile)</td><td>المقعّر يجمع الماء ويرفع ضغط المسام؛ المحدّب يصرّفه.</td></tr>
+        <tr><td><b>TWI</b></td><td>DEM</td><td class="num">ln(a / tan β)</td><td>يقدّر مواقع تشبّع التربة بناءً على مساحة التصريف والانحدار.</td></tr>
+        <tr><td><b>الوعورة TRI والموقع TPI</b></td><td>DEM</td><td>نافذة متحركة</td><td>يميّز الحواف والقيعان وجوانب الأودية؛ برز كأهم عامل في دراسة جدة<sup><a href="#r7">[7]</a></sup>.</td></tr>
+        <tr><td><b>الصخارة (Lithology)</b></td><td>خرائط جيولوجية</td><td>ترميز فئوي</td><td>التكوينات الطينية والمارلية والطباشيرية أضعف من الحجر الجيري الصلب.</td></tr>
+        <tr><td><b>المسافة من الصدوع</b></td><td>خرائط جيولوجية</td><td>Euclidean distance</td><td>التكسّر قرب الصدوع يضعف تماسك الكتل الصخرية.</td></tr>
+        <tr><td><b>المسافة من الأودية</b></td><td>DEM (Flow accumulation)</td><td>Euclidean distance</td><td>الحت الجانبي يقوّض أقدام المنحدرات.</td></tr>
+        <tr><td><b>المسافة من الطرق</b></td><td>OSM / مسح</td><td>Euclidean distance</td><td>القطوع الترابية تزيل الدعم الجانبي للمنحدر؛ عامل بشري حاسم في المناطق الحضرية.</td></tr>
+        <tr><td><b>NDVI</b></td><td>Sentinel-2</td><td class="num">(B8 − B4)/(B8 + B4)</td><td>الجذور تثبّت التربة؛ الغطاء النباتي الكثيف يقلل القابلية عادةً.</td></tr>
+        <tr><td><b>الغطاء الأرضي</b></td><td>Sentinel-2 / WorldCover</td><td>تصنيف</td><td>التوسع العمراني على المنحدرات يغيّر الأحمال والتصريف.</td></tr>
+        <tr><td><b>الأمطار</b></td><td>CHIRPS / محطات</td><td>استيفاء مكاني</td><td>العامل المحفّز الرئيسي؛ في البيئات شبه الجافة تتشبع التربة فجأة بعد جفاف طويل.</td></tr>
+      </tbody></table></div>
+
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>لا تملك LiDAR؟</b>دراسة حديثة في مقاطعة Watauga الأمريكية قارنت نماذج ارتفاع بدقة 30 م (ASTER وSRTM وEDNA) مع LiDAR بدقة 1 م، ووجدت أن الدمج الخطي للنماذج الثلاثة رفع AUC لنموذج XGBoost إلى 99.1% مقابل 99.8% لـ LiDAR<sup><a href="#r4">[4]</a></sup>. استراتيجية ممتازة لمناطقنا التي يندر فيها LiDAR. ويمكن إضافة Copernicus DEM GLO-30 كنموذج رابع.</div></div>
+
+    <h2 id="inventory"><span class="num">03</span>جرد الانهيارات وعينات «عدم الانهيار»</h2>
+    <p>التعلم الموجّه يحتاج أمثلة إيجابية (مواقع انهيارات حدثت فعلًا) وأمثلة سلبية (مواقع لم يحدث فيها انهيار). يُبنى <strong>الجرد الإيجابي</strong> من تفسير الصور الفضائية عالية الدقة والأرشيفية، والصور الجوية، والمسوحات الميدانية، وسجلات الدفاع المدني، وأحيانًا من InSAR لرصد الحركات البطيئة.</p>
+    <p>أما <strong>العينات السلبية</strong> فهي الحلقة الأضعف في كثير من الرسائل الجامعية. دراسة Agboola وزملائه (2024، أكثر من 140 استشهادًا) قارنت استراتيجيتين على 1215 انهيارًا في كارولاينا الشمالية<sup><a href="#r3">[3]</a></sup>:</p>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 300" role="img" aria-label="استراتيجيتا اختيار نقاط عدم الانهيار">
+          <rect x="20" y="20" width="420" height="260" rx="16" class="bg"/><rect x="460" y="20" width="420" height="260" rx="16" class="bg"/>
+          <text x="230" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">(أ) عتبة الانحدار</text>
+          <text x="670" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">(ب) النطاق العازل</text>
+          <path d="M40 250 C 120 250 150 120 230 90 S 360 200 420 250Z" class="fa" opacity=".18"/>
+          <path d="M140 160 C 180 110 280 100 320 160" fill="none" class="sA" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="230" y="125" text-anchor="middle" class="fa" font-size="11" font-weight="700">انحدار ≥ العتبة</text>
+          <g class="fr"><circle cx="190" cy="140" r="6"/><circle cx="250" cy="118" r="6"/><circle cx="290" cy="145" r="6"/></g>
+          <g class="ft"><circle cx="70" cy="240" r="5"/><circle cx="105" cy="232" r="5"/><circle cx="380" cy="238" r="5"/><circle cx="355" cy="228" r="5"/><circle cx="85" cy="215" r="5"/><circle cx="400" cy="215" r="5"/></g>
+          <text x="230" y="270" text-anchor="middle" class="ts" font-size="12">السلبيات من المناطق المستوية فقط → فصل سهل جدًا</text>
+          <path d="M480 250 C 560 250 590 120 670 90 S 800 200 860 250Z" class="fa" opacity=".18"/>
+          <g class="fr"><circle cx="630" cy="140" r="6"/><circle cx="690" cy="118" r="6"/><circle cx="730" cy="145" r="6"/></g>
+          <g fill="none" class="sR" stroke-dasharray="4 4"><circle cx="630" cy="140" r="30"/><circle cx="690" cy="118" r="30"/><circle cx="730" cy="145" r="30"/></g>
+          <g class="ft"><circle cx="570" cy="170" r="5"/><circle cx="790" cy="190" r="5"/><circle cx="660" cy="200" r="5"/><circle cx="520" cy="238" r="5"/><circle cx="820" cy="232" r="5"/><circle cx="760" cy="95" r="5"/><circle cx="600" cy="98" r="5"/></g>
+          <text x="670" y="270" text-anchor="middle" class="ts" font-size="12">السلبيات في أي مكان خارج النطاق → اختبار أصعب وأكثر واقعية</text>
+          <g font-size="12"><circle cx="40" cy="80" r="5" class="fr"/><text x="52" y="84" class="ts">انهيار</text><circle cx="40" cy="100" r="5" class="ft"/><text x="52" y="104" class="ts">عدم انهيار</text></g>
+        </svg>
+      </div>
+      <figcaption><b>شكل 3</b><span>استراتيجيتا أخذ العينات السلبية. نفس النماذج الخمسة حققت AUC = 99.4% مع عتبة الانحدار مقابل 91.8% مع النطاق العازل — الفرق ناتج عن صعوبة المسألة لا عن تفوق الخوارزمية<sup><a href="#r3">[3]</a></sup>.</span></figcaption>
+    </figure>
+
+    <div class="call warn"><div class="ci"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>تحذير منهجي</b>عندما تُقرأ في بحث قيمة AUC تقترب من 0.99، اسأل أولًا: كيف اختيرت العينات السلبية؟ وهل قُسّمت البيانات مكانيًا؟ القيم المرتفعة جدًا قد تعكس سهولة المسألة المصطنعة لا جودة النموذج. وثّق استراتيجيتك دائمًا في قسم المنهجية.</div></div>
+
+    <p>ممارسات موصى بها: نسبة 1:1 بين الإيجابي والسلبي كبداية، وتمثيل الانهيار بعدة بكسلات من منطقة المنشأ (Scarp) لا بنقطة مركزية واحدة، واستبعاد مناطق الترسيب من الجرد الإيجابي لأن خصائصها الطبوغرافية مختلفة.</p>
+
+    <h2 id="features"><span class="num">04</span>اختيار المتغيرات وفحص التعدد الخطي</h2>
+    <p>إدخال عوامل مترابطة بشدة (كالارتفاع ودرجة الحرارة، أو الانحدار والوعورة) يُضعف استقرار النماذج الخطية ويشوّش تفسير الأهمية في النماذج الشجرية. لذلك نفحص كل عامل بمعامل تضخم التباين:</p>
+    <div class="formula"><span class="lbl">VIF</span>
+      <div class="eq">VIF<sub>j</sub> = <span class="frac"><span>1</span><span>1 − R<sub>j</sub><sup>2</sup></span></span></div>
+      <div class="where">حيث <code>R²ⱼ</code> معامل التحديد عند انحدار العامل j على باقي العوامل. القاعدة الشائعة: استبعاد العامل إذا تجاوز <code>VIF &gt; 10</code> (أو 5 في الدراسات المتحفظة)، أو إذا كان معامل التحمّل <code>TOL = 1/VIF &lt; 0.1</code>.</div>
+    </div>
+    <p>إلى جانب VIF، يُستخدم <strong>ربح المعلومات (Information Gain)</strong> أو <strong>نسبة الترجيح (Frequency Ratio)</strong> لترتيب قوة العلاقة بين كل فئة من فئات العامل ووقوع الانهيارات، واستبعاد العوامل عديمة القدرة التنبؤية.</p>
+
+    <h2 id="models"><span class="num">05</span>النماذج: من الانحدار اللوجستي إلى CNN–LSTM</h2>
+    <p>تطوّرت النماذج المستخدمة في الأدبيات عبر ثلاثة أجيال: إحصائية (نسبة الترجيح، الانحدار اللوجستي)، ثم تعلم آلة (SVM، RF، XGBoost)، ثم تعلم عميق يدمج البعد الزمني. الجدول التالي يلخّص خصائصها مع أمثلة كمية من دراسات حديثة:</p>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>النموذج</th><th>نقاط القوة</th><th>القيود</th><th>أداء موثّق حديثًا</th></tr></thead>
+      <tbody>
+        <tr><td><b>الانحدار اللوجستي (LR)</b></td><td>شفافية كاملة، معاملات قابلة للتفسير المباشر</td><td>يفترض علاقة خطية في اللوغاريتم</td><td>خط أساس للمقارنة</td></tr>
+        <tr><td><b>SVM</b></td><td>جيد مع عينات محدودة، فصل غير خطي بالنواة</td><td>حساس لضبط C وγ، بطيء مع بيانات ضخمة</td><td>ضمن مجموعة Agboola 2024<sup><a href="#r3">[3]</a></sup></td></tr>
+        <tr><td><b>الغابات العشوائية (RF)</b><sup><a href="#r9">[9]</a></sup></td><td>مقاوم للضوضاء، أهمية متغيرات مدمجة، ضبط بسيط</td><td>يميل للمبالغة مع عوامل كثيرة الفئات</td><td class="num">AUC 95.0% (LiDAR 1 m)<sup><a href="#r4">[4]</a></sup></td></tr>
+        <tr><td><b>XGBoost</b><sup><a href="#r11">[11]</a></sup></td><td>دقة عالية جدًا، يتعامل مع القيم المفقودة</td><td>معاملات كثيرة، خطر فرط التخصيص</td><td class="num">AUC 99.8% (LiDAR 1 m)<sup><a href="#r4">[4]</a></sup></td></tr>
+        <tr><td><b>تجميع موزون (Ensemble)</b></td><td>يجمع مزايا عدة نماذج</td><td>تعقيد أكبر في التفسير</td><td class="num">AUC 99.4% / 91.8%<sup><a href="#r3">[3]</a></sup></td></tr>
+        <tr><td><b>CNN–LSTM</b></td><td>يدمج السياق المكاني مع السلاسل الزمنية للأمطار</td><td>يحتاج بيانات كثيفة وحوسبة أعلى</td><td class="num">AUC 0.98 · Acc 95.6%<sup><a href="#r5">[5]</a></sup></td></tr>
+      </tbody></table></div>
+    <p>رأيي العملي بعد تطبيق هذه النماذج: ابدأ بـ <strong>RF</strong> كمرجع موثوق، ثم جرّب <strong>XGBoost</strong> مع ضبط المعاملات عبر التحقق المتقاطع، واحتفظ بـ <strong>LR</strong> كخط أساس. انتقل إلى التعلم العميق فقط إذا كان لديك جرد كبير (آلاف الانهيارات) وبيانات زمنية للأمطار أو منسوب المياه، كما في نموذج CNN–LSTM الذي طُبّق على محافظة كرمان<sup><a href="#r5">[5]</a></sup>.</p>
+
+    <h2 id="pipeline"><span class="num">06</span>سير العمل الكامل خطوة بخطوة</h2>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 960 300" role="img" aria-label="سير عمل نمذجة القابلية">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="sti" fill="var(--ink-faint)"/></marker></defs>
+          <g font-size="13">
+            <g><rect x="20" y="30" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="56" cy="80" r="20" class="fn"/><text x="56" y="86" text-anchor="middle" class="tw mono" font-weight="700">1</text><text x="180" y="72" text-anchor="middle" class="t" font-size="15" font-weight="700">جرد الانهيارات</text><text x="180" y="96" text-anchor="middle" class="ts">صور أرشيفية · ميدان · InSAR</text></g>
+            <g><rect x="340" y="30" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="376" cy="80" r="20" class="ft"/><text x="376" y="86" text-anchor="middle" class="tw mono" font-weight="700">2</text><text x="500" y="72" text-anchor="middle" class="t" font-size="15" font-weight="700">طبقات العوامل</text><text x="500" y="96" text-anchor="middle" class="ts">LiDAR · Sentinel-2 · جيولوجيا</text></g>
+            <g><rect x="660" y="30" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="696" cy="80" r="20" class="ft"/><text x="696" y="86" text-anchor="middle" class="tw mono" font-weight="700">3</text><text x="820" y="72" text-anchor="middle" class="t" font-size="15" font-weight="700">VIF وعينات التدريب</text><text x="820" y="96" text-anchor="middle" class="ts">تقسيم مكاني 70/30</text></g>
+            <g><rect x="660" y="180" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="696" cy="230" r="20" class="ft"/><text x="696" y="236" text-anchor="middle" class="tw mono" font-weight="700">4</text><text x="820" y="222" text-anchor="middle" class="t" font-size="15" font-weight="700">التدريب والضبط</text><text x="820" y="246" text-anchor="middle" class="ts">RF · XGBoost · LR</text></g>
+            <g><rect x="340" y="180" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="376" cy="230" r="20" class="ft"/><text x="376" y="236" text-anchor="middle" class="tw mono" font-weight="700">5</text><text x="500" y="222" text-anchor="middle" class="t" font-size="15" font-weight="700">التحقق والتفسير</text><text x="500" y="246" text-anchor="middle" class="ts">ROC-AUC · SHAP</text></g>
+            <g><rect x="20" y="180" width="280" height="100" rx="16" class="fg" opacity=".14"/><rect x="20" y="180" width="280" height="100" rx="16" fill="none" class="sG"/><circle cx="56" cy="230" r="20" class="fg"/><text x="56" y="236" text-anchor="middle" class="tw mono" font-weight="700">6</text><text x="180" y="222" text-anchor="middle" class="t" font-size="15" font-weight="700">خريطة القابلية</text><text x="180" y="246" text-anchor="middle" class="ts">5 فئات · طبقة قرار</text></g>
+          </g>
+          <g stroke="var(--ink-faint)" stroke-width="1.6" fill="none"><path d="M302 80h34" marker-end="url(#ar2)"/><path d="M622 80h34" marker-end="url(#ar2)"/><path d="M800 132v44" marker-end="url(#ar2)"/><path d="M658 230h-34" marker-end="url(#ar2)"/><path d="M338 230h-34" marker-end="url(#ar2)"/></g>
+        </svg>
+      </div>
+      <figcaption><b>شكل 4</b><span>سير العمل المعتمد من الجرد إلى الخريطة النهائية. تُعاد الخطوتان 4 و5 دوريًا حتى يستقر الأداء على بيانات الاختبار المستقلة.</span></figcaption>
+    </figure>
+    <ol class="steps-v">
+      <li><b>توحيد الشبكة المكانية</b>أعد إسقاط جميع الطبقات إلى نظام إحداثيات واحد (مثل UTM 36N لشمال الأردن) وبنفس حجم الخلية وحدود منطقة الدراسة، باستخدام الاستيفاء الثنائي للبيانات المستمرة والأقرب جوارًا للفئوية.</li>
+      <li><b>استخراج قيم العوامل</b>عند كل نقطة تدريب (إيجابية وسلبية)، وتحويل العوامل الفئوية (كالصخارة) إلى ترميز One-Hot أو Target encoding.</li>
+      <li><b>التقسيم المكاني</b>قسّم منطقة الدراسة إلى كتل (Blocks) أو استخدم التجميع المكاني (k-means على الإحداثيات) ثم وزّع الكتل بين التدريب والاختبار، لتقليل التسرب الناتج عن الارتباط الذاتي المكاني.</li>
+      <li><b>ضبط المعاملات</b>عبر بحث شبكي أو عشوائي مع تحقق متقاطع مكاني (Spatial k-fold).</li>
+      <li><b>التنبؤ بالاحتمالات</b>لكل بكسل في المنطقة، ثم التصنيف إلى خمس فئات بالفواصل الطبيعية (Jenks) أو الكمّيات.</li>
+    </ol>
+
+    <h2 id="validation"><span class="num">07</span>التحقق من الدقة: ROC-AUC وما بعده</h2>
+    <p>منحنى ROC يرسم معدل الإيجابيات الحقيقية (الحساسية) مقابل معدل الإيجابيات الكاذبة عند كل عتبة احتمالية ممكنة. المساحة تحته (AUC) تعبّر عن احتمال أن يمنح النموذج موقعَ انهيارٍ عشوائيًا احتمالًا أعلى من موقعٍ سليمٍ عشوائي.</p>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 760 360" role="img" aria-label="منحنى ROC توضيحي">
+          <g class="grid"><line x1="80" y1="40" x2="440" y2="40"/><line x1="80" y1="105" x2="440" y2="105"/><line x1="80" y1="170" x2="440" y2="170"/><line x1="80" y1="235" x2="440" y2="235"/><line x1="170" y1="40" x2="170" y2="300"/><line x1="260" y1="40" x2="260" y2="300"/><line x1="350" y1="40" x2="350" y2="300"/><line x1="440" y1="40" x2="440" y2="300"/></g>
+          <path d="M80 300H440M80 300V40" class="stk" stroke-width="1.5" fill="none"/>
+          <g class="tf mono" font-size="11"><text x="80" y="320" text-anchor="middle">0</text><text x="170" y="320" text-anchor="middle">0.25</text><text x="260" y="320" text-anchor="middle">0.5</text><text x="350" y="320" text-anchor="middle">0.75</text><text x="440" y="320" text-anchor="middle">1</text><text x="68" y="304" text-anchor="end">0</text><text x="68" y="174" text-anchor="end">0.5</text><text x="68" y="44" text-anchor="end">1</text></g>
+          <text x="260" y="348" text-anchor="middle" class="ts" font-size="12">معدل الإيجابيات الكاذبة (1 − النوعية)</text>
+          <text x="26" y="170" text-anchor="middle" class="ts" font-size="12" transform="rotate(-90 26 170)">الحساسية (TPR)</text>
+          <path d="M80 300 L440 40" class="sti" stroke-dasharray="6 5" fill="none"/>
+          <path d="M80 300 L98 222 L116 175.2 L152 128.4 L206 92 L260 71.2 L350 50.4 L440 40" fill="none" class="sG" stroke-width="2.5"/>
+          <path d="M80 300 L87.2 209 L98 144 L116 102.4 L152 71.2 L206 53 L296 43.9 L440 40" fill="none" class="sT" stroke-width="3"/>
+          <path d="M80 300 L87.2 209 L98 144 L116 102.4 L152 71.2 L206 53 L296 43.9 L440 40 L440 300Z" class="ft" opacity=".08"/>
+          <g font-size="13">
+            <rect x="480" y="50" width="250" height="170" rx="14" class="bg"/>
+            <line x1="500" y1="82" x2="530" y2="82" class="sT" stroke-width="3"/><text x="540" y="86" class="t" font-weight="600">RF / XGBoost</text><text x="715" y="86" text-anchor="end" class="ft mono" font-weight="700">≈ 0.93</text>
+            <line x1="500" y1="116" x2="530" y2="116" class="sG" stroke-width="2.5"/><text x="540" y="120" class="t" font-weight="600">Logistic Reg.</text><text x="715" y="120" text-anchor="end" class="fg mono" font-weight="700">≈ 0.82</text>
+            <line x1="500" y1="150" x2="530" y2="150" class="sti" stroke-dasharray="6 5"/><text x="540" y="154" class="t" font-weight="600">Random</text><text x="715" y="154" text-anchor="end" class="tf mono">0.50</text>
+            <text x="605" y="196" text-anchor="middle" class="tf" font-size="11.5">منحنيات توضيحية للشرح</text>
+          </g>
+          <g font-size="11.5" class="ts"><rect x="480" y="236" width="250" height="84" rx="14" class="bg"/><text x="605" y="262" text-anchor="middle">0.9 – 1.0 ممتاز · 0.8 – 0.9 جيد جدًا</text><text x="605" y="284" text-anchor="middle">0.7 – 0.8 مقبول · &lt; 0.7 ضعيف</text><text x="605" y="306" text-anchor="middle" class="tf">(تصنيف شائع في الأدبيات)</text></g>
+        </svg>
+      </div>
+      <figcaption><b>شكل 5</b><span>منحنى ROC: كلما اقترب المنحنى من الزاوية العلوية اليسرى زادت قدرة النموذج على التمييز. الخط المتقطع يمثل نموذجًا عشوائيًا (AUC = 0.5).</span></figcaption>
+    </figure>
+    <p>لكن AUC وحده لا يكفي. أكمل التقييم بـ:</p>
+    <ul>
+      <li><strong>منحنى معدل النجاح (Success rate)</strong> على بيانات التدريب و<strong>معدل التنبؤ (Prediction rate)</strong> على بيانات الاختبار المستقلة.</li>
+      <li><strong>الدقة والحساسية وF1 ومعامل كابا</strong> عند عتبة 0.5 أو العتبة المثلى (Youden's J).</li>
+      <li><strong>مؤشر SCAI</strong> (Seeded-Cell Area Index): نسبة مساحة كل فئة إلى نسبة الانهيارات فيها؛ الفئات العالية يجب أن تضم نسبة كبيرة من الانهيارات في مساحة صغيرة.</li>
+      <li><strong>التحقق الميداني</strong> لعينة من البكسلات عالية القابلية — لا شيء يعوّض زيارة الموقع.</li>
+    </ul>
+
+    <h2 id="shap"><span class="num">08</span>فتح الصندوق الأسود: التفسير بقيم SHAP</h2>
+    <p>صانع القرار لن يعتمد خريطة لا يفهم منطقها. قيم SHAP، المبنية على قيم Shapley من نظرية الألعاب التعاونية<sup><a href="#r10">[10]</a></sup>، توزّع تنبؤ النموذج لكل بكسل على العوامل المساهمة بشكل عادل رياضيًا، فتجيب عن سؤالين: ما أهم العوامل على مستوى المنطقة كلها؟ ولماذا صُنّف <em>هذا البكسل تحديدًا</em> عالي القابلية؟</p>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 820 400" role="img" aria-label="أهمية العوامل بقيم SHAP — مثال توضيحي">
+          <text x="410" y="28" text-anchor="middle" class="t" font-size="14" font-weight="700">متوسط |SHAP| لكل عامل — مثال توضيحي</text>
+          <g font-size="13" class="mono">
+            <text x="190" y="66" text-anchor="end" class="t">Slope</text><rect x="200" y="52" width="520" height="20" rx="5" class="ft"/><text x="728" y="67" class="ts">0.142</text>
+            <text x="190" y="100" text-anchor="end" class="t">Lithology</text><rect x="200" y="86" width="410" height="20" rx="5" class="ft" opacity=".9"/><text x="618" y="101" class="ts">0.112</text>
+            <text x="190" y="134" text-anchor="end" class="t">Dist. to roads</text><rect x="200" y="120" width="340" height="20" rx="5" class="ft" opacity=".82"/><text x="548" y="135" class="ts">0.093</text>
+            <text x="190" y="168" text-anchor="end" class="t">Rainfall</text><rect x="200" y="154" width="290" height="20" rx="5" class="ft" opacity=".74"/><text x="498" y="169" class="ts">0.079</text>
+            <text x="190" y="202" text-anchor="end" class="t">Dist. to drainage</text><rect x="200" y="188" width="240" height="20" rx="5" class="ft" opacity=".66"/><text x="448" y="203" class="ts">0.066</text>
+            <text x="190" y="236" text-anchor="end" class="t">TWI</text><rect x="200" y="222" width="190" height="20" rx="5" class="fg" opacity=".85"/><text x="398" y="237" class="ts">0.052</text>
+            <text x="190" y="270" text-anchor="end" class="t">Curvature</text><rect x="200" y="256" width="150" height="20" rx="5" class="fg" opacity=".75"/><text x="358" y="271" class="ts">0.041</text>
+            <text x="190" y="304" text-anchor="end" class="t">NDVI</text><rect x="200" y="290" width="120" height="20" rx="5" class="fg" opacity=".65"/><text x="328" y="305" class="ts">0.033</text>
+            <text x="190" y="338" text-anchor="end" class="t">Aspect</text><rect x="200" y="324" width="70" height="20" rx="5" class="sf" stroke="var(--line)"/><text x="278" y="339" class="ts">0.019</text>
+          </g>
+          <path d="M200 44v310" class="stk" stroke-width="1"/>
+          <text x="410" y="385" text-anchor="middle" class="tf" font-size="12">القيم افتراضية للشرح؛ الترتيب الفعلي يختلف حسب المنطقة والبيانات.</text>
+        </svg>
+      </div>
+      <figcaption><b>شكل 6</b><span>مخطط أهمية العوامل العام بقيم SHAP. في دراسة جدة لقابلية الفيضانات كانت TRI وTPI والمسافة من الأودية الأكثر تأثيرًا عالميًا، بينما قاد Curve Number والغطاء الأرضي تنبؤات المخاطر العالية محليًا<sup><a href="#r7">[7]</a></sup>.</span></figcaption>
+    </figure>
+    <p>الأبحاث الأحدث تذهب أبعد: Wang وزملاؤه (2024) حللوا <strong>التوزيع المكاني لقيم SHAP</strong> نفسها كخرائط، فأظهروا أن أهمية العامل تتغير من إقليم لآخر<sup><a href="#r6">[6]</a></sup>، بينما اقترح Yu وزملاؤه (2025) إطارًا <strong>سببيًا-مكانيًا</strong> يحقن معرفة الخبراء عبر رسوم سببية موجّهة (DAG) لتحويل النموذج من «الارتباط» إلى «الآلية»<sup><a href="#r8">[8]</a></sup>. هذا هو الاتجاه البحثي الأبرز حاليًا لمن يبحث عن موضوع رسالة دكتوراه.</p>
+
+    <h2 id="code"><span class="num">09</span>تطبيق عملي: كود Python كامل</h2>
+    <p>المثال التالي يفترض جدولًا (CSV) يحتوي قيم العوامل لكل نقطة تدريب مع عمود الهدف (1 انهيار / 0 سليم) وإحداثيات النقطة، ويطبّق تقسيمًا مكانيًا بالكتل ثم يدرّب RF ويقيّمه ويفسّره:</p>
+    <div class="code"><div class="code-h"><span>landslide_susceptibility.py</span><button type="button">Copy</button></div><pre><span class="k">import</span> pandas <span class="k">as</span> pd, numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> RandomForestClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> GroupKFold
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> roc_auc_score, f1_score, cohen_kappa_score
+<span class="k">from</span> statsmodels.stats.outliers_influence <span class="k">import</span> variance_inflation_factor
+<span class="k">import</span> shap
+
+df = pd.read_csv(<span class="s">"samples.csv"</span>)             <span class="c"># x, y, landslide, slope, twi, ...</span>
+features = [<span class="s">"slope"</span>, <span class="s">"curvature"</span>, <span class="s">"twi"</span>, <span class="s">"tri"</span>, <span class="s">"dist_drain"</span>,
+            <span class="s">"dist_road"</span>, <span class="s">"dist_fault"</span>, <span class="s">"ndvi"</span>, <span class="s">"rain"</span>, <span class="s">"litho_code"</span>]
+
+<span class="c"># 1) Multicollinearity check (VIF)</span>
+X = df[features].astype(float)
+vif = pd.Series([variance_inflation_factor(X.values, i) <span class="k">for</span> i <span class="k">in</span> range(X.shape[<span class="n">1</span>])], index=features)
+print(vif.round(<span class="n">2</span>))                           <span class="c"># drop features with VIF &gt; 10</span>
+
+<span class="c"># 2) Spatial blocks (2 km) to limit spatial autocorrelation leakage</span>
+df[<span class="s">"block"</span>] = (df.x // <span class="n">2000</span>).astype(int).astype(str) + <span class="s">"_"</span> + (df.y // <span class="n">2000</span>).astype(int).astype(str)
+
+aucs = []
+<span class="k">for</span> tr, te <span class="k">in</span> GroupKFold(n_splits=<span class="n">5</span>).split(X, df.landslide, groups=df.block):
+    rf = RandomForestClassifier(n_estimators=<span class="n">500</span>, max_features=<span class="s">"sqrt"</span>,
+                                min_samples_leaf=<span class="n">2</span>, n_jobs=-<span class="n">1</span>, random_state=<span class="n">42</span>)
+    rf.fit(X.iloc[tr], df.landslide.iloc[tr])
+    p = rf.predict_proba(X.iloc[te])[:, <span class="n">1</span>]
+    aucs.append(roc_auc_score(df.landslide.iloc[te], p))
+print(<span class="f">f</span><span class="s">"Spatial CV AUC = {np.mean(aucs):.3f} ± {np.std(aucs):.3f}"</span>)
+
+<span class="c"># 3) Explain with SHAP (TreeExplainer is exact &amp; fast for RF)</span>
+explainer = shap.TreeExplainer(rf)
+sv = explainer.shap_values(X.iloc[te])
+shap.summary_plot(sv[<span class="n">1</span>] <span class="k">if</span> isinstance(sv, list) <span class="k">else</span> sv[..., <span class="n">1</span>], X.iloc[te])</pre></div>
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>من النقاط إلى الخريطة</b>بعد التدريب، اقرأ طبقات العوامل كمكدّس واحد باستخدام <code>rasterio</code>، وحوّلها إلى مصفوفة (بكسلات × عوامل)، ثم طبّق <code>rf.predict_proba</code> على دفعات وأعد تشكيل الناتج إلى صورة GeoTIFF بنفس الإسقاط. في ArcGIS Pro يمكن تحقيق ذلك أيضًا بأداة <em>Forest-based Classification and Regression</em>.</div></div>
+
+    <h2 id="amman"><span class="num">10</span>دراسة الحالة: شرق عمّان</h2>
+    <p>تمثّل منطقة شرق عمّان حالة نموذجية لتحديات منطقتنا: مناخ شبه جاف تهطل فيه الأمطار بعواصف قصيرة وشديدة بعد فترات جفاف طويلة، وتضاريس أودية متقطعة، وتوسع عمراني متسارع على المنحدرات يرافقه شق طرق وقطوع ترابية. هذا المزيج يجعل العوامل البشرية (المسافة من الطرق، تغيّر الغطاء الأرضي) لا تقل أهمية عن العوامل الطبيعية.</p>
+    <div class="geomap" data-lat="31.955" data-lng="35.99" data-zoom="12" data-rect="31.915,35.94,31.995,36.06" data-label="شرق عمّان (حدود تقريبية)"></div>
+    <p style="font-size:14px;color:var(--ink-faint);margin-top:-1em">خريطة تفاعلية: اسحب المؤشر لمقارنة الخريطة الطبوغرافية (خطوط الكنتور والأودية) بالصورة الفضائية للمنطقة نفسها، ولاحظ كيف يمتد العمران على المنحدرات وجوانب الأودية. الإطار المتقطع تقريبي للتوضيح وليس حدود منطقة الدراسة الرسمية.</p>
+    <div class="fig-2">
+      <figure style="margin:0"><img src="assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-960.webp" alt="نموذج ارتفاع LiDAR مظلل يكشف آثار انهيارات أرضية قديمة على ضفاف نهر سيدر — واشنطن" loading="lazy" decoding="async"><figcaption><b>صورة</b><span>نموذج ارتفاع LiDAR مظلل (Hillshade) يكشف ندوب انهيارات أرضية قديمة يصعب رؤيتها في الصور العادية — ولاية واشنطن.</span></figcaption></figure>
+      <figure style="margin:0"><img src="assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="مدينة الرياض كما يلتقطها القمر الصناعي Sentinel-2 — برنامج كوبرنيكوس" loading="lazy" decoding="async"><figcaption><b>صورة</b><span>صورة Sentinel-2 لمدينة الرياض: الصور البصرية تكمّل LiDAR بمعلومات التوسع العمراني والغطاء الأرضي المتغيرة زمنيًا.</span></figcaption></figure>
+    </div>
+    <p>منهجية البحث جمعت بين بيانات LiDAR لاشتقاق العوامل الطبوغرافية بدقة عالية، والصور الفضائية للغطاء الأرضي والنباتي، ونماذج الذكاء الاصطناعي لإنتاج خريطة القابلية، ثم ربط النتائج بمتطلبات إدارة الكوارث والتخطيط. للاطلاع على النتائج التفصيلية والأرقام الكاملة، يمكن الرجوع إلى نص الرسالة المنشور في قاعدة دار المنظومة<sup><a href="#r1">[1]</a></sup>.</p>
+
+    <h2 id="decision"><span class="num">11</span>من الخريطة إلى القرار</h2>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>فئة القابلية</th><th>التوصية التخطيطية</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip" style="background:rgba(46,139,87,.12);color:var(--green);border:0">منخفضة جدًا · منخفضة</span></td><td>مسموح بالبناء وفق الاشتراطات المعتادة.</td></tr>
+        <tr><td><span class="chip" style="background:rgba(201,138,27,.14);color:var(--amber);border:0">متوسطة</span></td><td>دراسة جيوتقنية مبسطة قبل الترخيص، وضبط التصريف السطحي.</td></tr>
+        <tr><td><span class="chip" style="background:rgba(194,70,59,.12);color:var(--red);border:0">مرتفعة</span></td><td>دراسة جيوتقنية تفصيلية إلزامية، وحلول تثبيت (جدران استنادية، تصريف عميق).</td></tr>
+        <tr><td><span class="chip" style="background:var(--red);color:#fff;border:0">مرتفعة جدًا</span></td><td>تقييد البناء، أولوية لأنظمة الرصد والإنذار المبكر (مقاييس الميل والرطوبة)، ومراجعة الطرق القائمة.</td></tr>
+      </tbody></table></div>
+    <p>ولتحويل القابلية إلى إنذار زمني، تُربط الخريطة بنماذج <strong>عتبات الأمطار</strong> (شدة–مدة) وبيانات الهطول شبه اللحظية، وهو ما تفعله أنظمة الإنذار الإقليمية حول العالم. كما يمكن توسيع النهج نفسه إلى <strong>تقييم متعدد المخاطر</strong> يجمع الانهيارات والسيول في طبقة قرار واحدة.</p>
+
+    <h2 id="faq"><span class="num">12</span>أسئلة شائعة</h2>
+    <div class="faq">
+      <details><summary>هل تتنبأ خريطة القابلية بموعد حدوث الانهيار؟</summary><p>لا. خريطة القابلية تحدد <em>أين</em> يُرجّح حدوث الانهيار مكانيًا بناءً على العوامل الثابتة نسبيًا. أما التوقيت فيتطلب نماذج عتبات الأمطار وأنظمة رصد لحظي (مقاييس ميل، رطوبة تربة، GNSS).</p></details>
+      <details><summary>ما أفضل نموذج ذكاء اصطناعي لهذا النوع من التحليل؟</summary><p>لا يوجد نموذج أفضل مطلقًا. RF وXGBoost يعطيان عادة أداءً مرتفعًا ومتقاربًا مع قابلية جيدة للتفسير عبر SHAP. النماذج العميقة مثل CNN–LSTM تتفوق حين تتوفر بيانات زمنية كثيفة وجرد كبير. المهم هو التحقق الصارم والمقارنة بخط أساس.</p></details>
+      <details><summary>هل يمكن العمل دون بيانات LiDAR؟</summary><p>نعم. دمج عدة نماذج ارتفاع مجانية بدقة 30 م (SRTM وASTER وCopernicus DEM) يقترب من أداء LiDAR حسب دراسة 2026 المذكورة أعلاه، مع ملاحظة أن الانهيارات الصغيرة جدًا قد لا تُلتقط بهذه الدقة.</p></details>
+      <details><summary>كم عدد الانهيارات الكافي لتدريب نموذج موثوق؟</summary><p>لا يوجد رقم سحري، لكن الدراسات المستقرة تستخدم عادة مئات الحالات على الأقل. مع جرد صغير (أقل من 100) فضّل النماذج الأبسط (LR أو RF بمعاملات محافظة) وتجنّب التعلم العميق.</p></details>
+      <details><summary>ما الفرق بين التحقق العشوائي والتحقق المكاني؟</summary><p>التقسيم العشوائي يضع نقاطًا متجاورة في التدريب والاختبار معًا، فيستفيد النموذج من التشابه المكاني ويعطي دقة متفائلة. التحقق المكاني يفصل كتلًا جغرافية كاملة، فيقيس قدرة النموذج على التعميم لمناطق لم يرها.</p></details>
+    </div>
+
+    <h2 id="refs"><span class="num">13</span>المراجع</h2>
+    <ol class="refs">
+      <li id="r1">Bani Younes, B. E., Al-Adhamat, R. A. N., &amp; Al-Fuqara, A. M. (2023). <i>The Use of Artificial Intelligence "AI", Remote Sensing and LiDAR Data to Investigate Landslide Susceptibility and Disaster Management in the East of Amman, Jordan</i> (Master's thesis). Al al-Bayt University, Mafraq. <a href="https://search.mandumah.com/Record/1489777" target="_blank" rel="noopener">search.mandumah.com/Record/1489777</a></li>
+      <li id="r2">Guzzetti, F., Carrara, A., Cardinali, M., &amp; Reichenbach, P. (1999). Landslide hazard evaluation: a review of current techniques and their application in a multi-scale study, Central Italy. <i>Geomorphology</i>, 31(1–4), 181–216. <a href="https://doi.org/10.1016/S0169-555X(99)00078-1" target="_blank" rel="noopener">doi:10.1016/S0169-555X(99)00078-1</a></li>
+      <li id="r3">Agboola, G. O., et al. (2024). Optimizing landslide susceptibility mapping using machine learning and geospatial techniques. <i>Ecological Informatics</i>. <a href="https://consensus.app/papers/details/w:a49d7a0a-773f-42a5-a873-39c00a30010e/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r4">Abedin, J., et al. (2026). Enhancing the performance of medium-resolution DEM-based landslide susceptibility maps with machine learning algorithms: a case study of Watauga County, North Carolina. <i>Geoenvironmental Disasters</i>. <a href="https://consensus.app/papers/details/w:ef104353-6484-4af5-a329-a74403dca44e/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r5">Teng, F., et al. (2026). Remote sensing-based landslide prediction and risk assessment using a hybrid CNN–LSTM deep learning model. <i>Scientific Reports</i>. <a href="https://consensus.app/papers/details/w:c38d3151-b411-4529-be1e-e2b406657c02/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r6">Wang, N., et al. (2024). On the use of explainable AI for susceptibility modeling: Examining the spatial pattern of SHAP values. <i>Geoscience Frontiers</i>. <a href="https://consensus.app/papers/details/w:c3cd26ae-0494-4eb5-b3e5-d20f2e81f91f/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r7">Zerouali, B., et al. (2025). Flood susceptibility mapping in arid urban areas using SHAP-enhanced stacked ensemble learning: A case study of Jeddah. <i>Journal of Environmental Management</i>. <a href="https://consensus.app/papers/details/w:f0e8e77c-d7ba-43b5-86f9-015bb76e195a/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r8">Yu, B., et al. (2025). A Causal-Spatial Explainability Framework for Geological Hazard Susceptibility Modeling. <i>JGR: Machine Learning and Computation</i>. <a href="https://consensus.app/papers/details/w:bdb743b7-5ab2-4a6a-8683-4cafde23abe3/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r9">Breiman, L. (2001). Random Forests. <i>Machine Learning</i>, 45, 5–32. <a href="https://doi.org/10.1023/A:1010933404324" target="_blank" rel="noopener">doi:10.1023/A:1010933404324</a></li>
+      <li id="r10">Lundberg, S. M., &amp; Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. <i>NeurIPS 2017</i>. <a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener">arXiv:1705.07874</a></li>
+      <li id="r11">Chen, T., &amp; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. <i>Proc. 22nd ACM SIGKDD</i>, 785–794. <a href="https://doi.org/10.1145/2939672.2939785" target="_blank" rel="noopener">doi:10.1145/2939672.2939785</a></li>
+      <li id="r12">Brenning, A. (2012). Spatial cross-validation and bootstrap for the assessment of prediction rules in remote sensing: The R package sperrorest. <i>IEEE IGARSS 2012</i>, 5372–5375. <a href="https://doi.org/10.1109/IGARSS.2012.6352393" target="_blank" rel="noopener">doi:10.1109/IGARSS.2012.6352393</a></li>
+    </ol>
+
+    <div class="cite">
+      <h4>استشهد بهذا المقال</h4>
+      <div class="txt" id="cite-txt">Bani Younes, B. (2026). AI and LiDAR for landslide susceptibility prediction: the complete methodology [in Arabic]. GeoAI Lab. https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html</div>
+      <button class="mini" data-copy="#cite-txt" data-msg="تم نسخ الاستشهاد ✓"><svg class="ic ic-sm"><use href="#i-copy"/></svg>نسخ الاستشهاد</button>
+    </div>
+
+    <div class="author">
+      <div class="av">BB</div>
+      <div><h4>بهاء الدين بني يونس</h4><small>MEng · GIS, GeoAI &amp; Remote Sensing</small>
+        <p>مهندس وباحث في نظم المعلومات الجغرافية والاستشعار عن بعد، متخصص في نمذجة المخاطر الطبيعية بالذكاء الاصطناعي وLiDAR. أطبّق هذه المنهجية على بيانات منطقتك لدعم قرارات التخطيط والترخيص.</p>
+        <a href="index.html#contact" class="btn btn-p btn-sm">اطلب دراسة قابلية لمنطقتك</a></div>
+    </div>
+  </article>
+
+  <aside class="aside aside-r">
+    <div class="box"><h6>شارك المقال</h6><div class="share">
+      <button data-share aria-label="مشاركة"><svg class="ic ic-sm"><use href="#i-share"/></svg></button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahabaniyounes.github.io%2Farticle-ai-disaster-risk-prediction.html" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a>
+      <button data-copy="url" data-msg="تم نسخ الرابط ✓" aria-label="نسخ الرابط"><svg class="ic ic-sm"><use href="#i-link"/></svg></button>
+      <button data-print aria-label="طباعة"><svg class="ic ic-sm"><use href="#i-print"/></svg></button></div></div>
+    <div class="box"><h6>بطاقة المنهجية</h6><div class="kf">
+      <div><span>البيانات</span><b>LiDAR · S2</b></div><div><span>النماذج</span><b>RF · XGB · LR</b></div><div><span>التحقق</span><b>Spatial CV</b></div><div><span>المقياس</span><b>ROC-AUC</b></div><div><span>التفسير</span><b>SHAP</b></div><div><span>المخرج</span><b>5 classes</b></div></div></div>
+    <div class="box"><h6>في قاعدة الأبحاث</h6><a href="research.html" class="link-arrow" style="font-size:13px">9 دراسات حديثة في المخاطر <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+  </aside>
+</div>
+
+<section class="rel">
+  <div class="wrap">
+    <div class="split"><div class="sh" style="margin:0"><div class="eyebrow">تابع القراءة</div><h2 style="font-size:28px">مقالات ذات صلة</h2></div><a href="blog.html" class="btn btn-g btn-sm">كل المقالات</a></div>
+    <div class="cards">
+      <a class="card" href="article-svm-land-use-change.html"><div class="card-img"><img src="assets/img/agriculture-in-saudi-arabia-esa344584-960.webp" alt="حقول الري المحوري الدائرية في المملكة العربية السعودية من صور الأقمار الصناعية — مثال كلاسيكي لتصنيف الغطاء الأرضي" loading="lazy" decoding="async"><span class="card-cat">تصنيف الغطاء الأرضي</span></div><div class="card-b"><h3>تصنيف استخدامات الأراضي بخوارزمية SVM</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card" href="article-remote-sensing-water-monitoring.html"><div class="card-img"><img src="assets/img/dead-sea-satellite-2019-07-960.webp" alt="البحر الميت وأحواض التبخر الملحية جنوبه — صورة Landsat 8 بتاريخ يوليو 2019" loading="lazy" decoding="async"><span class="card-cat">الموارد المائية</span></div><div class="card-b"><h3>مراقبة المسطحات المائية والفيضانات</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card" href="article-sentinel2-urban-change.html"><div class="card-img"><img src="assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="مدينة الرياض كما يلتقطها القمر الصناعي Sentinel-2 — برنامج كوبرنيكوس" loading="lazy" decoding="async"><span class="card-cat">التغير العمراني</span></div><div class="card-b"><h3>رصد التوسع العمراني بصور Sentinel-2</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab</small></span></a><p>منصة علمية ومهنية في نظم المعلومات الجغرافية والاستشعار عن بعد والذكاء الاصطناعي.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="البريد"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>المعرفة</h5><a href="research.html">قاعدة الأبحاث</a><a href="arcgis-tools.html">موسوعة ArcGIS Pro</a><a href="geoai.html">مركز GeoAI</a><a href="glossary.html">مسرد المصطلحات</a><a href="learn.html">مسارات التعلّم</a><a href="tools.html">الأدوات التفاعلية</a><a href="coordinates.html">محوّل الإحداثيات</a><a href="data-sources.html">مصادر البيانات</a><a href="library.html">المكتبة</a><a href="courses.html">المواد الجامعية</a><a href="software.html">البرمجيات</a><a href="maps.html">الخرائط التفاعلية</a><a href="resources.html">مكتبة الموارد</a></div>
+      <div class="ftr-l"><h5>الموقع</h5><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html">المقالات</a><a href="about.html">عني</a><a href="quote.html">اطلب عرضًا</a><a href="researchers.html">للباحثين</a><a href="index.html#contact">تواصل</a><a href="assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>السيرة الذاتية (PDF)</a><a href="en/article-ai-disaster-risk-prediction.html" lang="en">English</a></div>
+      <div><h5>النشرة العلمية</h5><p style="margin:0 0 4px">ملخص شهري بأحدث الأبحاث والمقالات.</p><form class="nl"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" dir="ltr"><button type="submit">اشتراك</button></form></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> بهاء الدين بني يونس — جميع الحقوق محفوظة</span><span><a href="credits.html" style="text-decoration:underline">مصادر الصور وتراخيصها</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="العودة للأعلى"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="assets/js/config.js?v=5.0"></script>
+<script src="assets/js/site.js?v=5.0"></script>
+<script src="assets/js/site-content.js?v=5.0"></script>
+<script src="assets/js/integrations.js?v=5.0"></script>
+<script src="assets/js/assistant.js?v=5.0"></script>
+<script src="assets/js/geomap.js?v=5.0"></script>
+<script src="assets/js/search.js?v=5.0"></script>
+</body>
+</html>

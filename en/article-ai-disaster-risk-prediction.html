@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predicting Landslide Susceptibility with AI and LiDAR: The Complete Methodology | Baha Aldeen Bani Younes — GeoAI Lab</title>
+<meta name="description" content="A complete scientific guide to landslide susceptibility modelling combining LiDAR and remote sensing with random forest, XGBoost, SHAP interpretation and ROC-AUC validation, based on a published MEng thesis on East Amman and updated with 2024–2026 research.">
+<meta name="author" content="Baha Aldeen Bani Younes">
+<link rel="canonical" href="https://bahabaniyounes.github.io/en/article-ai-disaster-risk-prediction.html">
+<link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/article-ai-disaster-risk-prediction.html"><link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:site_name" content="Baha Aldeen Bani Younes — GeoAI Lab">
+<meta property="og:title" content="Predicting Landslide Susceptibility with AI and LiDAR: The Complete Methodology"><meta property="og:description" content="A complete scientific guide to landslide susceptibility modelling combining LiDAR and remote sensing with random forest, XGBoost, SHAP interpretation and ROC-AUC validation, based on a published MEng thesis on East Amman and updated with 2024–2026 research."><meta property="og:url" content="https://bahabaniyounes.github.io/en/article-ai-disaster-risk-prediction.html">
+<meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-1280.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2326'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23F4EFE6' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=5.0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Predicting Landslide Susceptibility with AI and LiDAR: The Complete Methodology", "description": "A complete scientific guide to landslide susceptibility modelling combining LiDAR and remote sensing with random forest, XGBoost, SHAP interpretation and ROC-AUC validation, based on a published MEng thesis on East Amman and updated with 2024–2026 research.", "inLanguage": "en", "author": {"@type": "Person", "name": "Baha Aldeen Eyad Bani Younes", "url": "https://bahabaniyounes.github.io/en/about.html"}, "image": "https://bahabaniyounes.github.io/assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-1280.webp", "mainEntityOfPage": "https://bahabaniyounes.github.io/en/article-ai-disaster-risk-prediction.html", "dateModified": "2026-11-29"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-5.5 6L8 18M16 6l5.5 6-5.5 6"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol><symbol id="i-mount" viewBox="0 0 24 24"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol><symbol id="i-sat" viewBox="0 0 24 24"><path d="m13 7 4-4 4 4-4 4M7 13l-4 4 4 4 4-4"/><path d="m9 9 6 6M14 10l-4 4"/><path d="M16 21a5 5 0 0 0 5-5M16 17.5a1.5 1.5 0 0 0 1.5-1.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol></svg>
+<a class="sr" href="#main">Skip to content</a>
+<header class="hdr always">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Home"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="services.html">Services</a><a href="work.html">Work</a><div class="nav-dd"><button type="button" class="nav-dt" aria-expanded="false" aria-controls="dd-k">Knowledge</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">References</span><a href="research.html"><b>Research database</b><small>100+ peer-reviewed studies</small></a><a href="arcgis-tools.html"><b>ArcGIS Pro library</b><small>77 tools with ArcPy and docs</small></a><a href="geoai.html"><b>GeoAI hub</b><small>Algorithms and foundation models</small></a><a href="glossary.html"><b>Glossary</b><small>English – Arabic terms</small></a><a href="data-sources.html"><b>Free data sources</b><small>USGS, OSM, Saudi &amp; Jordan portals</small></a><a href="library.html"><b>Library</b><small>Textbooks, open books &amp; learning sites</small></a></div><div class="dd-col"><span class="dd-h">Learn & tools</span><a href="learn.html"><b>Learning paths</b><small>From beginner to advanced</small></a><a href="tools.html"><b>Interactive tools</b><small>AHP calculator and NDVI lab</small></a><a href="coordinates.html"><b>Coordinate converter</b><small>UTM, DMS, distance &amp; scale</small></a><a href="courses.html"><b>University courses</b><small>Topics &amp; textbooks per course</small></a><a href="software.html"><b>Software directory</b><small>GIS, RS, LiDAR &amp; Python tools</small></a><a href="maps.html"><b>Interactive maps</b><small>Before/after imagery</small></a><a href="resources.html"><b>Resources</b><small>Ready scripts and CV</small></a><a href="researchers.html"><b>For researchers</b><small>Thesis guidance with integrity</small></a></div></div></div><a href="blog.html" class="on">Articles</a><a href="about.html">About</a><a href="../article-ai-disaster-risk-prediction.html" lang="ar" class="lang-sw">العربية</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">Start a project</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="ahero">
+  <div class="ahero-bg"><img src="../assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-1600.webp" alt="Shaded LiDAR elevation model revealing old landslide scars along the Cedar River, Washington"></div><div class="img-credit ltr">Landslides — Cedar River (LiDAR hillshade) — Washington State Department of Natural Resources · <a href="credits.html">CC BY-SA 2.0</a></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="blog.html">Articles</a><span>/</span><span>Hazards & disasters</span></div>
+    <span class="cat-pill">Hazards & disasters · based on a published MEng thesis</span>
+    <h1>Predicting landslide susceptibility with AI and LiDAR: the complete methodology</h1>
+    <p class="dek">A step-by-step scientific guide: from building the landslide inventory and deriving factors from LiDAR, to training random forest and XGBoost, interpreting the model with SHAP values, and rigorous ROC validation — with lessons from my research in East Amman and the latest 2024–2026 studies.</p>
+    <div class="ameta"><span class="au"><span class="av">BB</span>Baha Aldeen Bani Younes</span><span><svg class="ic ic-sm"><use href="#i-cal"/></svg>Published 11 July 2026 · updated 24 November 2026</span><span><svg class="ic ic-sm"><use href="#i-clock"/></svg>22 min read</span><span><svg class="ic ic-sm"><use href="#i-book"/></svg>12 peer-reviewed references</span></div>
+  </div>
+</section>
+
+<div class="alayout">
+  <aside class="aside"><div class="toc-t">Contents</div><ol class="toc" data-toc></ol></aside>
+
+  <article class="prose">
+    <div class="toc-m"><details><summary>Contents</summary><ol class="toc" data-toc></ol></details></div>
+
+    <div class="tldr">
+      <h4><svg class="ic ic-sm"><use href="#i-check"/></svg> The summary in 60 seconds</h4>
+      <ul>
+        <li>A <strong>susceptibility</strong> map answers "where?", not "when?"; it is the first step towards a full risk assessment.</li>
+        <li>The quality of the <strong>landslide inventory</strong> and how "non-landslide" points are chosen affect accuracy as much as the choice of algorithm itself.</li>
+        <li>LiDAR gives topographic factors at one-metre resolution, but fusing several free 30 m elevation models is a documented practical alternative.</li>
+        <li>RF and XGBoost are strong choices; interpretation with <strong>SHAP</strong> has become an indispensable standard for convincing decision makers.</li>
+        <li>Use <strong>spatial validation</strong> (spatial CV), not a random split alone, or you will get a falsely optimistic AUC.</li>
+      </ul>
+    </div>
+
+    <p class="lead">Landslides are among the deadliest natural hazards and the hardest to predict in time, but they are not spatially random: they recur where steep slopes, weak rock formations, concentrated drainage and human interference such as road cuts come together. This "spatial fingerprint" is what AI learns from historical data to draw a probability map covering every metre of the study area.</p>
+    <p>This topic was the focus of my MEng thesis on East Amman, Jordan<sup><a href="#r1">[1]</a></sup>, where I combined LiDAR data and satellite imagery with machine-learning models. In this guide I present the full method as it should be applied today, updated with what peer-reviewed journals published during 2024–2026.</p>
+
+    <h2 id="concepts"><span class="num">01</span>Susceptibility, hazard and risk: an essential distinction</h2>
+    <p>The most common mistake in the Arabic literature is confusing three concepts that Guzzetti and colleagues defined clearly back in 1999<sup><a href="#r2">[2]</a></sup>:</p>
+    <ul>
+      <li><strong>Susceptibility:</strong> the spatial likelihood of a landslide in a given terrain unit based on its relatively stable natural conditions. It includes neither time nor magnitude.</li>
+      <li><strong>Hazard:</strong> susceptibility plus the temporal dimension (probability of occurrence within a period) and intensity (landslide size or speed).</li>
+      <li><strong>Risk:</strong> the result of hazard interacting with <em>exposure</em> (people, buildings and roads in the area) and<em>vulnerability</em> (how easily these elements are damaged).</li>
+    </ul>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 340" role="img" aria-label="Diagram of risk components">
+          <circle cx="330" cy="140" r="110" class="ft" opacity=".16"/><circle cx="330" cy="140" r="110" fill="none" class="sT" stroke-width="2"/>
+          <circle cx="570" cy="140" r="110" class="fg" opacity=".16"/><circle cx="570" cy="140" r="110" fill="none" class="sG" stroke-width="2"/>
+          <circle cx="450" cy="235" r="110" class="fn" opacity=".16"/><circle cx="450" cy="235" r="110" fill="none" class="sN" stroke-width="2"/>
+          <text x="290" y="110" text-anchor="middle" class="t" font-size="19" font-weight="700">Hazard</text><text x="290" y="134" text-anchor="middle" class="ts mono" font-size="13">Hazard</text><text x="290" y="156" text-anchor="middle" class="tf" font-size="12">Susceptibility + time + intensity</text>
+          <text x="612" y="110" text-anchor="middle" class="t" font-size="19" font-weight="700">exposure</text><text x="612" y="134" text-anchor="middle" class="ts mono" font-size="13">Exposure</text><text x="612" y="156" text-anchor="middle" class="tf" font-size="12">People · buildings · roads</text>
+          <text x="450" y="292" text-anchor="middle" class="t" font-size="19" font-weight="700">vulnerability</text><text x="450" y="316" text-anchor="middle" class="ts mono" font-size="13">Vulnerability</text>
+          <circle cx="450" cy="172" r="34" class="fr"/><text x="450" y="168" text-anchor="middle" class="tw" font-size="14" font-weight="700">Risk</text><text x="450" y="186" text-anchor="middle" class="tw mono" font-size="11">RISK</text>
+          <text x="90" y="40" class="ts mono" font-size="14">R = H × E × V</text>
+          <rect x="70" y="250" width="170" height="64" rx="12" class="bg"/><text x="155" y="276" text-anchor="middle" class="t" font-size="13" font-weight="700">This article covers</text><text x="155" y="298" text-anchor="middle" class="ft" font-size="13" font-weight="700">the susceptibility layer ←</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 1</b><span>Risk is the intersection of hazard with exposure and vulnerability. The susceptibility map is the core input to the hazard layer, and on its own it is not enough to estimate potential losses.</span></figcaption>
+    </figure>
+
+    <div class="call note"><div class="ci"><svg class="ic"><use href="#i-info"/></svg></div><div><b>Why does this matter to decision makers?</b>An uninhabited area of "very high" susceptibility may be a lower priority than a "moderate" area crossed by a main road. That is why susceptibility maps are always delivered with exposure layers, so they are not misread.</div></div>
+
+    <h2 id="data"><span class="num">02</span>Data: LiDAR, satellite imagery and auxiliary layers</h2>
+    <p>An AI model is never better than the data it is fed. Inputs fall into three groups: <strong>topographic factors</strong> derived from the elevation model,<strong>geological and hydrological factors</strong>, and<strong>environmental and human factors</strong>.</p>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 330" role="img" aria-label="Deriving factors from LiDAR">
+          <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="ft"/></marker></defs>
+          <rect x="20" y="95" width="170" height="140" rx="16" class="bg"/>
+          <g class="ft"><circle cx="50" cy="200" r="2.2"/><circle cx="62" cy="190" r="2.2"/><circle cx="74" cy="180" r="2.2"/><circle cx="86" cy="165" r="2.2"/><circle cx="98" cy="150" r="2.2"/><circle cx="110" cy="140" r="2.2"/><circle cx="122" cy="146" r="2.2"/><circle cx="134" cy="160" r="2.2"/><circle cx="146" cy="172" r="2.2"/><circle cx="158" cy="185" r="2.2"/><circle cx="56" cy="205" r="1.6" opacity=".6"/><circle cx="80" cy="176" r="1.6" opacity=".6"/><circle cx="104" cy="148" r="1.6" opacity=".6"/><circle cx="128" cy="152" r="1.6" opacity=".6"/><circle cx="152" cy="180" r="1.6" opacity=".6"/></g>
+          <g class="fgr" opacity=".8"><circle cx="92" cy="128" r="2"/><circle cx="96" cy="122" r="2"/><circle cx="140" cy="140" r="2"/></g>
+          <text x="105" y="120" text-anchor="middle" class="t" font-size="14" font-weight="700" dy="-10">LiDAR point cloud</text>
+          <text x="105" y="225" text-anchor="middle" class="tf mono" font-size="11">LAS · ground + non-ground</text>
+          <path d="M195 165h50" class="sT" stroke-width="2" marker-end="url(#ar1)"/>
+          <rect x="250" y="105" width="150" height="120" rx="16" class="fn"/>
+          <g stroke="rgba(255,255,255,.25)"><path d="M270 135h110M270 160h110M270 185h110M295 120v95M325 120v95M355 120v95"/></g>
+          <text x="325" y="152" text-anchor="middle" class="tw" font-size="15" font-weight="700">DTM</text><text x="325" y="176" text-anchor="middle" class="tw mono" font-size="11" opacity=".8">1 m grid</text><text x="325" y="200" text-anchor="middle" class="tw" font-size="11" opacity=".8">Bare earth</text>
+          <g class="sT" stroke-width="1.6" fill="none"><path d="M405 165 C 470 165 470 40 540 40" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 92 540 92" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 144 540 144" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 196 540 196" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 248 540 248" marker-end="url(#ar1)"/><path d="M405 165 C 470 165 470 300 540 300" marker-end="url(#ar1)"/></g>
+          <g font-size="13">
+            <rect x="545" y="22" width="335" height="36" rx="10" class="bg"/><text x="562" y="45" class="t mono" font-weight="600">Slope</text><text x="865" y="45" text-anchor="end" class="ts">Slope (degrees)</text>
+            <rect x="545" y="74" width="335" height="36" rx="10" class="bg"/><text x="562" y="97" class="t mono" font-weight="600">Aspect</text><text x="865" y="97" text-anchor="end" class="ts">Aspect</text>
+            <rect x="545" y="126" width="335" height="36" rx="10" class="bg"/><text x="562" y="149" class="t mono" font-weight="600">Plan / Profile Curvature</text><text x="865" y="149" text-anchor="end" class="ts">Curvature</text>
+            <rect x="545" y="178" width="335" height="36" rx="10" class="bg"/><text x="562" y="201" class="t mono" font-weight="600">TWI</text><text x="865" y="201" text-anchor="end" class="ts">Topographic wetness index</text>
+            <rect x="545" y="230" width="335" height="36" rx="10" class="bg"/><text x="562" y="253" class="t mono" font-weight="600">TPI · TRI</text><text x="865" y="253" text-anchor="end" class="ts">Position and ruggedness</text>
+            <rect x="545" y="282" width="335" height="36" rx="10" class="bg"/><text x="562" y="305" class="t mono" font-weight="600">Drainage distance</text><text x="865" y="305" text-anchor="end" class="ts">Distance from streams</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption><b>Figure 2</b><span>From point cloud to factor layers: LiDAR points are classified into ground and non-ground, a bare-earth model (DTM) is built from them, and at least six topographic factors are derived at the same resolution.</span></figcaption>
+    </figure>
+
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Factor</th><th>Source</th><th>Derivation</th><th>Physical rationale</th></tr></thead>
+      <tbody>
+        <tr><td><b>Slope</b></td><td>LiDAR / DEM</td><td>Slope (Horn)</td><td>Increases shear stress; shallow slides usually concentrate in moderate-to-high slope ranges depending on the rock.</td></tr>
+        <tr><td><b>Curvature</b></td><td>LiDAR / DEM</td><td>Curvature (Plan/Profile)</td><td>Concave areas collect water and raise pore pressure; convex areas drain it.</td></tr>
+        <tr><td><b>TWI</b></td><td>DEM</td><td class="num">ln(a / tan β)</td><td>Estimates where soil saturates based on drainage area and slope.</td></tr>
+        <tr><td><b>Ruggedness TRI and position TPI</b></td><td>DEM</td><td>Moving window</td><td>Distinguishes ridges, valley floors and valley sides; it emerged as the top factor in the Jeddah study<sup><a href="#r7">[7]</a></sup>.</td></tr>
+        <tr><td><b>Lithology</b></td><td>Geological maps</td><td>Categorical encoding</td><td>Clay, marl and chalk formations are weaker than hard limestone.</td></tr>
+        <tr><td><b>Distance from faults</b></td><td>Geological maps</td><td>Euclidean distance</td><td>Fracturing near faults weakens rock-mass cohesion.</td></tr>
+        <tr><td><b>Distance from streams</b></td><td>DEM (Flow accumulation)</td><td>Euclidean distance</td><td>Lateral erosion undercuts slope toes.</td></tr>
+        <tr><td><b>Distance from roads</b></td><td>OSM / survey</td><td>Euclidean distance</td><td>Earth cuts remove lateral support from the slope; a decisive human factor in urban areas.</td></tr>
+        <tr><td><b>NDVI</b></td><td>Sentinel-2</td><td class="num">(B8 − B4)/(B8 + B4)</td><td>Roots stabilise soil; dense vegetation usually lowers susceptibility.</td></tr>
+        <tr><td><b>Land cover</b></td><td>Sentinel-2 / WorldCover</td><td>Classification</td><td>Urban growth on slopes changes loads and drainage.</td></tr>
+        <tr><td><b>Rainfall</b></td><td>CHIRPS / gauges</td><td>Spatial interpolation</td><td>The main trigger; in semi-arid environments soil saturates suddenly after a long drought.</td></tr>
+      </tbody></table></div>
+
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>No LiDAR?</b>A recent study in Watauga County, USA, compared 30 m elevation models (ASTER, SRTM and EDNA) with 1 m LiDAR and found that linearly fusing the three models raised the AUC of an XGBoost model to 99.1% versus 99.8% for LiDAR<sup><a href="#r4">[4]</a></sup>. An excellent strategy for our regions, where LiDAR is rare. Copernicus DEM GLO-30 can be added as a fourth model.</div></div>
+
+    <h2 id="inventory"><span class="num">03</span>The landslide inventory and "non-landslide" samples</h2>
+    <p>Supervised learning needs positive examples (places where landslides actually occurred) and negative examples (places with no landslide). The <strong>positive inventory</strong> is built from interpreting high-resolution and archival satellite images, aerial photographs, field surveys, civil-defence records, and sometimes InSAR to detect slow movements.</p>
+    <p>The <strong>negative samples</strong> are the weakest link in many theses. A study by Agboola and colleagues (2024, more than 140 citations) compared two strategies on 1,215 landslides in North Carolina<sup><a href="#r3">[3]</a></sup>:</p>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 300" role="img" aria-label="Two strategies for choosing non-landslide points">
+          <rect x="20" y="20" width="420" height="260" rx="16" class="bg"/><rect x="460" y="20" width="420" height="260" rx="16" class="bg"/>
+          <text x="230" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">(a) Slope threshold</text>
+          <text x="670" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">(b) Buffer zone</text>
+          <path d="M40 250 C 120 250 150 120 230 90 S 360 200 420 250Z" class="fa" opacity=".18"/>
+          <path d="M140 160 C 180 110 280 100 320 160" fill="none" class="sA" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <text x="230" y="125" text-anchor="middle" class="fa" font-size="11" font-weight="700">Slope ≥ threshold</text>
+          <g class="fr"><circle cx="190" cy="140" r="6"/><circle cx="250" cy="118" r="6"/><circle cx="290" cy="145" r="6"/></g>
+          <g class="ft"><circle cx="70" cy="240" r="5"/><circle cx="105" cy="232" r="5"/><circle cx="380" cy="238" r="5"/><circle cx="355" cy="228" r="5"/><circle cx="85" cy="215" r="5"/><circle cx="400" cy="215" r="5"/></g>
+          <text x="230" y="270" text-anchor="middle" class="ts" font-size="12">Negatives from flat areas only → separation far too easy</text>
+          <path d="M480 250 C 560 250 590 120 670 90 S 800 200 860 250Z" class="fa" opacity=".18"/>
+          <g class="fr"><circle cx="630" cy="140" r="6"/><circle cx="690" cy="118" r="6"/><circle cx="730" cy="145" r="6"/></g>
+          <g fill="none" class="sR" stroke-dasharray="4 4"><circle cx="630" cy="140" r="30"/><circle cx="690" cy="118" r="30"/><circle cx="730" cy="145" r="30"/></g>
+          <g class="ft"><circle cx="570" cy="170" r="5"/><circle cx="790" cy="190" r="5"/><circle cx="660" cy="200" r="5"/><circle cx="520" cy="238" r="5"/><circle cx="820" cy="232" r="5"/><circle cx="760" cy="95" r="5"/><circle cx="600" cy="98" r="5"/></g>
+          <text x="670" y="270" text-anchor="middle" class="ts" font-size="12">Negatives anywhere outside the buffer → a harder, more realistic test</text>
+          <g font-size="12"><circle cx="40" cy="80" r="5" class="fr"/><text x="52" y="84" class="ts">Landslide</text><circle cx="40" cy="100" r="5" class="ft"/><text x="52" y="104" class="ts">Non-landslide</text></g>
+        </svg>
+      </div>
+      <figcaption><b>Figure 3</b><span>Two negative-sampling strategies. The same five models achieved AUC = 99.4% with the slope threshold versus 91.8% with the buffer zone — the difference comes from how hard the problem is, not from a better algorithm<sup><a href="#r3">[3]</a></sup>.</span></figcaption>
+    </figure>
+
+    <div class="call warn"><div class="ci"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>Methodological warning</b>When you read an AUC close to 0.99 in a paper, ask first: how were the negative samples chosen? Were the data split spatially? Very high values may reflect an artificially easy problem rather than model quality. Always document your strategy in the methodology section.</div></div>
+
+    <p>Recommended practices: a 1:1 ratio of positives to negatives to start, representing each landslide with several pixels from the source area (scarp) rather than a single centroid, and excluding deposition zones from the positive inventory because their topography differs.</p>
+
+    <h2 id="features"><span class="num">04</span>Variable selection and multicollinearity checks</h2>
+    <p>Including strongly correlated factors (such as elevation and temperature, or slope and ruggedness) weakens the stability of linear models and blurs importance in tree models. So each factor is checked with the variance inflation factor:</p>
+    <div class="formula"><span class="lbl">VIF</span>
+      <div class="eq">VIF<sub>j</sub> = <span class="frac"><span>1</span><span>1 − R<sub>j</sub><sup>2</sup></span></span></div>
+      <div class="where">where <code>R²ⱼ</code> is the coefficient of determination when factor j is regressed on the other factors. The common rule: drop the factor if it exceeds <code>VIF &gt; 10</code> (or 5 in conservative studies), or if its tolerance <code>TOL = 1/VIF &lt; 0.1</code>.</div>
+    </div>
+    <p>Alongside VIF, <strong>information gain</strong> or the <strong>frequency ratio</strong> is used to rank the strength of the relationship between each factor class and landslide occurrence, and to drop factors with no predictive power.</p>
+
+    <h2 id="models"><span class="num">05</span>Models: from logistic regression to CNN–LSTM</h2>
+    <p>Models in the literature have evolved through three generations: statistical (frequency ratio, logistic regression), then machine learning (SVM, RF, XGBoost), then deep learning that adds the temporal dimension. The table summarises their properties with quantitative examples from recent studies:</p>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Model</th><th>Strengths</th><th>Limitations</th><th>Recently documented performance</th></tr></thead>
+      <tbody>
+        <tr><td><b>Logistic regression (LR)</b></td><td>Full transparency, directly interpretable coefficients</td><td>Assumes a linear relationship in the log-odds</td><td>Baseline for comparison</td></tr>
+        <tr><td><b>SVM</b></td><td>Good with limited samples, non-linear separation via kernels</td><td>Sensitive to C and γ tuning, slow with large data</td><td>Within the Agboola 2024 ensemble<sup><a href="#r3">[3]</a></sup></td></tr>
+        <tr><td><b>Random forest (RF)</b><sup><a href="#r9">[9]</a></sup></td><td>Robust to noise, built-in variable importance, simple tuning</td><td>Tends to favour factors with many categories</td><td class="num">AUC 95.0% (LiDAR 1 m)<sup><a href="#r4">[4]</a></sup></td></tr>
+        <tr><td><b>XGBoost</b><sup><a href="#r11">[11]</a></sup></td><td>Very high accuracy, handles missing values</td><td>Many parameters, risk of overfitting</td><td class="num">AUC 99.8% (LiDAR 1 m)<sup><a href="#r4">[4]</a></sup></td></tr>
+        <tr><td><b>Weighted ensemble</b></td><td>Combines the strengths of several models</td><td>Harder to interpret</td><td class="num">AUC 99.4% / 91.8%<sup><a href="#r3">[3]</a></sup></td></tr>
+        <tr><td><b>CNN–LSTM</b></td><td>Combines spatial context with rainfall time series</td><td>Needs dense data and more computation</td><td class="num">AUC 0.98 · Acc 95.6%<sup><a href="#r5">[5]</a></sup></td></tr>
+      </tbody></table></div>
+    <p>My practical view after applying these models: start with <strong>RF</strong> as a reliable reference, then try <strong>XGBoost</strong> with parameters tuned by cross-validation, and keep <strong>LR</strong> as a baseline. Move to deep learning only if you have a large inventory (thousands of landslides) and temporal rainfall or water-level data, as in the CNN–LSTM model applied to Kerman province<sup><a href="#r5">[5]</a></sup>.</p>
+
+    <h2 id="pipeline"><span class="num">06</span>The complete workflow step by step</h2>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 960 300" role="img" aria-label="Susceptibility modelling workflow">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="sti" fill="var(--ink-faint)"/></marker></defs>
+          <g font-size="13">
+            <g><rect x="20" y="30" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="56" cy="80" r="20" class="fn"/><text x="56" y="86" text-anchor="middle" class="tw mono" font-weight="700">1</text><text x="180" y="72" text-anchor="middle" class="t" font-size="15" font-weight="700">landslide inventory</text><text x="180" y="96" text-anchor="middle" class="ts">Archival imagery · field · InSAR</text></g>
+            <g><rect x="340" y="30" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="376" cy="80" r="20" class="ft"/><text x="376" y="86" text-anchor="middle" class="tw mono" font-weight="700">2</text><text x="500" y="72" text-anchor="middle" class="t" font-size="15" font-weight="700">Factor layers</text><text x="500" y="96" text-anchor="middle" class="ts">LiDAR · Sentinel-2 · geology</text></g>
+            <g><rect x="660" y="30" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="696" cy="80" r="20" class="ft"/><text x="696" y="86" text-anchor="middle" class="tw mono" font-weight="700">3</text><text x="820" y="72" text-anchor="middle" class="t" font-size="15" font-weight="700">VIF and training samples</text><text x="820" y="96" text-anchor="middle" class="ts">70/30 spatial split</text></g>
+            <g><rect x="660" y="180" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="696" cy="230" r="20" class="ft"/><text x="696" y="236" text-anchor="middle" class="tw mono" font-weight="700">4</text><text x="820" y="222" text-anchor="middle" class="t" font-size="15" font-weight="700">Training and tuning</text><text x="820" y="246" text-anchor="middle" class="ts">RF · XGBoost · LR</text></g>
+            <g><rect x="340" y="180" width="280" height="100" rx="16" class="sf" stroke="var(--line)"/><circle cx="376" cy="230" r="20" class="ft"/><text x="376" y="236" text-anchor="middle" class="tw mono" font-weight="700">5</text><text x="500" y="222" text-anchor="middle" class="t" font-size="15" font-weight="700">Validation and interpretation</text><text x="500" y="246" text-anchor="middle" class="ts">ROC-AUC · SHAP</text></g>
+            <g><rect x="20" y="180" width="280" height="100" rx="16" class="fg" opacity=".14"/><rect x="20" y="180" width="280" height="100" rx="16" fill="none" class="sG"/><circle cx="56" cy="230" r="20" class="fg"/><text x="56" y="236" text-anchor="middle" class="tw mono" font-weight="700">6</text><text x="180" y="222" text-anchor="middle" class="t" font-size="15" font-weight="700">Susceptibility map</text><text x="180" y="246" text-anchor="middle" class="ts">5 classes · decision layer</text></g>
+          </g>
+          <g stroke="var(--ink-faint)" stroke-width="1.6" fill="none"><path d="M302 80h34" marker-end="url(#ar2)"/><path d="M622 80h34" marker-end="url(#ar2)"/><path d="M800 132v44" marker-end="url(#ar2)"/><path d="M658 230h-34" marker-end="url(#ar2)"/><path d="M338 230h-34" marker-end="url(#ar2)"/></g>
+        </svg>
+      </div>
+      <figcaption><b>Figure 4</b><span>The standard workflow from inventory to final map. Steps 4 and 5 are repeated until performance stabilises on independent test data.</span></figcaption>
+    </figure>
+    <ol class="steps-v">
+      <li><b>Harmonise the spatial grid</b>Reproject all layers to one coordinate system (such as UTM 36N for northern Jordan) with the same cell size and study-area extent, using bilinear interpolation for continuous data and nearest neighbour for categorical data.</li>
+      <li><b>Extract factor values</b>at each training point (positive and negative), and convert categorical factors (such as lithology) to one-hot or target encoding.</li>
+      <li><b>Spatial split</b>Divide the study area into blocks or use spatial clustering (k-means on coordinates), then assign blocks to training and testing, to reduce leakage caused by spatial autocorrelation.</li>
+      <li><b>Tune parameters</b>with a grid or random search and spatial cross-validation (spatial k-fold).</li>
+      <li><b>Predict probabilities</b>for every pixel in the area, then classify into five classes with natural breaks (Jenks) or quantiles.</li>
+    </ol>
+
+    <h2 id="validation"><span class="num">07</span>Accuracy validation: ROC-AUC and beyond</h2>
+    <p>The ROC curve plots the true positive rate (sensitivity) against the false positive rate at every possible probability threshold. The area under it (AUC) is the probability that the model gives a random landslide location a higher probability than a random stable location.</p>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 760 360" role="img" aria-label="An illustrative ROC curve">
+          <g class="grid"><line x1="80" y1="40" x2="440" y2="40"/><line x1="80" y1="105" x2="440" y2="105"/><line x1="80" y1="170" x2="440" y2="170"/><line x1="80" y1="235" x2="440" y2="235"/><line x1="170" y1="40" x2="170" y2="300"/><line x1="260" y1="40" x2="260" y2="300"/><line x1="350" y1="40" x2="350" y2="300"/><line x1="440" y1="40" x2="440" y2="300"/></g>
+          <path d="M80 300H440M80 300V40" class="stk" stroke-width="1.5" fill="none"/>
+          <g class="tf mono" font-size="11"><text x="80" y="320" text-anchor="middle">0</text><text x="170" y="320" text-anchor="middle">0.25</text><text x="260" y="320" text-anchor="middle">0.5</text><text x="350" y="320" text-anchor="middle">0.75</text><text x="440" y="320" text-anchor="middle">1</text><text x="68" y="304" text-anchor="end">0</text><text x="68" y="174" text-anchor="end">0.5</text><text x="68" y="44" text-anchor="end">1</text></g>
+          <text x="260" y="348" text-anchor="middle" class="ts" font-size="12">False positive rate (1 − specificity)</text>
+          <text x="26" y="170" text-anchor="middle" class="ts" font-size="12" transform="rotate(-90 26 170)">Sensitivity (TPR)</text>
+          <path d="M80 300 L440 40" class="sti" stroke-dasharray="6 5" fill="none"/>
+          <path d="M80 300 L98 222 L116 175.2 L152 128.4 L206 92 L260 71.2 L350 50.4 L440 40" fill="none" class="sG" stroke-width="2.5"/>
+          <path d="M80 300 L87.2 209 L98 144 L116 102.4 L152 71.2 L206 53 L296 43.9 L440 40" fill="none" class="sT" stroke-width="3"/>
+          <path d="M80 300 L87.2 209 L98 144 L116 102.4 L152 71.2 L206 53 L296 43.9 L440 40 L440 300Z" class="ft" opacity=".08"/>
+          <g font-size="13">
+            <rect x="480" y="50" width="250" height="170" rx="14" class="bg"/>
+            <line x1="500" y1="82" x2="530" y2="82" class="sT" stroke-width="3"/><text x="540" y="86" class="t" font-weight="600">RF / XGBoost</text><text x="715" y="86" text-anchor="end" class="ft mono" font-weight="700">≈ 0.93</text>
+            <line x1="500" y1="116" x2="530" y2="116" class="sG" stroke-width="2.5"/><text x="540" y="120" class="t" font-weight="600">Logistic Reg.</text><text x="715" y="120" text-anchor="end" class="fg mono" font-weight="700">≈ 0.82</text>
+            <line x1="500" y1="150" x2="530" y2="150" class="sti" stroke-dasharray="6 5"/><text x="540" y="154" class="t" font-weight="600">Random</text><text x="715" y="154" text-anchor="end" class="tf mono">0.50</text>
+            <text x="605" y="196" text-anchor="middle" class="tf" font-size="11.5">Illustrative curves for explanation</text>
+          </g>
+          <g font-size="11.5" class="ts"><rect x="480" y="236" width="250" height="84" rx="14" class="bg"/><text x="605" y="262" text-anchor="middle">0.9 – 1.0 excellent · 0.8 – 0.9 very good</text><text x="605" y="284" text-anchor="middle">0.7 – 0.8 acceptable · &lt; 0.7 poor</text><text x="605" y="306" text-anchor="middle" class="tf">(a common classification in the literature)</text></g>
+        </svg>
+      </div>
+      <figcaption><b>Figure 5</b><span>The ROC curve: the closer the curve to the top-left corner, the better the model discriminates. The dashed line represents a random model (AUC = 0.5).</span></figcaption>
+    </figure>
+    <p>But AUC alone is not enough. Complete the assessment with:</p>
+    <ul>
+      <li><strong>The success rate curve</strong> on training data and the<strong>prediction rate</strong> on independent test data.</li>
+      <li><strong>Accuracy, sensitivity, F1 and kappa</strong> at a 0.5 threshold or the optimal threshold (Youden's J).</li>
+      <li><strong>The SCAI index</strong> (seeded-cell area index): the ratio of each class's area share to its landslide share; high classes should hold a large share of landslides in a small area.</li>
+      <li><strong>Field verification</strong> of a sample of high-susceptibility pixels — nothing replaces a site visit.</li>
+    </ul>
+
+    <h2 id="shap"><span class="num">08</span>Opening the black box: interpretation with SHAP values</h2>
+    <p>Decision makers will not adopt a map whose logic they do not understand. SHAP values, based on Shapley values from cooperative game theory<sup><a href="#r10">[10]</a></sup>, distribute the model's prediction for each pixel among the contributing factors in a mathematically fair way, answering two questions: which factors matter most across the whole area? And why was <em>this particular pixel</em> classified as highly susceptible?</p>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 820 400" role="img" aria-label="Factor importance with SHAP values — an illustrative example">
+          <text x="410" y="28" text-anchor="middle" class="t" font-size="14" font-weight="700">Mean |SHAP| per factor — illustrative example</text>
+          <g font-size="13" class="mono">
+            <text x="190" y="66" text-anchor="end" class="t">Slope</text><rect x="200" y="52" width="520" height="20" rx="5" class="ft"/><text x="728" y="67" class="ts">0.142</text>
+            <text x="190" y="100" text-anchor="end" class="t">Lithology</text><rect x="200" y="86" width="410" height="20" rx="5" class="ft" opacity=".9"/><text x="618" y="101" class="ts">0.112</text>
+            <text x="190" y="134" text-anchor="end" class="t">Dist. to roads</text><rect x="200" y="120" width="340" height="20" rx="5" class="ft" opacity=".82"/><text x="548" y="135" class="ts">0.093</text>
+            <text x="190" y="168" text-anchor="end" class="t">Rainfall</text><rect x="200" y="154" width="290" height="20" rx="5" class="ft" opacity=".74"/><text x="498" y="169" class="ts">0.079</text>
+            <text x="190" y="202" text-anchor="end" class="t">Dist. to drainage</text><rect x="200" y="188" width="240" height="20" rx="5" class="ft" opacity=".66"/><text x="448" y="203" class="ts">0.066</text>
+            <text x="190" y="236" text-anchor="end" class="t">TWI</text><rect x="200" y="222" width="190" height="20" rx="5" class="fg" opacity=".85"/><text x="398" y="237" class="ts">0.052</text>
+            <text x="190" y="270" text-anchor="end" class="t">Curvature</text><rect x="200" y="256" width="150" height="20" rx="5" class="fg" opacity=".75"/><text x="358" y="271" class="ts">0.041</text>
+            <text x="190" y="304" text-anchor="end" class="t">NDVI</text><rect x="200" y="290" width="120" height="20" rx="5" class="fg" opacity=".65"/><text x="328" y="305" class="ts">0.033</text>
+            <text x="190" y="338" text-anchor="end" class="t">Aspect</text><rect x="200" y="324" width="70" height="20" rx="5" class="sf" stroke="var(--line)"/><text x="278" y="339" class="ts">0.019</text>
+          </g>
+          <path d="M200 44v310" class="stk" stroke-width="1"/>
+          <text x="410" y="385" text-anchor="middle" class="tf" font-size="12">Values are hypothetical for explanation; the actual ranking varies with area and data.</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 6</b><span>A global factor-importance plot with SHAP values. In the Jeddah flood-susceptibility study, TRI, TPI and distance from streams had the greatest global influence, while the curve number and land cover drove high-risk predictions locally<sup><a href="#r7">[7]</a></sup>.</span></figcaption>
+    </figure>
+    <p>Newer research goes further: Wang and colleagues (2024) analysed <strong>the spatial distribution of SHAP values</strong> themselves as maps, showing that a factor's importance changes from one region to another<sup><a href="#r6">[6]</a></sup>, while Yu and colleagues (2025) proposed a <strong>causal-spatial</strong> framework that injects expert knowledge through directed acyclic graphs (DAGs) to move the model from "correlation" to "mechanism"<sup><a href="#r8">[8]</a></sup>. This is currently the leading research direction for anyone looking for a PhD topic.</p>
+
+    <h2 id="code"><span class="num">09</span>A practical application: complete Python code</h2>
+    <p>The following example assumes a table (CSV) with factor values for each training point, a target column (1 landslide / 0 stable) and the point coordinates; it applies a spatial block split, then trains, evaluates and interprets an RF:</p>
+    <div class="code"><div class="code-h"><span>landslide_susceptibility.py</span><button type="button">Copy</button></div><pre><span class="k">import</span> pandas <span class="k">as</span> pd, numpy <span class="k">as</span> np
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> RandomForestClassifier
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> GroupKFold
+<span class="k">from</span> sklearn.metrics <span class="k">import</span> roc_auc_score, f1_score, cohen_kappa_score
+<span class="k">from</span> statsmodels.stats.outliers_influence <span class="k">import</span> variance_inflation_factor
+<span class="k">import</span> shap
+
+df = pd.read_csv(<span class="s">"samples.csv"</span>)             <span class="c"># x, y, landslide, slope, twi, ...</span>
+features = [<span class="s">"slope"</span>, <span class="s">"curvature"</span>, <span class="s">"twi"</span>, <span class="s">"tri"</span>, <span class="s">"dist_drain"</span>,
+            <span class="s">"dist_road"</span>, <span class="s">"dist_fault"</span>, <span class="s">"ndvi"</span>, <span class="s">"rain"</span>, <span class="s">"litho_code"</span>]
+
+<span class="c"># 1) Multicollinearity check (VIF)</span>
+X = df[features].astype(float)
+vif = pd.Series([variance_inflation_factor(X.values, i) <span class="k">for</span> i <span class="k">in</span> range(X.shape[<span class="n">1</span>])], index=features)
+print(vif.round(<span class="n">2</span>))                           <span class="c"># drop features with VIF &gt; 10</span>
+
+<span class="c"># 2) Spatial blocks (2 km) to limit spatial autocorrelation leakage</span>
+df[<span class="s">"block"</span>] = (df.x // <span class="n">2000</span>).astype(int).astype(str) + <span class="s">"_"</span> + (df.y // <span class="n">2000</span>).astype(int).astype(str)
+
+aucs = []
+<span class="k">for</span> tr, te <span class="k">in</span> GroupKFold(n_splits=<span class="n">5</span>).split(X, df.landslide, groups=df.block):
+    rf = RandomForestClassifier(n_estimators=<span class="n">500</span>, max_features=<span class="s">"sqrt"</span>,
+                                min_samples_leaf=<span class="n">2</span>, n_jobs=-<span class="n">1</span>, random_state=<span class="n">42</span>)
+    rf.fit(X.iloc[tr], df.landslide.iloc[tr])
+    p = rf.predict_proba(X.iloc[te])[:, <span class="n">1</span>]
+    aucs.append(roc_auc_score(df.landslide.iloc[te], p))
+print(<span class="f">f</span><span class="s">"Spatial CV AUC = {np.mean(aucs):.3f} ± {np.std(aucs):.3f}"</span>)
+
+<span class="c"># 3) Explain with SHAP (TreeExplainer is exact &amp; fast for RF)</span>
+explainer = shap.TreeExplainer(rf)
+sv = explainer.shap_values(X.iloc[te])
+shap.summary_plot(sv[<span class="n">1</span>] <span class="k">if</span> isinstance(sv, list) <span class="k">else</span> sv[..., <span class="n">1</span>], X.iloc[te])</pre></div>
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>From points to map</b>After training, read the factor layers as one stack with <code>rasterio</code>, reshape them into an array (pixels × factors), then apply <code>rf.predict_proba</code> in batches and reshape the output into a GeoTIFF with the same projection. In ArcGIS Pro this can also be done with the tool <em>Forest-based Classification and Regression</em>.</div></div>
+
+    <h2 id="amman"><span class="num">10</span>Case study: East Amman</h2>
+    <p>East Amman is a typical case of our region's challenges: a semi-arid climate where rain falls in short, intense storms after long dry spells, a dissected valley terrain, and fast urban growth on slopes accompanied by road cuts and earthworks. This mix makes human factors (distance from roads, land-cover change) as important as natural ones.</p>
+    <div class="geomap" data-lat="31.955" data-lng="35.99" data-zoom="12" data-rect="31.915,35.94,31.995,36.06" data-label="East Amman (approximate boundary)"></div>
+    <p style="font-size:14px;color:var(--ink-faint);margin-top:-1em">Interactive map: drag the slider to compare the topographic map (contours and valleys) with the satellite image of the same area, and notice how buildings spread over slopes and valley sides. The dashed frame is approximate for illustration and is not the official study-area boundary.</p>
+    <div class="fig-2">
+      <figure style="margin:0"><img src="../assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-960.webp" alt="Shaded LiDAR elevation model revealing old landslide scars along the Cedar River, Washington" loading="lazy" decoding="async"><figcaption><b>Image</b><span>A shaded LiDAR elevation model (hillshade) revealing old landslide scars that are hard to see in ordinary imagery — Washington State.</span></figcaption></figure>
+      <figure style="margin:0"><img src="../assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="Riyadh captured by Sentinel-2 — Copernicus programme" loading="lazy" decoding="async"><figcaption><b>Image</b><span>A Sentinel-2 image of Riyadh: optical imagery complements LiDAR with time-varying information on urban growth and land cover.</span></figcaption></figure>
+    </div>
+    <p>The research method combined LiDAR data to derive topographic factors at high resolution, satellite imagery for land and vegetation cover, and AI models to produce the susceptibility map, then linked the results to disaster-management and planning requirements. For the detailed results and full figures, see the published thesis in the Dar Al-Mandumah database<sup><a href="#r1">[1]</a></sup>.</p>
+
+    <h2 id="decision"><span class="num">11</span>From map to decision</h2>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Susceptibility class</th><th>Planning recommendation</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip" style="background:rgba(46,139,87,.12);color:var(--green);border:0">Very low · low</span></td><td>Building allowed under the usual requirements.</td></tr>
+        <tr><td><span class="chip" style="background:rgba(201,138,27,.14);color:var(--amber);border:0">Moderate</span></td><td>A simplified geotechnical study before permitting, and surface-drainage control.</td></tr>
+        <tr><td><span class="chip" style="background:rgba(194,70,59,.12);color:var(--red);border:0">High</span></td><td>A mandatory detailed geotechnical study, and stabilisation measures (retaining walls, deep drainage).</td></tr>
+        <tr><td><span class="chip" style="background:var(--red);color:#fff;border:0">Very high</span></td><td>Restrict building, prioritise monitoring and early-warning systems (inclinometers and moisture sensors), and review existing roads.</td></tr>
+      </tbody></table></div>
+    <p>To turn susceptibility into a time-based warning, the map is linked to <strong>rainfall threshold</strong> models (intensity–duration) and near-real-time rainfall data, which is what regional warning systems around the world do. The same approach can also be extended to a <strong>multi-hazard assessment</strong> that combines landslides and flash floods in one decision layer.</p>
+
+    <h2 id="faq"><span class="num">12</span>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Does a susceptibility map predict when a landslide will happen?</summary><p>No. A susceptibility map identifies <em>where</em> a landslide is likely to occur spatially, based on relatively stable factors. Timing requires rainfall-threshold models and real-time monitoring systems (inclinometers, soil moisture, GNSS).</p></details>
+      <details><summary>What is the best AI model for this kind of analysis?</summary><p>There is no absolute best model. RF and XGBoost usually give high, similar performance with good interpretability through SHAP. Deep models such as CNN–LSTM excel when dense temporal data and a large inventory are available. What matters is rigorous validation and comparison with a baseline.</p></details>
+      <details><summary>Can the work be done without LiDAR data?</summary><p>Yes. Fusing several free 30 m elevation models (SRTM, ASTER and Copernicus DEM) approaches LiDAR performance according to the 2026 study cited above, noting that very small landslides may not be captured at this resolution.</p></details>
+      <details><summary>How many landslides are enough to train a reliable model?</summary><p>There is no magic number, but robust studies usually use at least several hundred cases. With a small inventory (fewer than 100), prefer simpler models (LR, or RF with conservative parameters) and avoid deep learning.</p></details>
+      <details><summary>What is the difference between random and spatial validation?</summary><p>A random split puts neighbouring points in both training and testing, so the model benefits from spatial similarity and gives optimistic accuracy. Spatial validation separates whole geographic blocks, measuring the model's ability to generalise to areas it has not seen.</p></details>
+    </div>
+
+    <h2 id="refs"><span class="num">13</span>References</h2>
+    <ol class="refs">
+      <li id="r1">Bani Younes, B. E., Al-Adhamat, R. A. N., &amp; Al-Fuqara, A. M. (2023). <i>The Use of Artificial Intelligence "AI", Remote Sensing and LiDAR Data to Investigate Landslide Susceptibility and Disaster Management in the East of Amman, Jordan</i> (Master's thesis). Al al-Bayt University, Mafraq. <a href="https://search.mandumah.com/Record/1489777" target="_blank" rel="noopener">search.mandumah.com/Record/1489777</a></li>
+      <li id="r2">Guzzetti, F., Carrara, A., Cardinali, M., &amp; Reichenbach, P. (1999). Landslide hazard evaluation: a review of current techniques and their application in a multi-scale study, Central Italy. <i>Geomorphology</i>, 31(1–4), 181–216. <a href="https://doi.org/10.1016/S0169-555X(99)00078-1" target="_blank" rel="noopener">doi:10.1016/S0169-555X(99)00078-1</a></li>
+      <li id="r3">Agboola, G. O., et al. (2024). Optimizing landslide susceptibility mapping using machine learning and geospatial techniques. <i>Ecological Informatics</i>. <a href="https://consensus.app/papers/details/w:a49d7a0a-773f-42a5-a873-39c00a30010e/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r4">Abedin, J., et al. (2026). Enhancing the performance of medium-resolution DEM-based landslide susceptibility maps with machine learning algorithms: a case study of Watauga County, North Carolina. <i>Geoenvironmental Disasters</i>. <a href="https://consensus.app/papers/details/w:ef104353-6484-4af5-a329-a74403dca44e/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r5">Teng, F., et al. (2026). Remote sensing-based landslide prediction and risk assessment using a hybrid CNN–LSTM deep learning model. <i>Scientific Reports</i>. <a href="https://consensus.app/papers/details/w:c38d3151-b411-4529-be1e-e2b406657c02/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r6">Wang, N., et al. (2024). On the use of explainable AI for susceptibility modeling: Examining the spatial pattern of SHAP values. <i>Geoscience Frontiers</i>. <a href="https://consensus.app/papers/details/w:c3cd26ae-0494-4eb5-b3e5-d20f2e81f91f/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r7">Zerouali, B., et al. (2025). Flood susceptibility mapping in arid urban areas using SHAP-enhanced stacked ensemble learning: A case study of Jeddah. <i>Journal of Environmental Management</i>. <a href="https://consensus.app/papers/details/w:f0e8e77c-d7ba-43b5-86f9-015bb76e195a/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r8">Yu, B., et al. (2025). A Causal-Spatial Explainability Framework for Geological Hazard Susceptibility Modeling. <i>JGR: Machine Learning and Computation</i>. <a href="https://consensus.app/papers/details/w:bdb743b7-5ab2-4a6a-8683-4cafde23abe3/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r9">Breiman, L. (2001). Random Forests. <i>Machine Learning</i>, 45, 5–32. <a href="https://doi.org/10.1023/A:1010933404324" target="_blank" rel="noopener">doi:10.1023/A:1010933404324</a></li>
+      <li id="r10">Lundberg, S. M., &amp; Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. <i>NeurIPS 2017</i>. <a href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener">arXiv:1705.07874</a></li>
+      <li id="r11">Chen, T., &amp; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. <i>Proc. 22nd ACM SIGKDD</i>, 785–794. <a href="https://doi.org/10.1145/2939672.2939785" target="_blank" rel="noopener">doi:10.1145/2939672.2939785</a></li>
+      <li id="r12">Brenning, A. (2012). Spatial cross-validation and bootstrap for the assessment of prediction rules in remote sensing: The R package sperrorest. <i>IEEE IGARSS 2012</i>, 5372–5375. <a href="https://doi.org/10.1109/IGARSS.2012.6352393" target="_blank" rel="noopener">doi:10.1109/IGARSS.2012.6352393</a></li>
+    </ol>
+
+    <div class="cite">
+      <h4>Cite this article</h4>
+      <div class="txt" id="cite-txt">Bani Younes, B. (2026). AI and LiDAR for landslide susceptibility prediction: the complete methodology [in Arabic]. GeoAI Lab. https://bahabaniyounes.github.io/article-ai-disaster-risk-prediction.html</div>
+      <button class="mini" data-copy="#cite-txt" data-msg="Citation copied ✓"><svg class="ic ic-sm"><use href="#i-copy"/></svg>Copy citation</button>
+    </div>
+
+    <div class="author">
+      <div class="av">BB</div>
+      <div><h4>Baha Aldeen Bani Younes</h4><small>MEng · GIS, GeoAI &amp; Remote Sensing</small>
+        <p>GIS and remote sensing engineer and researcher specialising in natural-hazard modelling with AI and LiDAR. I apply this methodology to your area's data to support planning and permitting decisions.</p>
+        <a href="index.html#contact" class="btn btn-p btn-sm">Request a susceptibility study for your area</a></div>
+    </div>
+  </article>
+
+  <aside class="aside aside-r">
+    <div class="box"><h6>Share the article</h6><div class="share">
+      <button data-share aria-label="Share"><svg class="ic ic-sm"><use href="#i-share"/></svg></button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahabaniyounes.github.io%2Farticle-ai-disaster-risk-prediction.html" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a>
+      <button data-copy="url" data-msg="Link copied ✓" aria-label="Copy link"><svg class="ic ic-sm"><use href="#i-link"/></svg></button>
+      <button data-print aria-label="Print"><svg class="ic ic-sm"><use href="#i-print"/></svg></button></div></div>
+    <div class="box"><h6>Methodology card</h6><div class="kf">
+      <div><span>Data</span><b>LiDAR · S2</b></div><div><span>Models</span><b>RF · XGB · LR</b></div><div><span>Validation</span><b>Spatial CV</b></div><div><span>Metric</span><b>ROC-AUC</b></div><div><span>Interpretation</span><b>SHAP</b></div><div><span>Output</span><b>5 classes</b></div></div></div>
+    <div class="box"><h6>In the research database</h6><a href="research.html" class="link-arrow" style="font-size:13px">9 recent hazard studies <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+  </aside>
+</div>
+
+<section class="rel">
+  <div class="wrap">
+    <div class="split"><div class="sh" style="margin:0"><div class="eyebrow">Keep reading</div><h2 style="font-size:28px">Related articles</h2></div><a href="blog.html" class="btn btn-g btn-sm">All articles</a></div>
+    <div class="cards">
+      <a class="card" href="article-svm-land-use-change.html"><div class="card-img"><img src="../assets/img/agriculture-in-saudi-arabia-esa344584-960.webp" alt="Centre-pivot irrigation fields in Saudi Arabia from satellite imagery — a classic land-cover classification example" loading="lazy" decoding="async"><span class="card-cat">Land-cover classification</span></div><div class="card-b"><h3>Land-use classification with SVM</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card" href="article-remote-sensing-water-monitoring.html"><div class="card-img"><img src="../assets/img/dead-sea-satellite-2019-07-960.webp" alt="The Dead Sea and its southern evaporation ponds — Landsat 8, July 2019" loading="lazy" decoding="async"><span class="card-cat">Water resources</span></div><div class="card-b"><h3>Monitoring water bodies and floods</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a>
+      <a class="card" href="article-sentinel2-urban-change.html"><div class="card-img"><img src="../assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="Riyadh captured by Sentinel-2 — Copernicus programme" loading="lazy" decoding="async"><span class="card-cat">Urban change</span></div><div class="card-b"><h3>Monitoring urban expansion with Sentinel-2</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab</small></span></a><p>GIS, remote sensing and geospatial AI — turning earth observation data into documented knowledge and actionable decisions.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="Email"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>Site</h5><a href="services.html">Services</a><a href="work.html">Work</a><a href="blog.html">Articles</a><a href="about.html">About</a><a href="quote.html">Request a quote</a><a href="researchers.html">For researchers</a><a href="index.html#contact">Contact</a></div>
+      <div class="ftr-l"><h5>Knowledge</h5><a href="research.html">Research database</a><a href="arcgis-tools.html">ArcGIS Pro library</a><a href="geoai.html">GeoAI hub</a><a href="glossary.html">Glossary</a><a href="learn.html">Learning paths</a><a href="tools.html">Interactive tools</a><a href="coordinates.html">Coordinate converter</a><a href="data-sources.html">Free data sources</a><a href="library.html">Library</a><a href="courses.html">University courses</a><a href="software.html">Software</a><a href="maps.html">Interactive maps</a><a href="resources.html">Resources</a></div>
+      <div><h5>CV</h5><p style="margin:0 0 10px">Up-to-date CV, ready to download.</p><a class="btn btn-g btn-sm" href="../assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>Download CV (PDF)</a></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> Baha Aldeen Bani Younes — All rights reserved</span><span><a href="credits.html" style="text-decoration:underline">Image credits</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="../assets/js/config.js?v=5.0"></script>
+<script src="../assets/js/site.js?v=5.0"></script>
+<script src="../assets/js/site-content.js?v=5.0"></script>
+<script src="../assets/js/integrations.js?v=5.0"></script>
+<script src="../assets/js/geomap.js?v=5.0"></script>
+</body>
+</html>

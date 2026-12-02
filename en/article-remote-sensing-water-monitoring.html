@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring Water Bodies and Floods with Remote Sensing: NDWI, MNDWI, Radar and Deep Learning | Baha Aldeen Bani Younes — GeoAI Lab</title>
+<meta name="description" content="A comprehensive scientific guide to monitoring water bodies: the spectral signature of water, NDWI, MNDWI and AWEI with worked examples, Otsu thresholding, flood mapping with Sentinel-1 radar, recent deep-learning models, and Earth Engine code for a reservoir-area time series.">
+<meta name="author" content="Baha Aldeen Bani Younes">
+<link rel="canonical" href="https://bahabaniyounes.github.io/en/article-remote-sensing-water-monitoring.html">
+<link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/article-remote-sensing-water-monitoring.html"><link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/article-remote-sensing-water-monitoring.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/article-remote-sensing-water-monitoring.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:site_name" content="Baha Aldeen Bani Younes — GeoAI Lab">
+<meta property="og:title" content="Monitoring Water Bodies and Floods with Remote Sensing: NDWI, MNDWI, Radar and Deep Learning"><meta property="og:description" content="A comprehensive scientific guide to monitoring water bodies: the spectral signature of water, NDWI, MNDWI and AWEI with worked examples, Otsu thresholding, flood mapping with Sentinel-1 radar, recent deep-learning models, and Earth Engine code for a reservoir-area time series."><meta property="og:url" content="https://bahabaniyounes.github.io/en/article-remote-sensing-water-monitoring.html">
+<meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/dead-sea-satellite-2019-07-960.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2326'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23F4EFE6' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=5.0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Monitoring Water Bodies and Floods with Remote Sensing: NDWI, MNDWI, Radar and Deep Learning", "description": "A comprehensive scientific guide to monitoring water bodies: the spectral signature of water, NDWI, MNDWI and AWEI with worked examples, Otsu thresholding, flood mapping with Sentinel-1 radar, recent deep-learning models, and Earth Engine code for a reservoir-area time series.", "inLanguage": "en", "author": {"@type": "Person", "name": "Baha Aldeen Eyad Bani Younes", "url": "https://bahabaniyounes.github.io/en/about.html"}, "image": "https://bahabaniyounes.github.io/assets/img/dead-sea-satellite-2019-07-960.webp", "mainEntityOfPage": "https://bahabaniyounes.github.io/en/article-remote-sensing-water-monitoring.html", "dateModified": "2026-11-29"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-5.5 6L8 18M16 6l5.5 6-5.5 6"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol><symbol id="i-mount" viewBox="0 0 24 24"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol><symbol id="i-sat" viewBox="0 0 24 24"><path d="m13 7 4-4 4 4-4 4M7 13l-4 4 4 4 4-4"/><path d="m9 9 6 6M14 10l-4 4"/><path d="M16 21a5 5 0 0 0 5-5M16 17.5a1.5 1.5 0 0 0 1.5-1.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol></svg>
+<a class="sr" href="#main">Skip to content</a>
+<header class="hdr always">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Home"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="services.html">Services</a><a href="work.html">Work</a><div class="nav-dd"><button type="button" class="nav-dt" aria-expanded="false" aria-controls="dd-k">Knowledge</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">References</span><a href="research.html"><b>Research database</b><small>100+ peer-reviewed studies</small></a><a href="arcgis-tools.html"><b>ArcGIS Pro library</b><small>77 tools with ArcPy and docs</small></a><a href="geoai.html"><b>GeoAI hub</b><small>Algorithms and foundation models</small></a><a href="glossary.html"><b>Glossary</b><small>English – Arabic terms</small></a><a href="data-sources.html"><b>Free data sources</b><small>USGS, OSM, Saudi &amp; Jordan portals</small></a><a href="library.html"><b>Library</b><small>Textbooks, open books &amp; learning sites</small></a></div><div class="dd-col"><span class="dd-h">Learn & tools</span><a href="learn.html"><b>Learning paths</b><small>From beginner to advanced</small></a><a href="tools.html"><b>Interactive tools</b><small>AHP calculator and NDVI lab</small></a><a href="coordinates.html"><b>Coordinate converter</b><small>UTM, DMS, distance &amp; scale</small></a><a href="courses.html"><b>University courses</b><small>Topics &amp; textbooks per course</small></a><a href="software.html"><b>Software directory</b><small>GIS, RS, LiDAR &amp; Python tools</small></a><a href="maps.html"><b>Interactive maps</b><small>Before/after imagery</small></a><a href="resources.html"><b>Resources</b><small>Ready scripts and CV</small></a><a href="researchers.html"><b>For researchers</b><small>Thesis guidance with integrity</small></a></div></div></div><a href="blog.html" class="on">Articles</a><a href="about.html">About</a><a href="../article-remote-sensing-water-monitoring.html" lang="ar" class="lang-sw">العربية</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">Start a project</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="ahero">
+  <div class="ahero-bg"><img src="../assets/img/dead-sea-satellite-2019-07-1600.webp" alt="The Dead Sea and its southern evaporation ponds — Landsat 8, July 2019"></div><div class="img-credit ltr">Dead Sea — Landsat 8 (July 2019) — NASA / USGS Landsat 8 · <a href="credits.html">Public domain</a></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="blog.html">Articles</a><span>/</span><span>Water resources</span></div>
+    <span class="cat-pill">Water resources · hydrological hazards</span>
+    <h1>Monitoring water bodies and floods: NDWI, MNDWI, radar and deep learning</h1>
+    <p class="dek">In one of the most water-scarce regions on Earth, monitoring every reservoir, dam, lake and wadi is a priority. A guide explaining why water looks dark in infrared, how to choose the right index and threshold, when to turn to radar, and what deep learning added in 2025–2026.</p>
+    <div class="ameta"><span class="au"><span class="av">BB</span>Baha Aldeen Bani Younes</span><span><svg class="ic ic-sm"><use href="#i-cal"/></svg>Published 11 July 2026 · updated 24 November 2026</span><span><svg class="ic ic-sm"><use href="#i-clock"/></svg>17 min read</span><span><svg class="ic ic-sm"><use href="#i-book"/></svg>11 peer-reviewed references</span></div>
+  </div>
+</section>
+
+<div class="alayout">
+  <aside class="aside"><div class="toc-t">Contents</div><ol class="toc" data-toc></ol></aside>
+  <article class="prose">
+    <div class="toc-m"><details><summary>Contents</summary><ol class="toc" data-toc></ol></details></div>
+
+    <div class="tldr">
+      <h4><svg class="ic ic-sm"><use href="#i-check"/></svg> The summary in 60 seconds</h4>
+      <ul>
+        <li>Water <strong>strongly absorbs near and shortwave</strong> infrared; this is the physics behind every water index.</li>
+        <li><strong>MNDWI</strong> outperforms NDWI in cities and arid environments because it replaces NIR with SWIR, which buildings and soil reflect strongly.</li>
+        <li>Do not fix the threshold at zero; compute it automatically with the <strong>Otsu</strong> method for each scene.</li>
+        <li>For floods under cloud: <strong>Sentinel-1</strong> radar — calm water looks black because of specular reflection.</li>
+        <li>Recent deep-learning models reached IoU ≈ 0.97 for extracting lakes in an arid environment using bands B4, B8 and B11.</li>
+      </ul>
+    </div>
+
+    <p class="lead">Jordan and Saudi Arabia are among the most water-scarce countries in the world, where water security depends on dams, reservoirs and wells that swing sharply between droughts and flash floods. Remote sensing lets you monitor every water body regularly at almost no cost, from the retreating Dead Sea to small dam lakes.</p>
+    <p>In this guide we start from the physics of light interacting with water, then build the indices and compute them with numerical examples, choose the threshold objectively, move to radar for floods, and review what deep learning has recently achieved.</p>
+
+    <h2 id="physics"><span class="num">01</span>Why does water look dark? The physics of reflectance</h2>
+    <p>Clear water reflects a small share of visible light (highest in blue and green), but it <strong>absorbs near and shortwave infrared almost completely</strong>. By contrast, vegetation reflects NIR strongly, and soil and buildings reflect SWIR strongly. Water indices exploit this contrast. The figure below compares typical reflectance in three bands for five surfaces and computes both indices for each:</p>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 400" role="img" aria-label="Surface reflectance in three bands and index values">
+          <g class="grid"><line x1="70" y1="100" x2="860" y2="100"/><line x1="70" y1="160" x2="860" y2="160"/><line x1="70" y1="220" x2="860" y2="220"/></g>
+          <path d="M70 280H860" class="stk" stroke-width="1.3"/>
+          <g class="tf mono" font-size="10.5" text-anchor="end"><text x="62" y="284">0</text><text x="62" y="224">0.15</text><text x="62" y="164">0.30</text><text x="62" y="104">0.45</text></g>
+          <!-- scale: 1.0 reflectance = 400px -> 0.15 = 60px -->
+          <g transform="translate(95 0)">
+            <rect x="0" y="252" width="34" height="28" class="ft"/><rect x="38" y="272" width="34" height="8" class="fg"/><rect x="76" y="276" width="34" height="4" class="fa"/>
+            <text x="55" y="304" text-anchor="middle" class="t" font-size="13" font-weight="700">Clear water</text>
+            <text x="55" y="328" text-anchor="middle" class="mono ft" font-size="12">NDWI +0.56</text><text x="55" y="348" text-anchor="middle" class="mono ft" font-size="12">MNDWI +0.75</text></g>
+          <g transform="translate(255 0)">
+            <rect x="0" y="232" width="34" height="48" class="ft"/><rect x="38" y="256" width="34" height="24" class="fg"/><rect x="76" y="272" width="34" height="8" class="fa"/>
+            <text x="55" y="304" text-anchor="middle" class="t" font-size="13" font-weight="700">Turbid water</text>
+            <text x="55" y="328" text-anchor="middle" class="mono ft" font-size="12">NDWI +0.33</text><text x="55" y="348" text-anchor="middle" class="mono ft" font-size="12">MNDWI +0.71</text></g>
+          <g transform="translate(415 0)">
+            <rect x="0" y="224" width="34" height="56" class="ft"/><rect x="38" y="192" width="34" height="88" class="fg"/><rect x="76" y="168" width="34" height="112" class="fa"/>
+            <text x="55" y="304" text-anchor="middle" class="t" font-size="13" font-weight="700">Buildings</text>
+            <text x="55" y="328" text-anchor="middle" class="mono fr" font-size="12">NDWI −0.22</text><text x="55" y="348" text-anchor="middle" class="mono fr" font-size="12">MNDWI −0.33</text></g>
+          <g transform="translate(575 0)">
+            <rect x="0" y="252" width="34" height="28" class="ft"/><rect x="38" y="100" width="34" height="180" class="fg"/><rect x="76" y="200" width="34" height="80" class="fa"/>
+            <text x="55" y="304" text-anchor="middle" class="t" font-size="13" font-weight="700">Vegetation</text>
+            <text x="55" y="328" text-anchor="middle" class="mono fr" font-size="12">NDWI −0.73</text><text x="55" y="348" text-anchor="middle" class="mono fr" font-size="12">MNDWI −0.48</text></g>
+          <g transform="translate(735 0)">
+            <rect x="0" y="212" width="34" height="68" class="ft"/><rect x="38" y="160" width="34" height="120" class="fg"/><rect x="76" y="128" width="34" height="152" class="fa"/>
+            <text x="55" y="304" text-anchor="middle" class="t" font-size="13" font-weight="700">Dry soil</text>
+            <text x="55" y="328" text-anchor="middle" class="mono fr" font-size="12">NDWI −0.28</text><text x="55" y="348" text-anchor="middle" class="mono fr" font-size="12">MNDWI −0.38</text></g>
+          <g font-size="12"><rect x="300" y="22" width="12" height="12" class="ft"/><text x="318" y="33" class="ts mono">Green (B3)</text><rect x="420" y="22" width="12" height="12" class="fg"/><text x="438" y="33" class="ts mono">NIR (B8)</text><rect x="530" y="22" width="12" height="12" class="fa"/><text x="548" y="33" class="ts mono">SWIR1 (B11)</text></g>
+          <text x="450" y="386" text-anchor="middle" class="tf" font-size="11.5">Typical reflectance values for illustration; indices computed directly from them</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 1</b><span>Only water gives positive values in both indices. Note that turbidity (suspended sediment) raises NIR reflectance and lowers NDWI from 0.56 to 0.33, while MNDWI stays high (0.71) because SWIR is still absorbed — another reason to prefer MNDWI. Try the values yourself in the <a href="research.html#learn">interactive calculator</a>.</span></figcaption>
+    </figure>
+
+    <h2 id="indices"><span class="num">02</span>Water indices: formulas and thresholds</h2>
+    <div class="formula"><span class="lbl">NDWI · McFeeters 1996</span>
+      <div class="eq">NDWI = <span class="frac"><span>Green − NIR</span><span>Green + NIR</span></span> = <span class="frac"><span>B3 − B8</span><span>B3 + B8</span></span></div>
+      <div class="where">The original index for highlighting open water<sup><a href="#r1">[1]</a></sup>. It is sometimes confused with Gao's NDWI (1996), which measures vegetation moisture using NIR and SWIR — a completely different index now called NDMI.</div>
+    </div>
+    <div class="formula"><span class="lbl">MNDWI · Xu 2006</span>
+      <div class="eq">MNDWI = <span class="frac"><span>Green − SWIR1</span><span>Green + SWIR1</span></span> = <span class="frac"><span>B3 − B11</span><span>B3 + B11</span></span></div>
+      <div class="where">Replacing NIR with SWIR suppresses the signal of buildings and soil, which reflect SWIR strongly<sup><a href="#r2">[2]</a></sup>.</div>
+    </div>
+    <div class="formula"><span class="lbl">AWEI<sub>nsh</sub> · Feyisa et al. 2014</span>
+      <div class="eq">AWEI<sub>nsh</sub> = 4 (B3 − B11) − (0.25 · B8 + 2.75 · B12)</div>
+      <div class="where">The automated water extraction index, designed to maximise separation between water and dark surfaces with a more stable zero threshold<sup><a href="#r3">[3]</a></sup>. There is an AWEI<sub>sh</sub> version for scenes with many shadows.</div>
+    </div>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Index</th><th>Best environment</th><th>Common error sources</th></tr></thead>
+      <tbody>
+        <tr><td><b>NDWI</b></td><td>Natural lakes, vegetated areas</td><td>Dark buildings, high turbidity</td></tr>
+        <tr><td><b>MNDWI</b></td><td>Cities, arid environments, reservoirs</td><td>Mountain and tall-building shadows, snow</td></tr>
+        <tr><td><b>AWEI</b></td><td>Large mixed scenes</td><td>Highly reflective (saline) surfaces</td></tr>
+      </tbody></table></div>
+    <div class="call warn"><div class="ci"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>Challenges specific to our region</b>Sabkhas and salt flats (such as around the Dead Sea and the Gulf coasts), shadows in deep wadis and dark asphalt surfaces are all sources of false positives. Always pair the index with a slope mask (excluding steep slopes where water cannot settle) and the SCL shadow layer.</div></div>
+
+    <h2 id="otsu"><span class="num">03</span>Choosing the threshold objectively: Otsu's method</h2>
+    <p>Fixing the threshold at zero is a common mistake. The optimal value changes with sensor, season and turbidity. Otsu's method<sup><a href="#r4">[4]</a></sup> assumes the histogram of index values is bimodal (water / land) and picks the threshold that <strong>maximises the variance between the two classes</strong>:</p>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 800 340" role="img" aria-label="Histogram of MNDWI values and the Otsu threshold">
+          <path d="M80 300H720" class="stk" stroke-width="1.3"/>
+          <g class="tf mono" font-size="11" text-anchor="middle"><text x="80" y="320">−1</text><text x="240" y="320">−0.5</text><text x="400" y="320">0</text><text x="560" y="320">0.5</text><text x="720" y="320">1</text></g>
+          <path d="M120 300 C 220 300, 250 70, 304 70 S 390 300, 455 300 Z" class="fa" opacity=".35"/>
+          <path d="M120 300 C 220 300, 250 70, 304 70 S 390 300, 455 300" fill="none" class="sA" stroke-width="2"/>
+          <path d="M470 300 C 515 300, 528 165, 560 165 S 610 300, 660 300 Z" class="ft" opacity=".35"/>
+          <path d="M470 300 C 515 300, 528 165, 560 165 S 610 300, 660 300" fill="none" class="sT" stroke-width="2"/>
+          <path d="M440 40V300" class="sR" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <text x="448" y="58" class="fr mono" font-size="13" font-weight="700">t* ≈ 0.12</text>
+          <text x="304" y="58" text-anchor="middle" class="t" font-size="14" font-weight="700">Land</text>
+          <text x="560" y="152" text-anchor="middle" class="t" font-size="14" font-weight="700">Water</text>
+          <text x="400" y="336" text-anchor="middle" class="ts" font-size="12">MNDWI value</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 2</b><span>A bimodal histogram of MNDWI values in a hypothetical scene. The Otsu threshold (red line) sits in the valley between the two peaks and can differ clearly from zero.</span></figcaption>
+    </figure>
+    <div class="formula"><span class="lbl">Otsu 1979</span>
+      <div class="eq">t* = arg max<sub>t</sub> σ<sub>B</sub><sup>2</sup>(t) = ω<sub>0</sub>(t) · ω<sub>1</sub>(t) · [μ<sub>0</sub>(t) − μ<sub>1</sub>(t)]<sup>2</sup></div>
+      <div class="where"><code>ω₀, ω₁</code> are the shares of pixels below and above the threshold, and<code>μ₀, μ₁</code> the mean values in each class. To improve the result, apply Otsu only to a window around water edges (edge Otsu) when water is a small share of the scene.</div>
+    </div>
+
+    <h2 id="sar"><span class="num">04</span>Sentinel-1 radar: seeing floods through clouds</h2>
+    <p>Floods come with storms, and storms come with clouds that block optical satellites. Synthetic aperture radar (SAR) sends microwave pulses that penetrate clouds and work at night. The secret is in how the signal bounces back:</p>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 300" role="img" aria-label="Radar backscatter mechanisms">
+          <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--teal)"/></marker>
+          <marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--gold)"/></marker></defs>
+          <g><rect x="20" y="20" width="270" height="260" rx="16" class="bg"/><text x="155" y="48" text-anchor="middle" class="t" font-size="14" font-weight="700">Calm water — specular reflection</text>
+            <rect x="40" y="70" width="22" height="14" rx="3" class="fn"/><path d="M62 84 L150 210" class="sT" stroke-width="2.2" marker-end="url(#ar5)"/><path d="M150 210 L250 90" class="sG" stroke-width="2.2" marker-end="url(#ar6)"/>
+            <path d="M40 212 Q 70 206 100 212 T 160 212 T 220 212 T 270 212" fill="none" class="sN" stroke-width="2"/><rect x="40" y="214" width="230" height="30" class="fn" opacity=".2"/>
+            <text x="155" y="266" text-anchor="middle" class="ft mono" font-size="12" font-weight="700">Very low σ⁰ → black</text></g>
+          <g><rect x="315" y="20" width="270" height="260" rx="16" class="bg"/><text x="450" y="48" text-anchor="middle" class="t" font-size="14" font-weight="700">Land / vegetation — diffuse scattering</text>
+            <rect x="335" y="70" width="22" height="14" rx="3" class="fn"/><path d="M357 84 L450 205" class="sT" stroke-width="2.2" marker-end="url(#ar5)"/>
+            <g class="sG" stroke-width="1.6"><path d="M450 205 L372 120" marker-end="url(#ar6)"/><path d="M450 205 L420 140" marker-end="url(#ar6)"/><path d="M450 205 L480 140" marker-end="url(#ar6)"/><path d="M450 205 L530 150" marker-end="url(#ar6)"/></g>
+            <path d="M335 212 L355 204 L372 214 L392 202 L412 214 L432 206 L452 214 L472 203 L492 213 L512 205 L532 214 L552 206 L565 212" fill="none" class="sA" stroke-width="2"/>
+            <text x="450" y="266" text-anchor="middle" class="ft mono" font-size="12" font-weight="700">Medium σ⁰ → grey</text></g>
+          <g><rect x="610" y="20" width="270" height="260" rx="16" class="bg"/><text x="745" y="48" text-anchor="middle" class="t" font-size="14" font-weight="700">Buildings — double bounce</text>
+            <rect x="630" y="70" width="22" height="14" rx="3" class="fn"/>
+            <rect x="760" y="120" width="60" height="92" class="bg2" stroke="var(--line)"/><path d="M630 212H860" class="stk" stroke-width="1.6"/>
+            <path d="M652 84 L735 212" class="sT" stroke-width="2.2" marker-end="url(#ar5)"/><path d="M735 212 L760 180" class="sG" stroke-width="2.2"/><path d="M760 180 L660 92" class="sG" stroke-width="2.2" marker-end="url(#ar6)"/>
+            <text x="745" y="266" text-anchor="middle" class="ft mono" font-size="12" font-weight="700">Very high σ⁰ → white</text></g>
+        </svg>
+      </div>
+      <figcaption><b>Figure 3</b><span>The three radar backscatter mechanisms. A calm water surface reflects the signal away from the sensor and looks very dark, which is what makes radar flood mapping possible. The exception: water inside cities and forests can produce a strong, misleading double bounce.</span></figcaption>
+    </figure>
+    <p>The classical approach: compare a pre-flood image with a post-flood image (backscatter difference or ratio in decibels) with a threshold, then remove permanent water using JRC Global Surface Water<sup><a href="#r5">[5]</a></sup> and a slope mask. Recent research has moved to deep learning:</p>
+    <ul>
+      <li>A UNet++ model with an EfficientNet-B7 backbone trained on NASA/IEEE GRSS data proved transferable to new regions, and showed that combining VV, VH and their ratio gives the best results<sup><a href="#r9">[9]</a></sup>.</li>
+      <li>A methodological comparison of RF, SVM, U-Net, DeepLabV3 and Mask R-CNN on five flood events: U-Net led with IoU = 0.763<sup><a href="#r10">[10]</a></sup>.</li>
+      <li>In Nature Communications (2025): a deep model applied to a full decade of Sentinel-1 to produce an open global database of flood extents<sup><a href="#r11">[11]</a></sup>.</li>
+    </ul>
+
+    <h2 id="dl"><span class="num">05</span>Deep learning for water extraction: where are we?</h2>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Study</th><th>Architecture</th><th>Data</th><th>Key result</th></tr></thead>
+      <tbody>
+        <tr><td>Feng et al. 2025<sup><a href="#r6">[6]</a></sup></td><td>Transformer</td><td>Sentinel-2 · Xinjiang (arid environment)</td><td class="num">B4+B8+B11 → IoU 0.9715 · F1 0.9855</td></tr>
+        <tr><td>Benali et al. 2025<sup><a href="#r7">[7]</a></sup></td><td>DeepLabv3+ and SegNet (decision fusion)</td><td>Sentinel-2 · Kaggle</td><td class="num">SegNet-VGG16: OA 91% · IoU 79%</td></tr>
+        <tr><td>Santhosh et al. 2026<sup><a href="#r8">[8]</a></sup></td><td>Attention U-Net</td><td>Sentinel-2 + Landsat-8</td><td>Fusing two sensors improves generalisation and edges</td></tr>
+      </tbody></table></div>
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>A practical lesson from Feng and colleagues</b>Adding <strong>negative samples for cloud shadows</strong> during training removed one of the largest error sources, and a band combination including SWIR (B11) beat visible bands alone. This confirms that understanding spectral physics is still essential even with deep learning.</div></div>
+
+    <h2 id="gee"><span class="num">06</span>Application: a reservoir-area time series in Earth Engine</h2>
+    <p>Draw the reservoir boundary (with a margin covering its maximum possible extent) as a variable <code>reservoir</code>, then run the code to produce a monthly curve of water area with an Otsu threshold for each image:</p>
+    <div class="code"><div class="code-h"><span>reservoir_timeseries.js — Google Earth Engine</span><button type="button">Copy</button></div><pre><span class="c">// reservoir: ee.Geometry drawn around the maximum water extent</span>
+<span class="k">function</span> <span class="f">otsu</span>(histogram) {
+  <span class="k">var</span> counts = ee.Array(ee.Dictionary(histogram).get(<span class="s">'histogram'</span>));
+  <span class="k">var</span> means  = ee.Array(ee.Dictionary(histogram).get(<span class="s">'bucketMeans'</span>));
+  <span class="k">var</span> size = means.length().get([<span class="n">0</span>]);
+  <span class="k">var</span> total = counts.reduce(ee.Reducer.sum(), [<span class="n">0</span>]).get([<span class="n">0</span>]);
+  <span class="k">var</span> sum = means.multiply(counts).reduce(ee.Reducer.sum(), [<span class="n">0</span>]).get([<span class="n">0</span>]);
+  <span class="k">var</span> mean = sum.divide(total);
+  <span class="k">var</span> bss = ee.List.sequence(<span class="n">1</span>, size).map(<span class="k">function</span>(i) {
+    <span class="k">var</span> aCounts = counts.slice(<span class="n">0</span>, <span class="n">0</span>, i), aCount = aCounts.reduce(ee.Reducer.sum(), [<span class="n">0</span>]).get([<span class="n">0</span>]);
+    <span class="k">var</span> aMeans = means.slice(<span class="n">0</span>, <span class="n">0</span>, i);
+    <span class="k">var</span> aMean = aMeans.multiply(aCounts).reduce(ee.Reducer.sum(), [<span class="n">0</span>]).get([<span class="n">0</span>]).divide(aCount);
+    <span class="k">var</span> bCount = total.subtract(aCount);
+    <span class="k">var</span> bMean = sum.subtract(aCount.multiply(aMean)).divide(bCount);
+    <span class="k">return</span> aCount.multiply(aMean.subtract(mean).pow(<span class="n">2</span>)).add(bCount.multiply(bMean.subtract(mean).pow(<span class="n">2</span>)));
+  });
+  <span class="k">return</span> means.sort(bss).get([-<span class="n">1</span>]);              <span class="c">// threshold maximising between-class variance</span>
+}
+
+<span class="k">var</span> s2 = ee.ImageCollection(<span class="s">'COPERNICUS/S2_SR_HARMONIZED'</span>)
+  .filterBounds(reservoir).filterDate(<span class="s">'2019-01-01'</span>, <span class="s">'2026-10-31'</span>)
+  .filter(ee.Filter.lt(<span class="s">'CLOUDY_PIXEL_PERCENTAGE'</span>, <span class="n">10</span>));
+
+<span class="k">var</span> series = s2.map(<span class="k">function</span>(img) {
+  <span class="k">var</span> mndwi = img.normalizedDifference([<span class="s">'B3'</span>, <span class="s">'B11'</span>]).rename(<span class="s">'MNDWI'</span>);
+  <span class="k">var</span> hist = mndwi.reduceRegion({reducer: ee.Reducer.histogram(<span class="n">255</span>, <span class="n">0.01</span>), geometry: reservoir, scale: <span class="n">20</span>, maxPixels: <span class="n">1e9</span>});
+  <span class="k">var</span> t = otsu(hist.get(<span class="s">'MNDWI'</span>));
+  <span class="k">var</span> water = mndwi.gt(ee.Number(t));
+  <span class="k">var</span> km2 = water.multiply(ee.Image.pixelArea()).reduceRegion({reducer: ee.Reducer.sum(), geometry: reservoir, scale: <span class="n">20</span>, maxPixels: <span class="n">1e9</span>}).getNumber(<span class="s">'MNDWI'</span>).divide(<span class="n">1e6</span>);
+  <span class="k">return</span> ee.Feature(<span class="k">null</span>, {date: img.date().millis(), area_km2: km2, threshold: t});
+});
+
+print(ui.Chart.feature.byFeature(series, <span class="s">'date'</span>, <span class="s">'area_km2'</span>)
+  .setOptions({title: <span class="s">'Reservoir water area (km²) — MNDWI + Otsu'</span>, lineWidth: <span class="n">2</span>, pointSize: <span class="n">3</span>}));</pre></div>
+    <div class="call note"><div class="ci"><svg class="ic"><use href="#i-info"/></svg></div><div><b>From area to volume</b>By combining water area from imagery with an accurate elevation model of the reservoir bed (a bathymetric survey or a pre-filling DEM), or with water-level measurements from altimetry satellites such as SWOT, you can build an area–level–volume curve and estimate water storage remotely.</div></div>
+
+    <h2 id="apps"><span class="num">07</span>Applications in our regional context</h2>
+    <div class="fig-2">
+      <figure style="margin:0"><img src="../assets/img/dead-sea-new-salt-960.webp" alt="Salt ponds at the southern end of the Dead Sea from space" loading="lazy" decoding="async"><figcaption><b>Image</b><span>Salt evaporation ponds south of the Dead Sea from space: an example of man-made water bodies that water indices detect accurately.</span></figcaption></figure>
+      <figure style="margin:0"><img src="../assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-960.webp" alt="Shaded LiDAR elevation model revealing old landslide scars along the Cedar River, Washington" loading="lazy" decoding="async"><figcaption><b>Image</b><span>A shaded LiDAR elevation model: fine terrain is the basis for modelling flash-flood paths and drainage basins.</span></figcaption></figure>
+    </div>
+    <ul>
+      <li><strong>Dams and reservoirs:</strong> tracking storage monthly and supporting water-allocation decisions in dry seasons.</li>
+      <li><strong>The Dead Sea:</strong> documenting shoreline retreat and the appearance of sinkholes by combining optical imagery with InSAR.</li>
+      <li><strong>Urban flash floods:</strong> mapping flood extent after intense rainfall and combining it with <a href="article-ai-disaster-risk-prediction.html">AI-based hazard susceptibility models</a> as in the Jeddah flood-susceptibility study.</li>
+      <li><strong>Agriculture:</strong> monitoring irrigation ponds and temporary water bodies and estimating evaporation losses.</li>
+      <li><strong>Wetlands:</strong> monitoring oases such as Azraq and their ecological health over time.</li>
+    </ul>
+    <p>For any historical study, start with the JRC Global Surface Water database produced by Pekel and colleagues from the Landsat archive since 1984 at 30 m<sup><a href="#r5">[5]</a></sup>; it gives the occurrence and transitions of water for every pixel worldwide.</p>
+
+    <h2 id="faq"><span class="num">08</span>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Which is better, NDWI or MNDWI?</summary><p>MNDWI is usually better in urban and arid areas because it reduces confusion with buildings and soil and resists turbidity. The original NDWI is useful in natural environments and when a SWIR band at sufficient resolution is not available (SWIR in Sentinel-2 is 20 m versus 10 m for green and NIR).</p></details>
+      <details><summary>Is a zero threshold always correct?</summary><p>No. The optimal threshold varies by scene, sensor and water turbidity; it is better computed automatically with Otsu's method or calibrated with validation samples.</p></details>
+      <details><summary>Why use radar for floods?</summary><p>Because floods often happen under thick cloud cover, and radar penetrates clouds, works at night, and shows calm water as very dark because of specular reflection.</p></details>
+      <details><summary>How do I avoid confusing shadows with water?</summary><p>Use the shadow mask from the SCL layer, exclude steep slopes with an elevation model, and compute a hillshade for the sun angle at acquisition time to exclude shaded areas.</p></details>
+    </div>
+
+    <h2 id="refs"><span class="num">09</span>References</h2>
+    <ol class="refs">
+      <li id="r1">McFeeters, S. K. (1996). The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features. <i>International Journal of Remote Sensing</i>, 17(7), 1425–1432. <a href="https://doi.org/10.1080/01431169608948714" target="_blank" rel="noopener">doi:10.1080/01431169608948714</a></li>
+      <li id="r2">Xu, H. (2006). Modification of normalised difference water index (NDWI) to enhance open water features in remotely sensed imagery. <i>International Journal of Remote Sensing</i>, 27(14), 3025–3033. <a href="https://doi.org/10.1080/01431160600589179" target="_blank" rel="noopener">doi:10.1080/01431160600589179</a></li>
+      <li id="r3">Feyisa, G. L., Meilby, H., Fensholt, R., &amp; Proud, S. R. (2014). Automated Water Extraction Index: A new technique for surface water mapping using Landsat imagery. <i>Remote Sensing of Environment</i>, 140, 23–35. <a href="https://doi.org/10.1016/j.rse.2013.08.029" target="_blank" rel="noopener">doi:10.1016/j.rse.2013.08.029</a></li>
+      <li id="r4">Otsu, N. (1979). A threshold selection method from gray-level histograms. <i>IEEE Transactions on Systems, Man, and Cybernetics</i>, 9(1), 62–66. <a href="https://doi.org/10.1109/TSMC.1979.4310076" target="_blank" rel="noopener">doi:10.1109/TSMC.1979.4310076</a></li>
+      <li id="r5">Pekel, J.-F., Cottam, A., Gorelick, N., &amp; Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. <i>Nature</i>, 540, 418–422. <a href="https://doi.org/10.1038/nature20584" target="_blank" rel="noopener">doi:10.1038/nature20584</a></li>
+      <li id="r6">Feng, Z., et al. (2025). Refining Water Body Extraction by Remote Sensing With Deep Learning Models: Exploring Different Band Combinations. <i>IEEE JSTARS</i>. <a href="https://consensus.app/papers/details/w:61e1b489-6cf8-46c1-8c3e-0a7ae0e3f6c0/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r7">Benali, A., et al. (2025). Dual-Stream Convolutional Networks for Scalable and Precise Water Body Mapping from Multispectral Earth Observation Imagery. <i>International Journal of Computational Intelligence Systems</i>. <a href="https://consensus.app/papers/details/w:2a1371ba-20b2-4698-a5ac-6c520c096dbe/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r8">Santhosh, K., et al. (2026). A Deep Learning Approach for Accurate Water Body Segmentation Using Landsat and Sentinel Satellite Imagery. <i>I2ITCON</i>. <a href="https://consensus.app/papers/details/w:1e016290-26c2-498e-a2e8-f670090fb268/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r9">Ghosh, B., et al. (2024). Automatic Flood Detection from Sentinel-1 Data Using a Nested UNet Model and a NASA Benchmark Dataset. <i>PFG – Journal of Photogrammetry, Remote Sensing and Geoinformation Science</i>. <a href="https://consensus.app/papers/details/w:1033e2eb-dac1-41b9-9dc9-4fae3a467c9b/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r10">Toma, A., et al. (2024). Flooded area detection and mapping from Sentinel-1 imagery. Complementary approaches and comparative performance evaluation. <i>European Journal of Remote Sensing</i>. <a href="https://consensus.app/papers/details/w:8aaf9507-037e-47a9-8a23-f9f747dbdb85/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r11">Misra, A., et al. (2025). Mapping global floods with 10 years of satellite radar data. <i>Nature Communications</i>. <a href="https://consensus.app/papers/details/w:7b3215c6-a959-426b-90c0-2876b99a5a7b/" target="_blank" rel="noopener">Link</a></li>
+    </ol>
+
+    <div class="cite">
+      <h4>Cite this article</h4>
+      <div class="txt" id="cite-txt">Bani Younes, B. (2026). Monitoring surface water and floods with remote sensing: NDWI, MNDWI, SAR and deep learning [in Arabic]. GeoAI Lab. https://bahabaniyounes.github.io/article-remote-sensing-water-monitoring.html</div>
+      <button class="mini" data-copy="#cite-txt" data-msg="Citation copied ✓"><svg class="ic ic-sm"><use href="#i-copy"/></svg>Copy citation</button>
+    </div>
+    <div class="author">
+      <div class="av">BB</div>
+      <div><h4>Baha Aldeen Bani Younes</h4><small>MEng · GIS, GeoAI &amp; Remote Sensing</small>
+        <p>I deliver water-resource and dam monitoring studies and flood-risk assessments using optical and radar data and AI models.</p>
+        <a href="index.html#contact" class="btn btn-p btn-sm">Request a water-resources study</a></div>
+    </div>
+  </article>
+  <aside class="aside aside-r">
+    <div class="box"><h6>Share the article</h6><div class="share">
+      <button data-share aria-label="Share"><svg class="ic ic-sm"><use href="#i-share"/></svg></button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahabaniyounes.github.io%2Farticle-remote-sensing-water-monitoring.html" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a>
+      <button data-copy="url" data-msg="Link copied ✓" aria-label="Copy link"><svg class="ic ic-sm"><use href="#i-link"/></svg></button>
+      <button data-print aria-label="Print"><svg class="ic ic-sm"><use href="#i-print"/></svg></button></div></div>
+    <div class="box"><h6>Methodology card</h6><div class="kf"><div><span>Optical</span><b>Sentinel-2 · Landsat</b></div><div><span>Radar</span><b>Sentinel-1 VV/VH</b></div><div><span>Indices</span><b>NDWI · MNDWI · AWEI</b></div><div><span>Threshold</span><b>Otsu</b></div><div><span>Deep learning</span><b>U-Net · Transformer</b></div><div><span>Global reference</span><b>JRC GSW</b></div></div></div>
+    <div class="box"><h6>In the research database</h6><a href="research.html" class="link-arrow" style="font-size:13px">Recent water and flood studies <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+  </aside>
+</div>
+
+<section class="rel">
+  <div class="wrap">
+    <div class="split"><div class="sh" style="margin:0"><div class="eyebrow">Keep reading</div><h2 style="font-size:28px">Related articles</h2></div><a href="blog.html" class="btn btn-g btn-sm">All articles</a></div>
+    <div class="cards"><a class="card" href="article-ai-disaster-risk-prediction.html"><div class="card-img"><img src="../assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-960.webp" alt="Shaded LiDAR elevation model revealing old landslide scars along the Cedar River, Washington" loading="lazy" decoding="async"><span class="card-cat">Hazards & disasters</span></div><div class="card-b"><h3>Landslide susceptibility with AI and LiDAR</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-sentinel2-urban-change.html"><div class="card-img"><img src="../assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="Riyadh captured by Sentinel-2 — Copernicus programme" loading="lazy" decoding="async"><span class="card-cat">Urban change</span></div><div class="card-b"><h3>Monitoring urban expansion with Sentinel-2</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-svm-land-use-change.html"><div class="card-img"><img src="../assets/img/agriculture-in-saudi-arabia-esa344584-960.webp" alt="Centre-pivot irrigation fields in Saudi Arabia from satellite imagery — a classic land-cover classification example" loading="lazy" decoding="async"><span class="card-cat">Land-cover classification</span></div><div class="card-b"><h3>Land-use classification with SVM</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab</small></span></a><p>GIS, remote sensing and geospatial AI — turning earth observation data into documented knowledge and actionable decisions.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="Email"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>Site</h5><a href="services.html">Services</a><a href="work.html">Work</a><a href="blog.html">Articles</a><a href="about.html">About</a><a href="quote.html">Request a quote</a><a href="researchers.html">For researchers</a><a href="index.html#contact">Contact</a></div>
+      <div class="ftr-l"><h5>Knowledge</h5><a href="research.html">Research database</a><a href="arcgis-tools.html">ArcGIS Pro library</a><a href="geoai.html">GeoAI hub</a><a href="glossary.html">Glossary</a><a href="learn.html">Learning paths</a><a href="tools.html">Interactive tools</a><a href="coordinates.html">Coordinate converter</a><a href="data-sources.html">Free data sources</a><a href="library.html">Library</a><a href="courses.html">University courses</a><a href="software.html">Software</a><a href="maps.html">Interactive maps</a><a href="resources.html">Resources</a></div>
+      <div><h5>CV</h5><p style="margin:0 0 10px">Up-to-date CV, ready to download.</p><a class="btn btn-g btn-sm" href="../assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>Download CV (PDF)</a></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> Baha Aldeen Bani Younes — All rights reserved</span><span><a href="credits.html" style="text-decoration:underline">Image credits</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="../assets/js/config.js?v=5.0"></script>
+<script src="../assets/js/site.js?v=5.0"></script>
+<script src="../assets/js/site-content.js?v=5.0"></script>
+<script src="../assets/js/integrations.js?v=5.0"></script>
+
+</body>
+</html>

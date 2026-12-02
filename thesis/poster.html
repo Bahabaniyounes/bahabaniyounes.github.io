@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A0 research poster of the M.Sc. thesis on landslide susceptibility and disaster management in East Amman, Jordan (Al al-Bayt University, 2023).">
+<meta property="og:image" content="https://bahabaniyounes.github.io/thesis/img/poster-thumb.jpg">
+<link rel="canonical" href="https://bahabaniyounes.github.io/thesis/poster.html">
+<title>M.Sc. Thesis Poster: East Amman Landslides | Baha Aldeen Bani Younes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* A0 portrait poster (841 × 1189 mm) drawn on a 1682 × 2378 px canvas: 1 px = 0.5 mm in print. Single light theme by design (print). */
+:root{
+  --paper:#eef1ed; --surface:#ffffff; --ink:#15211d; --muted:#56635d; --line:#cdd4ce; --soft:#e2e7e2;
+  --accent:#17616a; --warn:#c8321f;
+  --vl:#2e7d32; --l:#d9c62b; --m:#1f5fbf; --h:#ee7a1c; --vh:#d42222;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#c9cfca}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.bar-top{width:100%;max-width:1682px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 13px var(--mono);color:#2b3632}
+.bar-top a{color:#15211d;font-weight:600}
+.frame{width:100%;max-width:1682px}
+.scaler{transform-origin:top left;width:1682px}
+.poster{width:1682px;height:2378px;background:var(--paper);display:grid;grid-template-rows:auto auto 1fr auto auto;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+
+/* header */
+.ph{background:var(--ink);color:#fff;padding:34px 56px 26px;display:grid;grid-template-columns:1fr auto;gap:40px;position:relative}
+.ph .eyebrow{font:500 15px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a9bab3}
+.ph h1{font-size:66px;line-height:.98;font-weight:800;font-variation-settings:"wdth" 68;letter-spacing:-.01em;margin:12px 0 12px;max-width:1180px}
+.ph h1 em{font-style:normal;color:#ff7a5e}
+.ph .ar{direction:rtl;font-size:22px;color:#c7d3ce;font-family:"Public Sans",Tahoma,sans-serif;text-align:right;max-width:1180px;margin-left:auto}
+.ph .who{display:grid;gap:18px;align-content:end;min-width:330px;border-left:1px solid #3b4a45;padding-left:34px}
+.ph .who div{display:grid;gap:3px}
+.ph .who span{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#93a59e}
+.ph .who b{font-size:22px;font-weight:600}
+.ph .who small{font-size:15px;color:#c7d3ce}
+.ramp{display:flex;height:10px}.ramp i{flex:1}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(8,1fr);background:var(--surface);border-bottom:2px solid var(--ink)}
+.stats div{padding:18px 18px 16px;border-right:1px solid var(--line);display:grid;gap:4px}
+.stats div:last-child{border-right:0}
+.stats b{font:800 44px/1 var(--display);font-variation-settings:"wdth" 72;font-variant-numeric:tabular-nums}
+.stats b small{font-size:22px;color:var(--muted);font-weight:600;margin-left:2px}
+.stats span{font-size:14px;line-height:1.3;color:var(--muted)}
+
+/* body */
+.cols{display:grid;grid-template-columns:1fr 1.02fr 1.08fr;gap:36px;padding:34px 48px 10px;min-height:0}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sec{display:grid;gap:12px}
+.sec h2{font-size:34px;font-weight:750;font-variation-settings:"wdth" 76;line-height:1;display:flex;align-items:baseline;gap:12px;border-top:3px solid var(--ink);padding-top:10px}
+.sec h2 .k{font:600 14px var(--mono);color:var(--accent);letter-spacing:.1em}
+.txt{font-size:17px;line-height:1.5}
+.txt b{font-weight:600}
+.mut{color:var(--muted)}
+.lab{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plate{background:#fff;border:1px solid var(--line);padding:6px}
+.cap{font:400 12.5px/1.35 var(--mono);color:var(--muted)}
+.cap b{color:var(--ink);font-weight:600}
+
+.photo{position:relative}
+.photo img{width:100%;height:190px;object-fit:cover}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));padding:28px 12px 10px}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:10px 8px 10px 0;display:grid;gap:2px}
+.facts div+div{padding-left:10px;border-left:1px solid var(--line)}
+.facts b{font:800 28px/1 var(--display);font-variation-settings:"wdth" 72;color:var(--warn)}
+.facts span{font-size:13px;line-height:1.3;color:var(--muted)}
+
+ol.obj{margin:0;padding:0;list-style:none;display:grid;gap:0;counter-reset:o}
+ol.obj li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.38}
+ol.obj li::before{counter-increment:o;content:counter(o,decimal-leading-zero);font:600 14px var(--mono);color:var(--accent);padding-top:2px}
+
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.35}
+td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+th{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:8px}
+td.r,th.r{text-align:right}
+
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--surface)}
+.pipe div{padding:10px;display:grid;gap:4px;align-content:start;border-right:1px solid var(--line)}
+.pipe div:last-child{border-right:0}
+.pipe .k{font:600 11px var(--mono);color:var(--accent);letter-spacing:.08em}
+.pipe b{font:700 19px var(--display);font-variation-settings:"wdth" 82}
+.pipe p{font-size:13px;line-height:1.35;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two > *{min-width:0;display:grid;gap:5px;align-content:start}
+
+/* framework flow */
+.flow{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch}
+.flow .st{border:1px solid var(--ink);background:var(--surface);padding:10px;display:grid;gap:5px;align-content:start}
+.flow .st.dark{background:var(--ink);color:#fff}
+.flow .st.dark p{color:#c7d3ce}
+.flow .st .k{font:600 11px var(--mono);letter-spacing:.1em;color:var(--accent)}
+.flow .st.dark .k{color:#7fd0d4}
+.flow .st b{font:700 19px/1.1 var(--display);font-variation-settings:"wdth" 82}
+.flow .st p{font-size:13px;line-height:1.35;color:var(--muted)}
+.flow .ar{display:flex;align-items:center;justify-content:center;font:600 18px var(--mono);color:var(--muted)}
+
+/* factor grid */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 12px}
+.fgrid figure{margin:0;display:grid;gap:4px;min-width:0}
+.fgrid .plate{padding:3px}
+.fgrid img{width:100%;aspect-ratio:1.42;object-fit:cover;object-position:left center}
+.fgrid .nm{display:flex;justify-content:space-between;align-items:baseline;font:600 14.5px var(--body)}
+.fgrid .nm span{font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em}
+.fgrid .nm .w{color:var(--accent)}
+.imp{grid-column:span 2;background:var(--surface);border:1px solid var(--line);padding:12px;display:grid;gap:7px;align-content:start}
+.imp .row{display:grid;grid-template-columns:118px 1fr 40px;gap:8px;align-items:center;font-size:14px}
+.imp .t{height:14px;background:var(--soft)}.imp .t i{display:block;height:100%;background:var(--accent)}
+.imp .c{font:600 13px var(--mono);text-align:right}
+
+/* results */
+.maps4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.maps4 figure{margin:0;display:grid;gap:3px;min-width:0}
+.maps4 .plate{padding:3px}
+.maps4 img{width:100%;aspect-ratio:1.67;object-fit:cover;object-position:left center}
+.maps4 .hd{display:flex;justify-content:space-between;font:600 14px var(--mono)}
+.maps4 .hd span{color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:12px;height:12px;background:var(--c)}
+.chart text{font:500 12px var(--mono);fill:var(--muted)}
+.chart .lbl{fill:var(--ink);font-weight:600;font-size:13px}
+.stackrow{display:grid;grid-template-columns:96px 1fr 60px;gap:10px;align-items:center;font:500 13px var(--mono)}
+.stackrow .s{display:flex;height:22px}
+.stackrow .s i{display:block;height:100%}
+.stackrow .c{text-align:right;color:var(--warn);font-weight:600}
+
+.arch{display:flex;gap:4px}
+.arch div{flex:1;border:1px solid var(--line);background:var(--surface);padding:6px 5px;display:grid;gap:2px;align-content:start}
+.arch b{font:600 12px var(--mono)}
+.arch span{font-size:11px;line-height:1.2;color:var(--muted)}
+.arch .o{background:var(--ink);color:#fff;border-color:var(--ink)}.arch .o span{color:#c7d3ce}
+.mets{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.mets div{padding:8px 8px 8px 0;display:grid;gap:2px}
+.mets div+div{padding-left:10px;border-left:1px solid var(--line)}
+.mets b{font:800 34px/1 var(--display);font-variation-settings:"wdth" 72}
+.mets span{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.three{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px}
+.three figure{margin:0;display:grid;gap:3px;min-width:0}
+.three .plate{padding:3px}
+.three img{width:100%;height:165px;object-fit:cover}
+
+.steps{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink)}
+.steps div{padding:7px 6px 8px 0;font-size:13px;line-height:1.3;display:grid;gap:3px;align-content:start}
+.steps div+div{padding-left:7px;border-left:1px solid var(--line)}
+.steps b{font:600 11px var(--mono);color:var(--accent)}
+.hot{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.hot li{position:relative;padding:4px 0 4px 20px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+.hot li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--vh);box-shadow:0 0 0 3px rgba(212,34,34,.22)}
+
+/* conclusions band */
+.cb{background:var(--surface);border-top:2px solid var(--ink);padding:26px 48px 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+.cb h2{font-size:30px;font-weight:750;font-variation-settings:"wdth" 76;margin-bottom:12px}
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.concl div{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);display:grid;gap:3px}
+.concl div:not(:nth-child(3n+1)){padding-left:14px;border-left:1px solid var(--line)}
+.concl b{font:700 17px/1.15 var(--display);font-variation-settings:"wdth" 84}
+.concl p{font-size:14px;line-height:1.35;color:var(--muted)}
+ol.rec{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;border-top:1px solid var(--line)}
+ol.rec li{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:6.5px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.32}
+ol.rec li::before{counter-increment:r;content:counter(r,decimal-leading-zero);font:600 13px var(--mono);color:var(--accent)}
+
+.pf{background:var(--ink);color:#c7d3ce;padding:14px 48px;display:flex;justify-content:space-between;gap:24px;font:500 13px var(--mono);letter-spacing:.04em}
+.pf b{color:#fff;font-weight:600}
+
+@page{size:841mm 1189mm;margin:0}
+@media print{
+  html,body{background:none}
+  .stage{padding:0;display:block}
+  .bar-top{display:none}
+  .frame{max-width:none;height:auto!important}
+  .scaler{transform:none!important;zoom:1.889764}
+  .poster{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bar-top"><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="../about.html">← العودة للموقع</a><a href="../en/about.html">English site</a></span><span style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span>A0 portrait · 841 × 1189 mm</span><a href="Poster_A0_BaniYounes.pdf" download>Download PDF</a></span></div>
+  <div class="frame" id="frame">
+  <div class="scaler" id="scaler">
+  <div class="poster">
+
+    <header class="ph">
+      <div>
+        <p class="eyebrow">M.Sc. Thesis · Department of GIS &amp; Remote Sensing · Al al-Bayt University · 2023</p>
+        <h1>The use of AI, remote sensing and LiDAR data to investigate <em>landslide susceptibility</em> and disaster management in East Amman, Jordan</h1>
+        <p class="ar" lang="ar">استخدام الذكاء الاصطناعي والاستشعار عن بعد وبيانات LiDAR لدراسة القابلية للانهيارات الأرضية وإدارة الكوارث في شرق عمّان، الأردن</p>
+      </div>
+      <div class="who">
+        <div><span>Researcher</span><b>Baha Aldeen Eyad Bani Younes</b><small>M.Sc. Geographic Information Sciences</small></div>
+        <div><span>Supervisor</span><b>Prof. Rida Al-Adamat</b></div>
+        <div><span>Co-supervisor</span><b>Prof. A'kif Al-Fugara</b></div>
+        <div><span>Faculty</span><small>Earth &amp; Environmental Sciences, Mafraq, Jordan</small></div>
+      </div>
+    </header>
+    <div>
+      <div class="ramp"><i style="background:var(--vl)"></i><i style="background:var(--l)"></i><i style="background:var(--m)"></i><i style="background:var(--h)"></i><i style="background:var(--vh)"></i></div>
+      <div class="stats">
+        <div><b>23.7<small>km²</small></b><span>study area, 1 m LiDAR</span></div>
+        <div><b>10</b><span>conditioning factors</span></div>
+        <div><b>3<small>M</small></b><span>points on the 3 m grid</span></div>
+        <div><b>97<small>%</small></b><span>RF &amp; SVM test accuracy</span></div>
+        <div><b>0.936</b><span>best AUC (SVM, 3 m)</span></div>
+        <div><b>98<small>%</small></b><span>CNN building screening</span></div>
+        <div><b>94.7<small>%</small></b><span>Mask R-CNN footprints (DSM)</span></div>
+        <div><b>3.55<small>km²</small></b><span>built-up land at moderate+ risk</span></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <!-- COLUMN 1 -->
+      <div class="col">
+        <section class="sec">
+          <h2><span class="k">01</span>Research problem</h2>
+          <figure class="photo plate" style="margin:0;padding:0">
+            <img src="img/field-hillside.jpg" alt="Dense housing on a steep hillside in East Amman">
+            <p class="cap">Field survey: multi-storey housing stacked on limestone slopes, East Amman.</p>
+          </figure>
+          <p class="txt">East Amman is mountainous, steep and densely built. Many multi-storey buildings are <b>over 50 years old</b>, packed along slope edges and served by narrow, irregular streets. Collapses in <b>Al-Joufah (2017)</b> and <b>Al-Weibdeh (2022)</b> brought the safety of old structures to national attention.</p>
+          <div class="facts">
+            <div><b>50 yrs</b><span>design life of a building</span></div>
+            <div><b>23%</b><span>of Jordan's buildings over 40 years old</span></div>
+            <div><b>80%</b><span>of Jordan's buildings are in Amman</span></div>
+            <div><b>4.5 M</b><span>Amman population, 2021</span></div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2><span class="k">02</span>Objectives</h2>
+          <ol class="obj">
+            <li>Integrate AI, remote sensing and LiDAR data to assess landslide susceptibility in East Amman.</li>
+            <li>Build a GIS database of remote sensing and LiDAR layers for the analysis.</li>
+            <li>Process point clouds into DEM, DTM, DSM and nDSM, and extract buildings, with Python, ML/DL, CloudCompare and Global Mapper.</li>
+            <li>Produce a machine-generated landslide susceptibility map.</li>
+            <li>Establish an automated disaster-management model for vulnerability and damage assessment.</li>
+            <li>Anticipate landslide scenarios and plan rescue and evacuation strategies.</li>
+          </ol>
+        </section>
+
+        <section class="sec">
+          <h2><span class="k">03</span>Study area</h2>
+          <div class="plate"><img src="img/study-area.jpg" alt="Location map of the study area"></div>
+          <p class="cap"><b>Fig. 3.1</b> Location in Jordan and Amman Governorate; LiDAR elevation and landslide points. WGS 84 / UTM 36N.</p>
+          <table>
+            <tr><th>Extent</th><td>35°53′45″–35°58′39″ E · 31°56′41″–31°59′38″ N</td></tr>
+            <tr><th>Relief</th><td>692–956 m a.s.l.; slopes 0°–87.7°</td></tr>
+          </table>
+        </section>
+
+
+      </div>
+
+      <!-- COLUMN 2 -->
+      <div class="col">
+        <section class="sec">
+          <h2><span class="k">04</span>Methodology</h2>
+          <div class="flow">
+            <div class="st"><span class="k">LANDSLIDES</span><b>RF &amp; SVM</b><p>10 factors rated 1–5; field and Google Earth inventory; 70 / 30 train–test; 3 m and 10 m fishnets; ROC validation.</p></div>
+            <div class="ar">→</div>
+            <div class="st"><span class="k">BUILDINGS</span><b>CNN + Mask R-CNN</b><p>CNN screens 256 × 256 tiles; Mask Scoring R-CNN (ResNet-50) traces footprints; nDSM heights give 3D.</p></div>
+            <div class="ar">→</div>
+            <div class="st dark"><span class="k">RESPONSE</span><b>Network analysis</b><p>5 civil defence centres; 5–10 min coverage; fastest routes to collapse sites.</p></div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2><span class="k">05</span>Ten conditioning factors</h2>
+          <div class="fgrid">
+            <figure><div class="plate"><img src="img/f-slope.jpg" alt="Slope map"></div><p class="nm">Slope <span class="w">w 0.35</span></p></figure>
+            <figure><div class="plate"><img src="img/f-elevation.jpg" alt="Elevation map"></div><p class="nm">Elevation <span class="w">w 0.15</span></p></figure>
+            <figure><div class="plate"><img src="img/f-drainage.jpg" alt="Drainage density map"></div><p class="nm">Drainage density <span class="w">w 0.15</span></p></figure>
+            <figure><div class="plate"><img src="img/f-lithology.jpg" alt="Lithology map"></div><p class="nm">Lithology <span class="w">w 0.13</span></p></figure>
+            <figure><div class="plate"><img src="img/f-aspect.jpg" alt="Aspect map"></div><p class="nm">Aspect <span>TOPO</span></p></figure>
+            <figure><div class="plate"><img src="img/f-curvature.jpg" alt="Curvature map"></div><p class="nm">Curvature <span>TOPO</span></p></figure>
+            <figure><div class="plate"><img src="img/f-rainfall.jpg" alt="Rainfall map"></div><p class="nm">Rainfall <span>HYDRO</span></p></figure>
+            <figure><div class="plate"><img src="img/f-soil.jpg" alt="Soil texture map"></div><p class="nm">Soil texture <span>SOIL</span></p></figure>
+            <figure><div class="plate"><img src="img/f-roads.jpg" alt="Distance to roads map"></div><p class="nm">Distance to roads <span>COVER</span></p></figure>
+            <figure><div class="plate"><img src="img/f-landuse.jpg" alt="Land use map"></div><p class="nm">Land use <span>LOWEST</span></p></figure>
+            <div class="imp">
+              <span class="lab">Factor importance (model weight)</span>
+              <div class="row"><span>Slope</span><div class="t"><i style="width:100%"></i></div><span class="c">0.35</span></div>
+              <div class="row"><span>Drainage density</span><div class="t"><i style="width:42.9%"></i></div><span class="c">0.15</span></div>
+              <div class="row"><span>Elevation</span><div class="t"><i style="width:42.9%"></i></div><span class="c">0.15</span></div>
+              <div class="row"><span>Geology</span><div class="t"><i style="width:37.1%"></i></div><span class="c">0.13</span></div>
+              <p class="cap">High-susceptibility zones lie mostly near rock faults.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2><span class="k">06</span>Disaster management</h2>
+          <div class="two">
+            <figure style="margin:0"><div class="plate"><img src="img/dm-coverage.jpg" alt="Response coverage map"></div><p class="cap"><b>Fig. 4.28</b> 5 and 10 minute coverage (benchmark 9 min)</p></figure>
+            <figure style="margin:0"><div class="plate"><img src="img/dm-routes.jpg" alt="Fastest routes map"></div><p class="cap"><b>Fig. 4.29</b> Fastest routes to collapse sites</p></figure>
+          </div>
+          <span class="lab">Highest-risk corridors</span>
+          <ul class="hot">
+            <li>Jabal Amman, Princess Basma St.</li>
+            <li>Airport St. → Basman St. → Prince Mohammed St.</li>
+            <li>Al-Weibdeh edges, King Hussein St., Citadel</li>
+            <li>Jabal Al-Hussein, Jordan St. → Al-Zahir Baybars Bridge</li>
+            <li>Al-Hashmi Al-Janoubi &amp; Al-Shamali edges</li>
+            <li>Mohammad Al-Haq St. → Thwaybah St.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- COLUMN 3 -->
+      <div class="col">
+        <section class="sec">
+          <h2><span class="k">07</span>Landslide susceptibility</h2>
+          <div class="maps4">
+            <figure><div class="plate"><img src="img/svm-3m.jpg" alt="SVM susceptibility 3 m"></div><p class="hd">SVM · 3 m <span>AUC 0.936</span></p></figure>
+            <figure><div class="plate"><img src="img/rf-3m.jpg" alt="RF susceptibility 3 m"></div><p class="hd">Random Forest · 3 m <span>AUC 0.926</span></p></figure>
+            <figure><div class="plate"><img src="img/svm-10m.jpg" alt="SVM susceptibility 10 m"></div><p class="hd">SVM · 10 m <span>AUC 0.836</span></p></figure>
+            <figure><div class="plate"><img src="img/rf-10m.jpg" alt="RF susceptibility 10 m"></div><p class="hd">Random Forest · 10 m <span>AUC 0.845</span></p></figure>
+          </div>
+          <div class="legend"><span style="--c:var(--vl)">Very low</span><span style="--c:var(--l)">Low</span><span style="--c:var(--m)">Moderate</span><span style="--c:var(--h)">High</span><span style="--c:var(--vh)">Very high</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+            <div class="chart">
+              <span class="lab">ROC-AUC</span>
+              <svg viewBox="0 0 300 200" width="100%" role="img" aria-label="AUC bar chart">
+                <g id="auc"></g>
+              </svg>
+            </div>
+            <div style="display:grid;gap:9px;padding-top:2px">
+              <span class="lab">Area by class · moderate+ share</span>
+              <div id="stacks" style="display:grid;gap:8px"></div>
+              <p class="cap">Models agree on the class of &gt;85% of the area at 10 m and &gt;79% at 3 m.</p>
+            </div>
+          </div>
+          <p class="txt" style="font-size:15.5px">Cell size mattered more than the algorithm: a <b>3 m grid raised AUC by ~9 points</b>. RF suits broad screening; SVM resolves fine-scale terrain.</p>
+        </section>
+
+        <section class="sec">
+          <h2><span class="k">08</span>Deep learning building extraction</h2>
+          <div class="arch">
+            <div><b>Input</b><span>256×256×3</span></div>
+            <div><b>Conv32</b><span>ReLU</span></div>
+            <div><b>Pool</b><span>2×2</span></div>
+            <div><b>Conv64</b><span>ReLU</span></div>
+            <div><b>Pool</b><span>2×2</span></div>
+            <div><b>Dense</b><span>128</span></div>
+            <div class="o"><b>Softmax</b><span>bldg / non</span></div>
+          </div>
+          <div class="mets">
+            <div><b>98%</b><span>CNN train &amp; validation accuracy</span></div>
+            <div><b>94.44%</b><span>Mask Scoring R-CNN, satellite imagery</span></div>
+            <div><b>94.70%</b><span>Mask Scoring R-CNN, LiDAR DSM</span></div>
+          </div>
+          <div class="three">
+            <figure><div class="plate"><img src="img/rcnn-sat.jpg" alt="Footprints from satellite imagery" style="object-position:top"></div><p class="cap"><b>4.24</b> Imagery</p></figure>
+            <figure><div class="plate"><img src="img/rcnn-dsm.jpg" alt="Footprints from DSM" style="object-position:top"></div><p class="cap"><b>4.25</b> DSM</p></figure>
+            <figure><div class="plate"><img src="img/model-3d.jpg" alt="3D city model"></div><p class="cap"><b>4.26</b> 3D model, Abdali</p></figure>
+          </div>
+        </section>
+
+<section class="sec">
+          <h2><span class="k">09</span>Data &amp; LiDAR processing</h2>
+          <div class="pipe">
+            <div><span class="k">CLASSIFY</span><b>Point cloud</b><p>ground, vegetation, buildings</p></div>
+            <div><span class="k">SURFACE</span><b>DSM</b><p>terrain + objects</p></div>
+            <div><span class="k">TERRAIN</span><b>DTM</b><p>bare earth</p></div>
+            <div><span class="k">HEIGHT</span><b>nDSM</b><p>DSM − DTM</p></div>
+          </div>
+          <div class="two">
+            <figure style="margin:0"><div class="plate"><img src="img/lidar-dem3d.jpg" alt="3D LiDAR point cloud" style="height:112px;width:100%;object-fit:cover"></div><p class="cap"><b>Fig. 3.3</b> Classified point cloud</p></figure>
+            <figure style="margin:0"><div class="plate"><img src="img/ndsm.jpg" alt="nDSM map" style="height:112px;width:100%;object-fit:cover;object-position:left"></div><p class="cap"><b>Fig. 3.5</b> High objects from nDSM</p></figure>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="cb">
+      <div>
+        <h2>Conclusions</h2>
+        <div class="concl">
+          <div><b>ML maps landslide risk reliably</b><p>SVM and RF both reach 97% accuracy across ten factors.</p></div>
+          <div><b>Resolution drives accuracy</b><p>AUC 0.93–0.94 at 3 m vs 0.84–0.85 at 10 m.</p></div>
+          <div><b>A quarter of the area is at risk</b><p>21–25% in moderate to very high classes, by model and cell size.</p></div>
+          <div><b>Slope dominates</b><p>Weight 0.35, ahead of drainage density and elevation (0.15).</p></div>
+          <div><b>Buildings mapped automatically</b><p>CNN 98%; Mask Scoring R-CNN 94.4–94.7% on imagery and DSM.</p></div>
+          <div><b>Response planned in advance</b><p>Coverage and fastest routes from 5 centres name the first responder for each site.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>Recommendations</h2>
+        <ol class="rec">
+          <li>Adopt the RF/SVM models in national disaster-risk-reduction programmes; stabilise high-risk slopes.</li>
+          <li>Use CNN / Mask R-CNN building inventories in planning and damage estimation.</li>
+          <li>Rebalance civil defence centres across risk levels; upgrade bottleneck roads.</li>
+          <li>Monitor continuously with remote sensing and AI; add real-time tracking.</li>
+          <li>Educate residents on risks, emergency contacts and evacuation routes.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="pf">
+      <span><b>Keywords</b> · Landslide · AI · Machine learning · Deep learning · LiDAR · Remote sensing · GIS · CNN · Mask R-CNN · Disaster management</span>
+      <span>Al al-Bayt University · 2023</span>
+    </footer>
+  </div>
+  </div>
+  </div>
+</div>
+
+<script src="poster.js"></script>
+</body>
+</html>

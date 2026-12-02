@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP: دليل منهجي بمثال محسوب | بهاء الدين بني يونس</title>
+<meta name="description" content="دليل علمي لاختيار مواقع مشاريع الطاقة المتجددة بالتحليل المكاني متعدد المعايير: القيود والعوامل، مصفوفة AHP بمثال محسوب بالكامل ونسبة الاتساق، توحيد المعايير، تحليل الحساسية، كود Python، وأحدث الدراسات 2025–2026.">
+<meta name="keywords" content="GIS, AHP, MCDA, solar PV site selection, wind farm siting, weighted overlay, consistency ratio, الطاقة الشمسية, اختيار المواقع, التحليل الهرمي">
+<link rel="canonical" href="https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><meta name="theme-color" content="#1C2023"><meta name="author" content="Baha Aldeen Bani Younes">
+<meta property="og:type" content="article"><meta property="og:title" content="اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP: دليل منهجي بمثال محسوب"><meta property="og:description" content="دليل علمي لاختيار مواقع مشاريع الطاقة المتجددة بالتحليل المكاني متعدد المعايير: القيود والعوامل، مصفوفة AHP بمثال محسوب بالكامل ونسبة الاتساق، توحيد المعايير، تحليل الحساسية، كود Python، وأحدث الدراسات 2025–2026."><meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--1280.webp">
+<meta property="article:published_time" content="2026-07-11"><meta property="article:modified_time" content="2026-11-24">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html"><link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/article-gis-renewable-energy-site-selection.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2E4C'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=5.0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "headline": "اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP: دليل منهجي بمثال محسوب", "inLanguage": "ar", "datePublished": "2026-07-11", "dateModified": "2026-11-24", "author": {"@type": "Person", "name": "Baha Aldeen Bani Younes", "url": "https://bahabaniyounes.github.io/"}, "image": "https://bahabaniyounes.github.io/assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--1280.webp", "keywords": "GIS, AHP, MCDA, solar PV site selection, wind farm siting, weighted overlay, consistency ratio, الطاقة الشمسية, اختيار المواقع, التحليل الهرمي", "citation": ["https://doi.org/10.1016/0022-2496(77)90033-5", "https://doi.org/10.1080/13658810600661508"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما الفرق بين القيد والعامل في التحليل متعدد المعايير؟", "acceptedAnswer": {"@type": "Answer", "text": "القيد معيار ثنائي يستبعد المنطقة كليًا (كالمحميات أو الانحدار الحاد)، أما العامل فمعيار مستمر يُوحَّد ويُوزن ليساهم بدرجة في الملاءمة (كالإشعاع الشمسي أو المسافة من الشبكة)."}}, {"@type": "Question", "name": "ماذا أفعل إذا تجاوزت نسبة الاتساق 0.1؟", "acceptedAnswer": {"@type": "Answer", "text": "راجع المقارنات الثنائية الأكثر تناقضًا وأعد تقييمها مع الخبراء، أو استخدم أدوات تحدد المقارنة المسببة للتناقض، ولا تعتمد الأوزان قبل أن تنخفض النسبة تحت 0.1."}}, {"@type": "Question", "name": "هل AHP ذاتي أكثر من اللازم؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم يحمل ذاتية الخبراء، لذلك يُوثّق مصدر كل مقارنة ويُجرى تحليل حساسية، ويتجه البحث الحديث إلى دمج AHP مع تعلم الآلة للتحقق من الأوزان."}}]}]}</script>
+<!--seo-v1-->
+<meta property="og:url" content="https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="بهاء الدين بني يونس — GeoAI Lab">
+<meta property="og:image:alt" content="اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP: دليل منهجي بمثال محسوب">
+<meta name="twitter:title" content="اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP: دليل منهجي بمثال محسوب">
+<meta name="twitter:description" content="دليل علمي لاختيار مواقع مشاريع الطاقة المتجددة بالتحليل المكاني متعدد المعايير: القيود والعوامل، مصفوفة AHP بمثال محسوب بالكامل ونسبة الاتساق، توحيد المعايير، تحليل الحساسية، كود Python، وأحدث الدراسات 2025–2026.">
+<meta name="twitter:image" content="https://bahabaniyounes.github.io/assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--1280.webp">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bahabaniyounes.github.io/"}, {"@type": "ListItem", "position": 2, "name": "المقالات العلمية", "item": "https://bahabaniyounes.github.io/blog.html"}, {"@type": "ListItem", "position": 3, "name": "اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP: دليل منهجي بمثال محسوب", "item": "https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html"}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+<div class="progress"><i></i></div>
+<header class="hdr on-dark">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html" class="on">المقالات</a><div class="nav-dd"><button type="button" class="nav-dt" aria-expanded="false" aria-controls="dd-k">المعرفة</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">المراجع</span><a href="research.html"><b>قاعدة الأبحاث</b><small>أكثر من 100 دراسة محكّمة بملخصات عربية</small></a><a href="arcgis-tools.html"><b>موسوعة ArcGIS Pro</b><small>77 أداة بالمعاملات وكود ArcPy</small></a><a href="geoai.html"><b>مركز GeoAI</b><small>الخوارزميات والنماذج الأساسية</small></a><a href="glossary.html"><b>مسرد المصطلحات</b><small>عربي – إنجليزي</small></a><a href="data-sources.html"><b>دليل مصادر البيانات المجانية</b><small>USGS وOSM وبوابات السعودية والأردن</small></a><a href="library.html"><b>المكتبة</b><small>الكتب والمراجع والمواقع التعليمية</small></a></div><div class="dd-col"><span class="dd-h">تعلّم وأدوات</span><a href="learn.html"><b>مسارات التعلّم</b><small>من المبتدئ إلى المتقدم</small></a><a href="tools.html"><b>الأدوات التفاعلية</b><small>حاسبة AHP وأدوات تحسب فعليًا</small></a><a href="coordinates.html"><b>محوّل الإحداثيات</b><small>UTM وDMS والمسافة ومقياس الرسم</small></a><a href="courses.html"><b>المواد الجامعية</b><small>موضوعات كل مادة ومراجعها</small></a><a href="software.html"><b>دليل البرمجيات</b><small>برامج GIS والصور والليدار وبايثون</small></a><a href="maps.html"><b>الخرائط التفاعلية</b><small>مقارنات قبل وبعد من الأرشيف</small></a><a href="resources.html"><b>مكتبة الموارد</b><small>سكربتات جاهزة والسيرة الذاتية</small></a><a href="researchers.html"><b>للباحثين وطلاب الدراسات العليا</b><small>إرشاد منهجي بنزاهة أكاديمية</small></a></div></div></div><a href="about.html">عني</a><a href="en/article-gis-renewable-energy-site-selection.html" lang="en" hreflang="en" class="lang-sw">EN</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع الليلي"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">ابدأ مشروعك</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="ahero">
+  <div class="ahero-bg"><img src="assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--1600.webp" alt="مجمّع بنبان للطاقة الشمسية في صحراء مصر كما يظهر في صور Sentinel-2"></div><div class="img-credit ltr">Benban Solar Park, Egypt (Copernicus Sentinel-2) — European Union, Copernicus Sentinel-2 imagery · <a href="credits.html">Attribution (Copernicus)</a></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="blog.html">المقالات</a><span>/</span><span>الطاقة المتجددة</span></div>
+    <span class="cat-pill">الطاقة المتجددة · التحليل متعدد المعايير</span>
+    <h1>اختيار مواقع الطاقة الشمسية والرياح بـ GIS وAHP: دليل منهجي بمثال محسوب</h1>
+    <p class="dek">أين تبني محطة طاقة شمسية بقدرة مئات الميغاواط؟ القرار يجمع الإشعاع الشمسي والانحدار والقرب من الشبكة والقيود البيئية والتنظيمية. هذا الدليل يبني الإطار خطوة بخطوة، ويحسب أوزان AHP ونسبة الاتساق يدويًا، ويستعرض ما كشفته دراسات 2025–2026 عن الفجوة بين المواقع المثلى والمواقع الفعلية.</p>
+    <div class="ameta"><span class="au"><span class="av">BB</span>بهاء الدين بني يونس</span><span><svg class="ic ic-sm"><use href="#i-cal"/></svg>نُشر 11 يوليو 2026 · حُدّث 24 نوفمبر 2026</span><span><svg class="ic ic-sm"><use href="#i-clock"/></svg>19 دقيقة قراءة</span><span><svg class="ic ic-sm"><use href="#i-book"/></svg>10 مرجعًا محكّمًا</span></div>
+  </div>
+</section>
+
+<div class="alayout">
+  <aside class="aside"><div class="toc-t">محتوى المقال</div><ol class="toc" data-toc></ol></aside>
+  <article class="prose">
+    <div class="toc-m"><details><summary>محتوى المقال</summary><ol class="toc" data-toc></ol></details></div>
+
+    <div class="tldr">
+      <h4><svg class="ic ic-sm"><use href="#i-check"/></svg> الخلاصة في 60 ثانية</h4>
+      <ul>
+        <li>الإطار يعمل على مرحلتين: <strong>قناع قيود</strong> يستبعد المناطق المحظورة، ثم <strong>تراكب موزون</strong> للعوامل لترتيب الملاءمة.</li>
+        <li><strong>AHP</strong> يحوّل حكم الخبراء إلى أوزان رقمية عبر مقارنات ثنائية، بشرط أن تكون <strong>نسبة الاتساق CR &lt; 0.10</strong>.</li>
+        <li>في مثالنا المحسوب: الإشعاع 46.3%، الانحدار 19.5%، القرب من الشبكة 19.5% — بنسبة اتساق 0.012.</li>
+        <li>دراسة برتغالية 2026 وجدت أن <strong>أكثر من نصف</strong> المحطات القائمة والمخططة تقع في مناطق مقيّدة — فجوة حقيقية بين التخطيط والممارسة.</li>
+        <li>لا تعتمد نتيجة دون <strong>تحليل حساسية</strong> يختبر ثبات الترتيب عند تغيير الأوزان.</li>
+      </ul>
+    </div>
+
+    <p class="lead">تمتلك منطقتنا بعضًا من أعلى معدلات الإشعاع الشمسي في العالم ومساحات صحراوية شاسعة، مما يجعل الطاقة الشمسية خيارًا استراتيجيًا في خطط التحول الطاقي بالسعودية والأردن. لكن ليس كل متر مربع مشمس صالحًا: فالانحدار، والبعد عن الشبكة، والغبار، والمحميات، والطرق، واستعمالات الأراضي القائمة كلها تحدد إن كان الموقع مجديًا فنيًا واقتصاديًا ومقبولًا بيئيًا.</p>
+    <p>التحليل المكاني متعدد المعايير (GIS-MCDA) هو الأداة القياسية لهذا القرار منذ عقود<sup><a href="#r2">[2]</a></sup>، وعملية التحليل الهرمي (AHP) لساعتي<sup><a href="#r1">[1]</a></sup> هي أكثر طرق الترجيح استخدامًا فيه. نبنيهما معًا هنا بمثال رقمي كامل.</p>
+
+    <h2 id="framework"><span class="num">01</span>الإطار العام: قيود × عوامل موزونة</h2>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 920 360" role="img" aria-label="إطار التحليل متعدد المعايير">
+          <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--ink-faint)"/></marker></defs>
+          <rect x="20" y="20" width="430" height="320" rx="18" class="bg"/>
+          <text x="235" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">المرحلة 1 — القيود (ثنائية: 0 / 1)</text>
+          <g font-size="12.5">
+            <rect x="40" y="70" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="135" y="92" text-anchor="middle" class="ts">محميات ومواقع تراثية</text>
+            <rect x="240" y="70" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="335" y="92" text-anchor="middle" class="ts">انحدار حاد</text>
+            <rect x="40" y="112" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="135" y="134" text-anchor="middle" class="ts">مسطحات مائية وأودية</text>
+            <rect x="240" y="112" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="335" y="134" text-anchor="middle" class="ts">مناطق عمرانية + نطاق</text>
+            <rect x="40" y="154" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="135" y="176" text-anchor="middle" class="ts">مطارات ونطاقات أمنية</text>
+            <rect x="240" y="154" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="335" y="176" text-anchor="middle" class="ts">مناطق معرضة للفيضان</text>
+          </g>
+          <path d="M235 196v34" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar7)"/>
+          <rect x="120" y="236" width="230" height="80" rx="14" class="fn"/>
+          <g transform="translate(140 252)"><rect width="16" height="16" class="tw" fill="#fff"/><rect x="18" width="16" height="16" fill="#fff"/><rect x="36" width="16" height="16" fill="#1a1a1a" opacity=".5"/><rect y="18" width="16" height="16" fill="#1a1a1a" opacity=".5"/><rect x="18" y="18" width="16" height="16" fill="#fff"/><rect x="36" y="18" width="16" height="16" fill="#fff"/><rect y="36" width="16" height="12" fill="#fff" opacity="0"/></g>
+          <text x="275" y="270" text-anchor="middle" class="tw" font-size="14" font-weight="700">قناع الاستبعاد</text><text x="275" y="292" text-anchor="middle" class="tw mono" font-size="12" opacity=".8">C = Π cⱼ</text>
+          <rect x="470" y="20" width="430" height="320" rx="18" class="bg"/>
+          <text x="685" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">المرحلة 2 — العوامل (مستمرة: 0 → 1)</text>
+          <g font-size="12.5">
+            <rect x="490" y="70" width="270" height="30" rx="8" class="ft" opacity=".9"/><text x="500" y="90" class="tw">الإشعاع الأفقي GHI</text><text x="750" y="90" text-anchor="end" class="tw mono">0.463</text>
+            <rect x="490" y="106" width="114" height="30" rx="8" class="ft" opacity=".7"/><text x="614" y="126" class="ts">الانحدار</text><text x="750" y="126" text-anchor="end" class="ts mono">0.195</text>
+            <rect x="490" y="142" width="114" height="30" rx="8" class="ft" opacity=".7"/><text x="614" y="162" class="ts">القرب من الشبكة</text><text x="750" y="162" text-anchor="end" class="ts mono">0.195</text>
+            <rect x="490" y="178" width="43" height="30" rx="8" class="fg" opacity=".8"/><text x="543" y="198" class="ts">القرب من الطرق</text><text x="750" y="198" text-anchor="end" class="ts mono">0.073</text>
+            <rect x="490" y="214" width="43" height="30" rx="8" class="fg" opacity=".8"/><text x="543" y="234" class="ts">الغطاء الأرضي</text><text x="750" y="234" text-anchor="end" class="ts mono">0.073</text>
+          </g>
+          <text x="685" y="282" text-anchor="middle" class="ft mono" font-size="15" font-weight="700">S = (Σ wᵢ · xᵢ) × C</text>
+          <text x="685" y="308" text-anchor="middle" class="tf" font-size="12">مؤشر الملاءمة النهائي لكل بكسل</text>
+          <text x="780" y="90" class="tf" font-size="11" dx="-2"></text>
+        </svg>
+      </div>
+      <figcaption><b>شكل 1</b><span>الإطار ذو المرحلتين: قناع الاستبعاد الثنائي يحدد أين يُسمح بالبناء أصلًا، ثم التركيب الخطي الموزون للعوامل الموحّدة يرتّب المناطق المسموحة. الأوزان مأخوذة من مثال AHP المحسوب أدناه.</span></figcaption>
+    </figure>
+    <p>هذا الفصل بين القيود والعوامل هو جوهر المنهجيات الحديثة: دراسة البرتغال (2026) استخدمت عشرة قيود وخمسة عوامل<sup><a href="#r3">[3]</a></sup>، ودراسة ماليزية قارنت التراكب الموزون مع AHP وأكدت ضرورة هذا الفصل<sup><a href="#r5">[5]</a></sup>.</p>
+
+    <h2 id="criteria"><span class="num">02</span>المعايير: الطاقة الشمسية والرياح</h2>
+    <h3>محطات الطاقة الشمسية الكهروضوئية (PV)</h3>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>المعيار</th><th>النوع</th><th>قيم استرشادية شائعة</th><th>المصدر</th><th>المبرر</th></tr></thead>
+      <tbody>
+        <tr><td><b>الإشعاع الأفقي GHI</b></td><td>عامل</td><td>كلما زاد أفضل</td><td>Global Solar Atlas<sup><a href="#r7">[7]</a></sup></td><td>المحدد الأول لإنتاج الطاقة</td></tr>
+        <tr><td><b>الانحدار</b></td><td>قيد + عامل</td><td>يُفضّل الأقل؛ استبعاد الانحدارات الحادة</td><td>Copernicus DEM</td><td>تكلفة التسوية والظلال الذاتية</td></tr>
+        <tr><td><b>اتجاه المنحدر</b></td><td>عامل</td><td>المنحدرات الجنوبية في نصف الكرة الشمالي</td><td>DEM</td><td>زاوية سقوط الشمس</td></tr>
+        <tr><td><b>المسافة من الشبكة/المحطات</b></td><td>عامل</td><td>الأقرب أفضل</td><td>بيانات شركة الكهرباء / OSM</td><td>تكلفة خطوط النقل وفقد الطاقة</td></tr>
+        <tr><td><b>المسافة من الطرق</b></td><td>عامل</td><td>قريب بما يكفي للوصول</td><td>OSM</td><td>الإنشاء والصيانة</td></tr>
+        <tr><td><b>الغطاء الأرضي</b></td><td>قيد + عامل</td><td>الأراضي الجرداء غير الزراعية الأفضل</td><td>ESA WorldCover<sup><a href="#r9">[9]</a></sup></td><td>تجنب التعارض مع الزراعة والغابات</td></tr>
+        <tr><td><b>درجة الحرارة والغبار</b></td><td>عامل</td><td>الأقل أفضل</td><td>ERA5 / MERRA-2</td><td>الحرارة تخفض كفاءة الخلايا والغبار يتطلب تنظيفًا</td></tr>
+        <tr><td><b>المحميات والتراث والمطارات</b></td><td>قيد</td><td>استبعاد مع نطاق عازل</td><td>جهات حكومية</td><td>اشتراطات تنظيمية وبيئية</td></tr>
+      </tbody></table></div>
+    <h3>مزارع الرياح</h3>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>المعيار</th><th>النوع</th><th>قيم استرشادية شائعة</th><th>المبرر</th></tr></thead>
+      <tbody>
+        <tr><td><b>سرعة الرياح على ارتفاع المحور</b></td><td>عامل + قيد</td><td>استبعاد السرعات المنخفضة جدًا (عادة &lt; 5–6 م/ث على 100 م)</td><td>الطاقة تتناسب مع مكعب السرعة</td></tr>
+        <tr><td><b>البعد عن المساكن</b></td><td>قيد</td><td>نطاق عازل يتراوح عادة بين 500 م و2 كم حسب الأنظمة</td><td>الضجيج وظاهرة وميض الظل</td></tr>
+        <tr><td><b>المطارات والرادارات</b></td><td>قيد</td><td>نطاقات حماية تحددها سلطات الطيران</td><td>سلامة الملاحة الجوية</td></tr>
+        <tr><td><b>مسارات هجرة الطيور</b></td><td>قيد / عامل</td><td>تجنب الممرات المعروفة</td><td>الأثر البيئي (المنطقة على ممر هجرة رئيسي)</td></tr>
+        <tr><td><b>الانحدار والوصول</b></td><td>عامل</td><td>طرق قادرة على نقل الشفرات الطويلة</td><td>اللوجستيات</td></tr>
+      </tbody></table></div>
+    <div class="call note"><div class="ci"><svg class="ic"><use href="#i-info"/></svg></div><div><b>القيم الاسترشادية ليست معايير ملزمة</b>العتبات في الجدولين شائعة في الأدبيات لكنها تختلف بين الدول والجهات المنظمة. في أي دراسة رسمية، يجب أخذ القيم من الأنظمة المحلية السارية واشتراطات هيئات الكهرباء والبيئة والطيران، وتوثيق مصدر كل قيمة.</div></div>
+
+    <h2 id="ahp"><span class="num">03</span>AHP خطوة بخطوة: مثال محسوب بالكامل</h2>
+    <p><strong>الخطوة 1 — المقارنات الثنائية:</strong> يقارن الخبراء كل معيارين بمقياس ساعتي من 1 (أهمية متساوية) إلى 9 (أهمية مطلقة)، والقيم الزوجية (2، 4، 6، 8) وسطية. إذا كان A أهم من B بدرجة 3، فإن B مقابل A تساوي 1/3.</p>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th></th><th>GHI</th><th>الانحدار</th><th>الشبكة</th><th>الطرق</th><th>الغطاء</th><th>الوسط الهندسي</th><th>الوزن</th></tr></thead>
+      <tbody>
+        <tr><td><b>GHI</b></td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">5</td><td class="num">5</td><td class="num">2.954</td><td class="num" style="color:var(--teal);font-weight:700">0.463</td></tr>
+        <tr><td><b>الانحدار</b></td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">1.246</td><td class="num" style="color:var(--teal);font-weight:700">0.195</td></tr>
+        <tr><td><b>الشبكة</b></td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">1.246</td><td class="num" style="color:var(--teal);font-weight:700">0.195</td></tr>
+        <tr><td><b>الطرق</b></td><td class="num">1/5</td><td class="num">1/3</td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">0.467</td><td class="num" style="color:var(--teal);font-weight:700">0.073</td></tr>
+        <tr><td><b>الغطاء</b></td><td class="num">1/5</td><td class="num">1/3</td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">0.467</td><td class="num" style="color:var(--teal);font-weight:700">0.073</td></tr>
+        <tr><td colspan="6"><b>المجموع</b></td><td class="num">6.380</td><td class="num">1.000</td></tr>
+      </tbody></table></div>
+    <p><strong>الخطوة 2 — الأوزان:</strong> الوسط الهندسي لكل صف مقسومًا على مجموع الأوساط، وهو تقريب ممتاز للمتجه الذاتي الرئيسي. مثلًا لـ GHI: (1 × 3 × 3 × 5 × 5)<sup>1/5</sup> = 225<sup>0.2</sup> = 2.954، والوزن = 2.954 ÷ 6.380 = 0.463.</p>
+    <p><strong>الخطوة 3 — فحص الاتساق:</strong> نضرب المصفوفة في متجه الأوزان ونقسم كل ناتج على وزنه، فنحصل على (5.111، 5.039، 5.039، 5.044، 5.044)، ومتوسطها λ<sub>max</sub> = 5.055.</p>
+    <div class="formula"><span class="lbl">Consistency · Saaty</span>
+      <div class="eq">CI = <span class="frac"><span>λ<sub>max</sub> − n</span><span>n − 1</span></span> = <span class="frac"><span>5.055 − 5</span><span>4</span></span> = 0.014 &nbsp;&nbsp;→&nbsp;&nbsp; CR = <span class="frac"><span>CI</span><span>RI</span></span> = <span class="frac"><span>0.014</span><span>1.12</span></span> = <span class="v-t">0.012</span></div>
+      <div class="where"><code>RI</code> مؤشر الاتساق العشوائي: n=3 → 0.58، n=4 → 0.90، n=5 → 1.12، n=6 → 1.24، n=7 → 1.32. بما أن CR = 0.012 &lt; 0.10، فالأحكام متسقة والأوزان مقبولة<sup><a href="#r1">[1]</a></sup>.</div>
+    </div>
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>من أين تأتي المقارنات؟</b>أفضل الممارسات: استبيان لعدة خبراء (مهندسو كهرباء، مخططون، بيئيون)، ثم دمج أحكامهم بالوسط الهندسي لكل خلية، مع توثيق ذلك في الملاحق. دراسة البرتغال بنت المقارنات على المنطق التنظيمي ومبادئ التخطيط، مما رفع قابلية التتبع والتكرار<sup><a href="#r3">[3]</a></sup>.</div></div>
+
+    <h2 id="standardize"><span class="num">04</span>توحيد العوامل والتجميع</h2>
+    <p>لا يمكن جمع الإشعاع (kWh/m²) مع المسافة (كم) مباشرة. يُحوّل كل عامل إلى مقياس موحد (0–1 أو 1–5) بدالة عضوية: خطية متزايدة للإشعاع، ومتناقصة للمسافة من الشبكة والانحدار، أو دوال ضبابية (Fuzzy) سيغمويدية تعكس أن الفرق بين 1 و2 كم أهم من الفرق بين 40 و41 كم.</p>
+    <div class="formula"><span class="lbl">Linear rescaling + WLC</span>
+      <div class="eq">x′ = <span class="frac"><span>x − x<sub>min</sub></span><span>x<sub>max</sub> − x<sub>min</sub></span></span> &nbsp;&nbsp; (أو 1 − x′ للعوامل العكسية) &nbsp;&nbsp;&nbsp; S = Σ<sub>i</sub> w<sub>i</sub> x′<sub>i</sub> × Π<sub>j</sub> c<sub>j</sub></div>
+      <div class="where">ثم يُصنّف مؤشر الملاءمة S إلى فئات (غير ملائم، هامشي، متوسط، عالٍ، الأمثل) بالفواصل الطبيعية أو بعتبات متفق عليها.</div>
+    </div>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 880 210" role="img" aria-label="توزيع فئات الملاءمة في دراسة إيكورودو">
+          <text x="440" y="30" text-anchor="middle" class="t" font-size="14" font-weight="700">توزيع فئات الملاءمة — دراسة إيكورودو، نيجيريا (Onuoha et al. 2025)</text>
+          <g transform="translate(40 60)">
+            <rect x="0" y="0" width="550.2" height="54" class="fr" opacity=".75"/>
+            <rect x="550.2" y="0" width="5.8" height="54" class="fa"/>
+            <rect x="556" y="0" width="101.4" height="54" class="fg"/>
+            <rect x="657.4" y="0" width="142.2" height="54" class="ft"/>
+            <rect x="799.6" y="0" width="0.4" height="54" class="fgr"/>
+            <text x="275" y="33" text-anchor="middle" class="tw mono" font-size="15" font-weight="700">68.77%</text>
+            <text x="606.7" y="33" text-anchor="middle" class="tw mono" font-size="13" font-weight="700">12.67%</text>
+            <text x="728.5" y="33" text-anchor="middle" class="tw mono" font-size="14" font-weight="700">17.78%</text>
+          </g>
+          <g font-size="12" transform="translate(40 146)">
+            <rect width="12" height="12" class="fr" opacity=".75"/><text x="18" y="11" class="ts">غير ملائم 68.77%</text>
+            <rect x="150" width="12" height="12" class="fa"/><text x="168" y="11" class="ts">هامشي 0.73%</text>
+            <rect x="275" width="12" height="12" class="fg"/><text x="293" y="11" class="ts">متوسط 12.67%</text>
+            <rect x="400" width="12" height="12" class="ft"/><text x="418" y="11" class="ts">ملاءمة عالية 17.78%</text>
+            <rect x="565" width="12" height="12" class="fgr"/><text x="583" y="11" class="ts">الأمثل 0.04%</text>
+          </g>
+          <text x="440" y="196" text-anchor="middle" class="tf" font-size="11.5">بيانات منشورة في المرجع [4] — لاحظ ندرة المواقع «المثلى» حتى في منطقة مشمسة</text>
+        </svg>
+      </div>
+      <figcaption><b>شكل 2</b><span>نتائج دراسة حقيقية: أكثر من ثلثي المنطقة غير ملائم بعد تطبيق القيود والعوامل، و0.04% فقط «الأمثل». هذا النمط شائع؛ ففي البرتغال كانت 19% فقط من الأراضي ملائمة<sup><a href="#r3">[3]</a></sup>.</span></figcaption>
+    </figure>
+
+    <h2 id="sensitivity"><span class="num">05</span>تحليل الحساسية: هل نتيجتك متينة؟</h2>
+    <p>بما أن الأوزان تحمل قدرًا من الذاتية، يجب اختبار أثر تغييرها. الطريقة الأبسط هي <strong>تغيير عامل واحد في كل مرة (OAT)</strong>: زيادة وزن معيار أو إنقاصه بنسب مثل ±10% و±20% مع إعادة توزيع الفرق على باقي المعايير بنسب أوزانها، ثم قياس:</p>
+    <ul>
+      <li>تغيّر مساحة فئة «الملاءمة العالية».</li>
+      <li>ثبات ترتيب أفضل المواقع المرشحة (مثلًا أفضل 10 قطع).</li>
+      <li>التطابق المكاني بين الخرائط (نسبة البكسلات التي بقيت في فئتها).</li>
+    </ul>
+    <p>إذا بقيت أفضل المواقع ثابتة رغم تغيير الأوزان، فالقرار متين. وإذا تبدّلت بشدة، فالقرار حساس لذلك المعيار ويستحق مزيدًا من النقاش مع الخبراء أو بيانات أدق.</p>
+
+    <h2 id="code"><span class="num">06</span>الكود: حساب AHP والتراكب الموزون في Python</h2>
+    <div class="code"><div class="code-h"><span>ahp_site_selection.py</span><button type="button">Copy</button></div><pre><span class="k">import</span> numpy <span class="k">as</span> np, rasterio
+
+<span class="c"># 1) AHP weights via principal eigenvector + consistency ratio</span>
+M = np.array([[<span class="n">1</span>,   <span class="n">3</span>,   <span class="n">3</span>,   <span class="n">5</span>, <span class="n">5</span>],
+              [<span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>,   <span class="n">1</span>,   <span class="n">3</span>, <span class="n">3</span>],
+              [<span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>,   <span class="n">1</span>,   <span class="n">3</span>, <span class="n">3</span>],
+              [<span class="n">1</span>/<span class="n">5</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>, <span class="n">1</span>],
+              [<span class="n">1</span>/<span class="n">5</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>, <span class="n">1</span>]])
+vals, vecs = np.linalg.eig(M)
+k = np.argmax(vals.real)
+w = np.abs(vecs[:, k].real); w /= w.sum()
+n = M.shape[<span class="n">0</span>]; RI = {<span class="n">3</span>: <span class="n">.58</span>, <span class="n">4</span>: <span class="n">.90</span>, <span class="n">5</span>: <span class="n">1.12</span>, <span class="n">6</span>: <span class="n">1.24</span>, <span class="n">7</span>: <span class="n">1.32</span>}[n]
+CR = ((vals.real[k] - n) / (n - <span class="n">1</span>)) / RI
+print(<span class="s">"weights:"</span>, w.round(<span class="n">3</span>), <span class="s">"CR ="</span>, round(CR, <span class="n">3</span>))      <span class="c"># CR must be &lt; 0.10</span>
+
+<span class="c"># 2) Rescale factors to 0–1 (benefit vs cost criteria)</span>
+<span class="k">def</span> <span class="f">read</span>(p): <span class="k">return</span> rasterio.open(p).read(<span class="n">1</span>).astype(<span class="s">"float32"</span>)
+<span class="k">def</span> <span class="f">benefit</span>(a): <span class="k">return</span> (a - np.nanmin(a)) / (np.nanmax(a) - np.nanmin(a))
+<span class="k">def</span> <span class="f">cost</span>(a):    <span class="k">return</span> <span class="n">1</span> - benefit(a)
+
+F = np.stack([benefit(read(<span class="s">"ghi.tif"</span>)), cost(read(<span class="s">"slope.tif"</span>)), cost(read(<span class="s">"dist_grid.tif"</span>)),
+              cost(read(<span class="s">"dist_road.tif"</span>)), read(<span class="s">"landcover_score.tif"</span>)])   <span class="c"># all aligned rasters</span>
+C = read(<span class="s">"constraints_mask.tif"</span>)                                   <span class="c"># 1 = allowed, 0 = excluded</span>
+
+S = np.tensordot(w, F, axes=<span class="n">1</span>) * C                                 <span class="c"># weighted linear combination</span>
+classes = np.digitize(S, [<span class="n">0.2</span>, <span class="n">0.4</span>, <span class="n">0.6</span>, <span class="n">0.8</span>]) * (C &gt; <span class="n">0</span>)        <span class="c"># 0 = excluded, 1..4 suitability</span>
+
+prof = rasterio.open(<span class="s">"ghi.tif"</span>).profile | {<span class="s">"dtype"</span>: <span class="s">"float32"</span>, <span class="s">"count"</span>: <span class="n">1</span>}
+<span class="k">with</span> rasterio.open(<span class="s">"suitability.tif"</span>, <span class="s">"w"</span>, **prof) <span class="k">as</span> dst: dst.write(S, <span class="n">1</span>)</pre></div>
+
+    <h2 id="research"><span class="num">07</span>ماذا تكشف الأبحاث الحديثة؟</h2>
+    <ul>
+      <li><strong>فجوة التخطيط والممارسة:</strong> طبّق Maad وزملاؤه (2026) إطارًا مبنيًا كليًا على مؤشرات الاستشعار عن بعد في البرتغال، فوجدوا أن 19% فقط من الأراضي ملائمة، وأن <strong>أكثر من 50% من المحطات القائمة والمخططة تقع داخل مناطق مقيّدة</strong> حتى في السيناريوهات المعتدلة<sup><a href="#r3">[3]</a></sup>.</li>
+      <li><strong>نهج قابل للتكرار:</strong> دراسة إيكورودو دمجت عوامل بيئية وتقنية واقتصادية واجتماعية، وقدّمت إطارًا قابلًا للنقل لصانعي السياسات<sup><a href="#r4">[4]</a></sup>.</li>
+      <li><strong>تقارب المنهجيات:</strong> مقارنة التراكب الموزون مع AHP أظهرت تشابهًا في اختيار المواقع وقبول المنهجيتين<sup><a href="#r5">[5]</a></sup>.</li>
+      <li><strong>الاتجاه القادم — MCDM + تعلم الآلة:</strong> مراجعة منهجية لـ 189 دراسة (2015–2025) رصدت تحولًا واضحًا نحو الأطر الهجينة التي تجمع شفافية AHP مع القدرة التنبؤية لتعلم الآلة<sup><a href="#r6">[6]</a></sup>.</li>
+      <li><strong>تطبيقات سعودية:</strong> استُخدم إطار GIS-AHP مبكرًا لاختيار مواقع محطات PV في المملكة<sup><a href="#r10">[10]</a></sup>، ويمكن تحديثه اليوم ببيانات أدق للغبار والحرارة والشبكة.</li>
+    </ul>
+
+    <h2 id="local"><span class="num">08</span>اعتبارات خاصة بالبيئة الصحراوية</h2>
+    <div class="compare">
+      <div class="cmp"><h5>الغبار والاتساخ</h5><p>تراكم الغبار يخفض الإنتاج بشكل ملموس؛ أضف عاملًا لتكرار العواصف الترابية أو القرب من مصادر الغبار، وتكلفة التنظيف.</p></div>
+      <div class="cmp"><h5>الحرارة</h5><p>كفاءة الخلايا الكهروضوئية تنخفض مع ارتفاع حرارتها؛ الإشعاع الأعلى لا يعني دائمًا إنتاجًا أعلى.</p></div>
+      <div class="cmp"><h5>المياه</h5><p>تنظيف الألواح يحتاج مياهًا؛ القرب من مصادر مياه غير صالحة للشرب ميزة تشغيلية.</p></div>
+      <div class="cmp"><h5>الكثبان والسيول</h5><p>استبعد الكثبان المتحركة ومجاري الأودية؛ استعن بخرائط قابلية الفيضانات كقيد.</p></div>
+    </div>
+
+    <h2 id="faq"><span class="num">09</span>أسئلة شائعة</h2>
+    <div class="faq">
+      <details><summary>ما الفرق بين القيد والعامل؟</summary><p>القيد معيار ثنائي يستبعد المنطقة كليًا (كالمحميات أو الانحدار الحاد)، أما العامل فمعيار مستمر يُوحَّد ويُوزن ليساهم بدرجة في الملاءمة (كالإشعاع الشمسي أو المسافة من الشبكة). بعض المعايير تلعب الدورين: الانحدار فوق حد معين قيد، وتحته عامل.</p></details>
+      <details><summary>ماذا أفعل إذا تجاوزت نسبة الاتساق 0.1؟</summary><p>راجع المقارنات الثنائية الأكثر تناقضًا (مثلًا A أهم من B، وB أهم من C، لكن C أهم من A) وأعد تقييمها مع الخبراء، ولا تعتمد الأوزان قبل أن تنخفض النسبة تحت 0.1.</p></details>
+      <details><summary>هل AHP ذاتي أكثر من اللازم؟</summary><p>يحمل ذاتية الخبراء بالفعل، لذلك يُوثّق مصدر كل مقارنة ويُجرى تحليل حساسية. البدائل تشمل طرقًا موضوعية كـ Entropy weighting، والأطر الهجينة مع تعلم الآلة.</p></details>
+      <details><summary>هل يكفي هذا التحليل لاتخاذ قرار الاستثمار؟</summary><p>لا. GIS-MCDA مرحلة فرز أولي تحدد المواقع المرشحة، ويتبعها تقييم مفصل: دراسة جدوى، وقياسات إشعاع موقعية، ودراسة ربط بالشبكة، وتقييم أثر بيئي، ومسح ميداني وملكية الأراضي.</p></details>
+    </div>
+
+    <h2 id="refs"><span class="num">10</span>المراجع</h2>
+    <ol class="refs">
+      <li id="r1">Saaty, T. L. (1977). A scaling method for priorities in hierarchical structures. <i>Journal of Mathematical Psychology</i>, 15(3), 234–281. <a href="https://doi.org/10.1016/0022-2496(77)90033-5" target="_blank" rel="noopener">doi:10.1016/0022-2496(77)90033-5</a></li>
+      <li id="r2">Malczewski, J. (2006). GIS-based multicriteria decision analysis: a survey of the literature. <i>International Journal of Geographical Information Science</i>, 20(7), 703–726. <a href="https://doi.org/10.1080/13658810600661508" target="_blank" rel="noopener">doi:10.1080/13658810600661508</a></li>
+      <li id="r3">Maad, N., et al. (2026). GIS-based suitability mapping for photovoltaic farms: an AHP-based multi-criteria decision system using remote sensing-driven indicators. <i>Proc. SPIE — Earth Resources and Environmental Remote Sensing/GIS Applications XVII</i>. <a href="https://consensus.app/papers/details/w:43c059c9-6df4-41c5-a2d1-f73a68dc19c2/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r4">Onuoha, H., et al. (2025). Integrating GIS and AHP for Photovoltaic Farm Site Selection: A Case Study of Ikorodu, Nigeria. <i>Processes</i>. <a href="https://consensus.app/papers/details/w:64d32bf1-8cb1-43a9-92c2-74d3acdfebfc/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r5">Tuan Mohd Nor, T. N. A., et al. (2025). Assessment of GIS-Based Multi-Criteria Decision Making (MCDM) Techniques for Solar PV Power Plant Site Suitability. <i>IOP Conference Series: Earth and Environmental Science</i>. <a href="https://consensus.app/papers/details/w:a851d0a1-3695-4084-8a0c-c4eb9c787451/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r6">Upadhyay, D., et al. (2026). Machine learning assisted multi-criteria decision-making approaches for site selection: A systematic review. <i>MethodsX</i>. <a href="https://consensus.app/papers/details/w:d1c70e53-fa40-4c8e-b63a-c011a35a9e75/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r7">World Bank &amp; Solargis. Global Solar Atlas. <a href="https://globalsolaratlas.info/" target="_blank" rel="noopener">globalsolaratlas.info</a></li>
+      <li id="r8">DTU Wind Energy &amp; World Bank. Global Wind Atlas. <a href="https://globalwindatlas.info/" target="_blank" rel="noopener">globalwindatlas.info</a></li>
+      <li id="r9">Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">doi:10.5281/zenodo.7254221</a></li>
+      <li id="r10">Al Garni, H. Z., &amp; Awasthi, A. (2017). Solar PV power plant site selection using a GIS-AHP based approach with application in Saudi Arabia. <i>Applied Energy</i>, 206. <a href="https://scholar.google.com/scholar?q=Solar+PV+power+plant+site+selection+using+a+GIS-AHP+based+approach+with+application+in+Saudi+Arabia" target="_blank" rel="noopener">Google Scholar</a></li>
+    </ol>
+
+    <div class="cite">
+      <h4>استشهد بهذا المقال</h4>
+      <div class="txt" id="cite-txt">Bani Younes, B. (2026). Solar and wind site selection with GIS and AHP: a methodological guide with a worked example [in Arabic]. GeoAI Lab. https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html</div>
+      <button class="mini" data-copy="#cite-txt" data-msg="تم نسخ الاستشهاد ✓"><svg class="ic ic-sm"><use href="#i-copy"/></svg>نسخ الاستشهاد</button>
+    </div>
+    <div class="author">
+      <div class="av">BB</div>
+      <div><h4>بهاء الدين بني يونس</h4><small>MEng · GIS, GeoAI &amp; Remote Sensing</small>
+        <p>أنفّذ دراسات اختيار المواقع متعددة المعايير لمشاريع الطاقة والبنية التحتية، مع توثيق كامل للأوزان والافتراضات وتحليل الحساسية.</p>
+        <a href="index.html#contact" class="btn btn-p btn-sm">اطلب دراسة اختيار موقع</a></div>
+    </div>
+  </article>
+  <aside class="aside aside-r">
+    <div class="box"><h6>شارك المقال</h6><div class="share">
+      <button data-share aria-label="مشاركة"><svg class="ic ic-sm"><use href="#i-share"/></svg></button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahabaniyounes.github.io%2Farticle-gis-renewable-energy-site-selection.html" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a>
+      <button data-copy="url" data-msg="تم نسخ الرابط ✓" aria-label="نسخ الرابط"><svg class="ic ic-sm"><use href="#i-link"/></svg></button>
+      <button data-print aria-label="طباعة"><svg class="ic ic-sm"><use href="#i-print"/></svg></button></div></div>
+    <div class="box"><h6>بطاقة المنهجية</h6><div class="kf"><div><span>الإطار</span><b>GIS-MCDA</b></div><div><span>الأوزان</span><b>AHP (Saaty)</b></div><div><span>الاتساق</span><b>CR &lt; 0.10</b></div><div><span>التجميع</span><b>Weighted Linear Comb.</b></div><div><span>التحقق</span><b>Sensitivity (OAT)</b></div><div><span>البيانات</span><b>GSA · GWA · DEM</b></div></div></div>
+    <div class="box"><h6>في قاعدة الأبحاث</h6><a href="research.html" class="link-arrow" style="font-size:13px">دراسات الطاقة المتجددة الحديثة <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+  </aside>
+</div>
+
+<section class="rel">
+  <div class="wrap">
+    <div class="split"><div class="sh" style="margin:0"><div class="eyebrow">تابع القراءة</div><h2 style="font-size:28px">مقالات ذات صلة</h2></div><a href="blog.html" class="btn btn-g btn-sm">كل المقالات</a></div>
+    <div class="cards"><a class="card" href="article-gis-business-intelligence.html"><div class="card-img"><img src="assets/img/riyadh-saudi-arabia-s-capital-and-largest-city-i-960.webp" alt="مدينة الرياض من محطة الفضاء الدولية — شبكة الطرق والنسيج العمراني" loading="lazy" decoding="async"><span class="card-cat">ذكاء الموقع والأعمال</span></div><div class="card-b"><h3>GIS في ذكاء الأعمال وقرارات الموقع</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-sentinel2-urban-change.html"><div class="card-img"><img src="assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="مدينة الرياض كما يلتقطها القمر الصناعي Sentinel-2 — برنامج كوبرنيكوس" loading="lazy" decoding="async"><span class="card-cat">التغير العمراني</span></div><div class="card-b"><h3>رصد التوسع العمراني بصور Sentinel-2</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-ai-disaster-risk-prediction.html"><div class="card-img"><img src="assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-960.webp" alt="نموذج ارتفاع LiDAR مظلل يكشف آثار انهيارات أرضية قديمة على ضفاف نهر سيدر — واشنطن" loading="lazy" decoding="async"><span class="card-cat">المخاطر والكوارث</span></div><div class="card-b"><h3>قابلية الانهيارات الأرضية بالذكاء الاصطناعي وLiDAR</h3><span class="link-arrow">اقرأ <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a></div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>بهاء الدين اياد بني يونس</b><small>GeoAI Lab</small></span></a><p>منصة علمية ومهنية في نظم المعلومات الجغرافية والاستشعار عن بعد والذكاء الاصطناعي.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="البريد"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>المعرفة</h5><a href="research.html">قاعدة الأبحاث</a><a href="arcgis-tools.html">موسوعة ArcGIS Pro</a><a href="geoai.html">مركز GeoAI</a><a href="glossary.html">مسرد المصطلحات</a><a href="learn.html">مسارات التعلّم</a><a href="tools.html">الأدوات التفاعلية</a><a href="coordinates.html">محوّل الإحداثيات</a><a href="data-sources.html">مصادر البيانات</a><a href="library.html">المكتبة</a><a href="courses.html">المواد الجامعية</a><a href="software.html">البرمجيات</a><a href="maps.html">الخرائط التفاعلية</a><a href="resources.html">مكتبة الموارد</a></div>
+      <div class="ftr-l"><h5>الموقع</h5><a href="services.html">الخدمات</a><a href="work.html">الأعمال</a><a href="blog.html">المقالات</a><a href="about.html">عني</a><a href="quote.html">اطلب عرضًا</a><a href="researchers.html">للباحثين</a><a href="index.html#contact">تواصل</a><a href="assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>السيرة الذاتية (PDF)</a><a href="en/article-gis-renewable-energy-site-selection.html" lang="en">English</a></div>
+      <div><h5>النشرة العلمية</h5><p style="margin:0 0 4px">ملخص شهري بأحدث الأبحاث والمقالات.</p><form class="nl"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" dir="ltr"><button type="submit">اشتراك</button></form></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> بهاء الدين بني يونس — جميع الحقوق محفوظة</span><span><a href="credits.html" style="text-decoration:underline">مصادر الصور وتراخيصها</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="العودة للأعلى"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="assets/js/config.js?v=5.0"></script>
+<script src="assets/js/site.js?v=5.0"></script>
+<script src="assets/js/site-content.js?v=5.0"></script>
+<script src="assets/js/integrations.js?v=5.0"></script>
+<script src="assets/js/assistant.js?v=5.0"></script>
+<script src="assets/js/search.js?v=5.0"></script>
+</body>
+</html>

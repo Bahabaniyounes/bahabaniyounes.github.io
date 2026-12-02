@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring Urban Expansion with Sentinel-2: From NDBI to Deep Learning | Baha Aldeen Bani Younes — GeoAI Lab</title>
+<meta name="description" content="A scientific guide to monitoring urban change with Sentinel-2: spectral bands, spectral signatures, NDBI, MNDWI and BSI, change-detection methods, complete Google Earth Engine code, and best-practice area estimation, with the latest 2026 research.">
+<meta name="author" content="Baha Aldeen Bani Younes">
+<link rel="canonical" href="https://bahabaniyounes.github.io/en/article-sentinel2-urban-change.html">
+<link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/article-sentinel2-urban-change.html"><link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/article-sentinel2-urban-change.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/article-sentinel2-urban-change.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:site_name" content="Baha Aldeen Bani Younes — GeoAI Lab">
+<meta property="og:title" content="Monitoring Urban Expansion with Sentinel-2: From NDBI to Deep Learning"><meta property="og:description" content="A scientific guide to monitoring urban change with Sentinel-2: spectral bands, spectral signatures, NDBI, MNDWI and BSI, change-detection methods, complete Google Earth Engine code, and best-practice area estimation, with the latest 2026 research."><meta property="og:url" content="https://bahabaniyounes.github.io/en/article-sentinel2-urban-change.html">
+<meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2326'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23F4EFE6' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=5.0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Monitoring Urban Expansion with Sentinel-2: From NDBI to Deep Learning", "description": "A scientific guide to monitoring urban change with Sentinel-2: spectral bands, spectral signatures, NDBI, MNDWI and BSI, change-detection methods, complete Google Earth Engine code, and best-practice area estimation, with the latest 2026 research.", "inLanguage": "en", "author": {"@type": "Person", "name": "Baha Aldeen Eyad Bani Younes", "url": "https://bahabaniyounes.github.io/en/about.html"}, "image": "https://bahabaniyounes.github.io/assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp", "mainEntityOfPage": "https://bahabaniyounes.github.io/en/article-sentinel2-urban-change.html", "dateModified": "2026-11-29"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-5.5 6L8 18M16 6l5.5 6-5.5 6"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol><symbol id="i-mount" viewBox="0 0 24 24"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol><symbol id="i-sat" viewBox="0 0 24 24"><path d="m13 7 4-4 4 4-4 4M7 13l-4 4 4 4 4-4"/><path d="m9 9 6 6M14 10l-4 4"/><path d="M16 21a5 5 0 0 0 5-5M16 17.5a1.5 1.5 0 0 0 1.5-1.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol></svg>
+<a class="sr" href="#main">Skip to content</a>
+<header class="hdr always">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Home"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="services.html">Services</a><a href="work.html">Work</a><div class="nav-dd"><button type="button" class="nav-dt" aria-expanded="false" aria-controls="dd-k">Knowledge</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">References</span><a href="research.html"><b>Research database</b><small>100+ peer-reviewed studies</small></a><a href="arcgis-tools.html"><b>ArcGIS Pro library</b><small>77 tools with ArcPy and docs</small></a><a href="geoai.html"><b>GeoAI hub</b><small>Algorithms and foundation models</small></a><a href="glossary.html"><b>Glossary</b><small>English – Arabic terms</small></a><a href="data-sources.html"><b>Free data sources</b><small>USGS, OSM, Saudi &amp; Jordan portals</small></a><a href="library.html"><b>Library</b><small>Textbooks, open books &amp; learning sites</small></a></div><div class="dd-col"><span class="dd-h">Learn & tools</span><a href="learn.html"><b>Learning paths</b><small>From beginner to advanced</small></a><a href="tools.html"><b>Interactive tools</b><small>AHP calculator and NDVI lab</small></a><a href="coordinates.html"><b>Coordinate converter</b><small>UTM, DMS, distance &amp; scale</small></a><a href="courses.html"><b>University courses</b><small>Topics &amp; textbooks per course</small></a><a href="software.html"><b>Software directory</b><small>GIS, RS, LiDAR &amp; Python tools</small></a><a href="maps.html"><b>Interactive maps</b><small>Before/after imagery</small></a><a href="resources.html"><b>Resources</b><small>Ready scripts and CV</small></a><a href="researchers.html"><b>For researchers</b><small>Thesis guidance with integrity</small></a></div></div></div><a href="blog.html" class="on">Articles</a><a href="about.html">About</a><a href="../article-sentinel2-urban-change.html" lang="ar" class="lang-sw">العربية</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">Start a project</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="ahero">
+  <div class="ahero-bg"><img src="../assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="Riyadh captured by Sentinel-2 — Copernicus programme"></div><div class="img-credit ltr">Earth from Space: Riyadh, Saudi Arabia — European Space Agency — contains modified Copernicus Sentinel data · <a href="credits.html">ESA Standard Licence / Attribution</a></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="blog.html">Articles</a><span>/</span><span>Urban change</span></div>
+    <span class="cat-pill">Urban change · remote sensing</span>
+    <h1>Monitoring urban expansion with Sentinel-2: from NDBI to deep learning</h1>
+    <p class="dek">How do you turn a free 10-metre satellite archive into a reliable map of city growth? A guide covering spectral physics, indices, change-detection methods, ready Earth Engine code, and how to estimate areas with confidence intervals as peer-reviewed journals require.</p>
+    <div class="ameta"><span class="au"><span class="av">BB</span>Baha Aldeen Bani Younes</span><span><svg class="ic ic-sm"><use href="#i-cal"/></svg>Published 9 July 2026 · updated 24 November 2026</span><span><svg class="ic ic-sm"><use href="#i-clock"/></svg>18 min read</span><span><svg class="ic ic-sm"><use href="#i-book"/></svg>11 peer-reviewed references</span></div>
+  </div>
+</section>
+
+<div class="alayout">
+  <aside class="aside"><div class="toc-t">Contents</div><ol class="toc" data-toc></ol></aside>
+  <article class="prose">
+    <div class="toc-m"><details><summary>Contents</summary><ol class="toc" data-toc></ol></details></div>
+
+    <div class="tldr">
+      <h4><svg class="ic ic-sm"><use href="#i-check"/></svg> The summary in 60 seconds</h4>
+      <ul>
+        <li>Sentinel-2 provides 13 spectral bands at up to <strong>10 m</strong> with a revisit every <strong>5 days</strong> free of charge — the current standard for monitoring cities.</li>
+        <li>Buildings reflect shortwave infrared (SWIR) more than near infrared (NIR), which is the basis of <strong>NDBI</strong>, but bare soil does the same.</li>
+        <li>In arid environments such as Saudi Arabia and Jordan, <strong>machine classification</strong> with several bands and indices is far more accurate than a threshold on a single index.</li>
+        <li>Post-classification comparison produces a from–to matrix that decision makers understand.</li>
+        <li>Do not publish change areas by counting pixels directly; use <strong>stratified estimation</strong> with confidence intervals (Olofsson 2014).</li>
+      </ul>
+    </div>
+
+    <p class="lead">Cities in our region are expanding at an unprecedented pace: new neighbourhoods, megaprojects and ring roads consuming farmland and desert. Tracking this growth by field survey alone is costly and slow, while the two Sentinel-2 satellites pass over every point on Earth every five days and put a free 10-metre image in your hands.</p>
+    <p>In this guide we build a complete workflow for urban change detection: from the physics of spectral reflectance, to cloud-free composites, classification and change detection, and finally area estimation the way scientific journals accept.</p>
+
+    <h2 id="why"><span class="num">01</span>Why Sentinel-2?</h2>
+    <p>The European Space Agency launched Sentinel-2A in 2015 and 2B in 2017 under the Copernicus programme, and Sentinel-2C joined in 2024 to succeed 2A. The mission was designed to continue Landsat and SPOT data with higher resolution and more frequent revisits<sup><a href="#r1">[1]</a></sup>.</p>
+    <div class="compare">
+      <div class="cmp"><h5>Sentinel-2 MSI</h5><div class="big">10 m</div><p>13 bands · 5-day revisit with two satellites · 290 km swath · free and open.</p></div>
+      <div class="cmp"><h5>Landsat 8 / 9</h5><div class="big">30 m</div><p>11 bands including thermal · every 8 days with two satellites · archive since 1972 for long-term studies.</p></div>
+      <div class="cmp"><h5>Commercial imagery</h5><div class="big">0.3–3 m</div><p>Individual building detail · high cost · usually fewer spectral bands.</p></div>
+    </div>
+    <p>The practical rule: use <strong>Landsat</strong> for pre-2015 work or thermal analysis (urban heat islands),<strong>Sentinel-2</strong> for detailed recent monitoring, and<strong>commercial imagery</strong> for validation and collecting training samples.</p>
+
+    <h2 id="bands"><span class="num">02</span>Spectral bands and what each one sees</h2>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Band</th><th>Name</th><th>Central wavelength (nm)</th><th>Resolution</th><th>Use in urban studies</th></tr></thead>
+      <tbody>
+        <tr><td class="num">B1</td><td>Coastal aerosol</td><td class="num">443</td><td class="num">60 m</td><td>Atmospheric correction</td></tr>
+        <tr><td class="num">B2</td><td>Blue</td><td class="num">490</td><td class="num">10 m</td><td>Natural colour composite, BSI index</td></tr>
+        <tr><td class="num">B3</td><td>Green</td><td class="num">560</td><td class="num">10 m</td><td>MNDWI to separate water from buildings</td></tr>
+        <tr><td class="num">B4</td><td>Red</td><td class="num">665</td><td class="num">10 m</td><td>NDVI, distinguishing red roofs and soil</td></tr>
+        <tr><td class="num">B5–B7</td><td>Red-edge</td><td class="num">705 / 740 / 783</td><td class="num">20 m</td><td>Distinguishing urban vegetation and its condition</td></tr>
+        <tr><td class="num">B8</td><td>NIR</td><td class="num">842</td><td class="num">10 m</td><td>NDVI and NDBI — the cornerstone</td></tr>
+        <tr><td class="num">B8A</td><td>Narrow NIR</td><td class="num">865</td><td class="num">20 m</td><td>A narrow alternative to B8</td></tr>
+        <tr><td class="num">B9 / B10</td><td>Water vapour / Cirrus</td><td class="num">945 / 1375</td><td class="num">60 m</td><td>Cloud and water-vapour detection</td></tr>
+        <tr><td class="num">B11</td><td>SWIR-1</td><td class="num">1610</td><td class="num">20 m</td><td>NDBI and MNDWI — buildings reflect it strongly</td></tr>
+        <tr><td class="num">B12</td><td>SWIR-2</td><td class="num">2190</td><td class="num">20 m</td><td>Distinguishing minerals and soil from concrete</td></tr>
+      </tbody></table></div>
+    <div class="call note"><div class="ci"><svg class="ic"><use href="#i-info"/></svg></div><div><b>Use level L2A</b>The <code>S2_SR_HARMONIZED</code> product in Earth Engine provides surface reflectance atmospherically corrected with Sen2Cor, plus the <code>SCL</code> scene classification layer (cloud, shadow, water, snow…). HARMONIZED means the offset in digital values introduced after January 2022 has been corrected, so the time series stays consistent.</div></div>
+
+    <h2 id="signature"><span class="num">03</span>Spectral signatures: why do buildings differ from soil and vegetation?</h2>
+    <p>Every material reflects light with a distinctive pattern across wavelengths. Understanding these curves is the key to understanding any spectral index:</p>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 380" role="img" aria-label="Approximate spectral reflectance curves">
+          <g class="ft" opacity=".08"><rect x="105" y="40" width="13" height="260"/><rect x="131" y="40" width="11" height="260"/><rect x="168" y="40" width="11" height="260"/><rect x="226" y="40" width="20" height="260"/><rect x="491" y="40" width="30" height="260"/><rect x="680" y="40" width="62" height="260"/></g>
+          <g class="tf mono" font-size="10.5"><text x="111" y="34" text-anchor="middle">B2</text><text x="137" y="34" text-anchor="middle">B3</text><text x="174" y="34" text-anchor="middle">B4</text><text x="236" y="34" text-anchor="middle">B8</text><text x="506" y="34" text-anchor="middle">B11</text><text x="711" y="34" text-anchor="middle">B12</text></g>
+          <g class="grid"><line x1="80" y1="83.5" x2="820" y2="83.5"/><line x1="80" y1="170" x2="820" y2="170"/><line x1="80" y1="213.4" x2="820" y2="213.4"/><line x1="80" y1="127" x2="820" y2="127"/></g>
+          <path d="M80 300H820M80 300V40" class="stk" fill="none" stroke-width="1.4"/>
+          <g class="tf mono" font-size="11"><text x="70" y="304" text-anchor="end">0</text><text x="70" y="217" text-anchor="end">0.2</text><text x="70" y="131" text-anchor="end">0.4</text><text x="70" y="44" text-anchor="end">0.6</text>
+            <text x="80" y="320" text-anchor="middle">400</text><text x="256" y="320" text-anchor="middle">900</text><text x="432" y="320" text-anchor="middle">1400</text><text x="609" y="320" text-anchor="middle">1900</text><text x="785" y="320" text-anchor="middle">2400</text></g>
+          <text x="450" y="348" text-anchor="middle" class="ts" font-size="12">Wavelength (nm)</text>
+          <text x="24" y="170" text-anchor="middle" class="ts" font-size="12" transform="rotate(-90 24 170)">Reflectance</text>
+          <path d="M80 287 L115 282.7 L136 261 L173 282.7 L186 265 L203 126.8 L236 105 L291 109.5 L397 135.5 L432 213.4 L506 178.8 L609 256.7 L711 226.4 L820 265" fill="none" class="sGr" stroke-width="2.6"/>
+          <path d="M80 265.4 L115 269.7 L136 274 L173 287 L236 295.7 L291 297.8 L432 299.5 L820 300" fill="none" class="sN" stroke-width="2.6"/>
+          <path d="M80 256.7 L136 239.4 L173 230.7 L236 213.4 L291 204.7 L432 204.7 L506 178.8 L609 213.4 L711 191.8 L820 204.7" fill="none" class="sR" stroke-width="2.6"/>
+          <path d="M80 256.7 L136 226.4 L173 196.1 L236 170.1 L291 157.1 L432 157.1 L506 126.8 L609 161.4 L711 144.1 L820 170.1" fill="none" class="sA" stroke-width="2.6" stroke-dasharray="7 4"/>
+          <g font-size="12.5"><rect x="600" y="52" width="210" height="112" rx="12" class="sf" stroke="var(--line)"/>
+            <line x1="616" y1="74" x2="646" y2="74" class="sGr" stroke-width="3"/><text x="795" y="78" text-anchor="end" class="t">Vegetation</text>
+            <line x1="616" y1="98" x2="646" y2="98" class="sR" stroke-width="3"/><text x="795" y="102" text-anchor="end" class="t">Buildings / concrete</text>
+            <line x1="616" y1="122" x2="646" y2="122" class="sA" stroke-width="3" stroke-dasharray="7 4"/><text x="795" y="126" text-anchor="end" class="t">Dry soil</text>
+            <line x1="616" y1="146" x2="646" y2="146" class="sN" stroke-width="3"/><text x="795" y="150" text-anchor="end" class="t">Water</text></g>
+          <text x="220" y="95" class="fgr" font-size="11.5" font-weight="700">Red edge</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 1</b><span>Approximate reflectance curves for four surfaces with the positions of the main Sentinel-2 bands. Note that buildings and dry soil both reflect B11 more than B8, which is why NDBI alone struggles to separate them. The curves are illustrative; actual values vary with material and moisture.</span></figcaption>
+    </figure>
+
+    <h2 id="indices"><span class="num">04</span>Spectral indices for built-up areas</h2>
+    <div class="formula"><span class="lbl">NDBI · Zha et al. 2003</span>
+      <div class="eq">NDBI = <span class="frac"><span><span class="v-t">B11</span> − <span class="v-g">B8</span></span><span><span class="v-t">B11</span> + <span class="v-g">B8</span></span></span></div>
+      <div class="where">ranges from −1 to +1; positive values indicate built-up or bare surfaces<sup><a href="#r2">[2]</a></sup>. Note that B11 is at 20 m, so it is resampled to 10 m or the index is computed at 20 m.</div>
+    </div>
+    <div class="formula"><span class="lbl">MNDWI · Xu 2006</span>
+      <div class="eq">MNDWI = <span class="frac"><span>B3 − B11</span><span>B3 + B11</span></span></div>
+      <div class="where">used to isolate water bodies that can be confused with the dark shadows of tall buildings<sup><a href="#r3">[3]</a></sup>.</div>
+    </div>
+    <div class="formula"><span class="lbl">BSI · Bare Soil Index</span>
+      <div class="eq">BSI = <span class="frac"><span>(B11 + B4) − (B8 + B2)</span><span>(B11 + B4) + (B8 + B2)</span></span></div>
+      <div class="where">rises over exposed soil; combining it with NDBI helps separate new neighbourhoods from the bare land around them.</div>
+    </div>
+    <div class="call warn"><div class="ci"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>The arid-environment trap</b>In Riyadh, Amman or any desert city, vast areas of bare soil and rock surround the city and give a positive NDBI just like buildings. A simple threshold (NDBI &gt; 0) will greatly inflate the urban area. The fix: feed all bands and indices into a machine classifier (RF or SVM) with training samples for bare soil as a separate class. Try it yourself in the <a href="research.html#learn">interactive index calculator</a>.</div></div>
+
+    <h2 id="methods"><span class="num">05</span>Change-detection methods: a methodological comparison</h2>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Method</th><th>Idea</th><th>Advantages</th><th>Drawbacks</th></tr></thead>
+      <tbody>
+        <tr><td><b>Image / index differencing</b></td><td>Subtract NDBI(t₂) − NDBI(t₁), then threshold</td><td>Fast and simple</td><td>Does not identify the type of change; sensitive to seasonality</td></tr>
+        <tr><td><b>Change vector analysis (CVA)</b></td><td>Magnitude and direction of change in spectral space</td><td>Uses several bands together</td><td>Choosing the threshold is hard</td></tr>
+        <tr><td><b>Post-classification comparison</b></td><td>Classify each date, then compare the maps</td><td>A clear from–to matrix</td><td>Errors of both classifications accumulate</td></tr>
+        <tr><td><b>Time series (LandTrendr, CCDC)</b></td><td>Models each pixel across dozens of images</td><td>Dates the change precisely</td><td>More computation; needs a dense archive</td></tr>
+        <tr><td><b>Deep learning</b></td><td>Siamese or U-Net++ networks on two images</td><td>Captures spatial context</td><td>Needs a lot of labelled training data</td></tr>
+      </tbody></table></div>
+
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 900 300" role="img" aria-label="Post-classification comparison example">
+          <defs><pattern id="gr8" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/></pattern>
+          <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--ink-faint)"/></marker></defs>
+          <g transform="translate(40 50)"><rect width="200" height="200" class="fgr" opacity=".75"/><rect x="0" y="125" width="200" height="75" class="fa" opacity=".55"/><rect x="50" y="50" width="75" height="75" class="fr"/><rect width="200" height="200" fill="url(#gr8)"/><text x="100" y="-14" text-anchor="middle" class="t" font-size="14" font-weight="700">2019 classification</text></g>
+          <path d="M252 150h54" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar3)"/>
+          <g transform="translate(320 50)"><rect width="200" height="200" class="fgr" opacity=".75"/><rect x="0" y="125" width="200" height="75" class="fa" opacity=".55"/><rect x="25" y="25" width="150" height="125" class="fr"/><rect x="150" y="150" width="50" height="50" class="fr"/><rect width="200" height="200" fill="url(#gr8)"/><text x="100" y="-14" text-anchor="middle" class="t" font-size="14" font-weight="700">2025 classification</text></g>
+          <path d="M532 150h54" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar3)"/>
+          <g transform="translate(600 50)"><rect width="200" height="200" class="bg2"/><path d="M25 25H175V150H125V50H50V125H125V150H25Z" class="fr"/><rect x="150" y="150" width="50" height="50" class="fa"/><rect width="200" height="200" fill="url(#gr8)"/><text x="100" y="-14" text-anchor="middle" class="t" font-size="14" font-weight="700">Change map</text></g>
+          <g font-size="11.5" transform="translate(40 272)"><rect width="12" height="12" class="fgr" opacity=".75"/><text x="18" y="10" class="ts">Agricultural</text><rect x="70" width="12" height="12" class="fa" opacity=".55"/><text x="88" y="10" class="ts">Bare land</text><rect x="165" width="12" height="12" class="fr"/><text x="183" y="10" class="ts">Buildings</text>
+            <rect x="560" width="12" height="12" class="fr"/><text x="578" y="10" class="ts">Agricultural → buildings</text><rect x="670" width="12" height="12" class="fa"/><text x="688" y="10" class="ts">Bare → buildings</text><rect x="780" width="12" height="12" class="bg2"/><text x="798" y="10" class="ts">No change</text></g>
+        </svg>
+      </div>
+      <figcaption><b>Figure 2</b><span>The principle of post-classification comparison on a simplified pixel grid: every pixel in the change map carries the type of transition (from–to), not just "changed / unchanged".</span></figcaption>
+    </figure>
+
+    <p>The output of post-classification comparison is a <strong>transition matrix</strong>. The following example is illustrative, for a hypothetical 400 km² city:</p>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>2019 ↓ / 2025 →</th><th>Buildings</th><th>Vegetation / agricultural</th><th>Bare land</th><th>Water</th><th>Total 2019</th></tr></thead>
+      <tbody>
+        <tr><td><b>Buildings</b></td><td class="num">118.0</td><td class="num">1.2</td><td class="num">0.8</td><td class="num">0.0</td><td class="num">120.0</td></tr>
+        <tr><td><b>Vegetation / agricultural</b></td><td class="num" style="color:var(--red);font-weight:700">14.6</td><td class="num">52.1</td><td class="num">3.3</td><td class="num">0.0</td><td class="num">70.0</td></tr>
+        <tr><td><b>Bare land</b></td><td class="num" style="color:var(--red);font-weight:700">27.9</td><td class="num">2.4</td><td class="num">176.7</td><td class="num">0.0</td><td class="num">207.0</td></tr>
+        <tr><td><b>Water</b></td><td class="num">0.2</td><td class="num">0.1</td><td class="num">0.2</td><td class="num">2.5</td><td class="num">3.0</td></tr>
+        <tr><td><b>Total 2025</b></td><td class="num"><b>160.7</b></td><td class="num">55.8</td><td class="num">181.0</td><td class="num">2.5</td><td class="num">400.0</td></tr>
+      </tbody></table></div>
+    <p>The diagonal is what did not change, and the red cells are urban expansion at the expense of farmland and bare land (42.5 km² in this example). This format is what an urban planner actually needs.</p>
+
+    <h2 id="gee"><span class="num">06</span>Implementation in Google Earth Engine</h2>
+    <p>The following code builds two cloud-free annual composites for 2019 and 2025, computes the indices, classifies with random forest, then extracts new buildings and their area. It assumes a training point collection <code>samples</code> with a property <code>class</code> (0 buildings, 1 vegetation, 2 bare, 3 water)<sup><a href="#r5">[5]</a></sup>:</p>
+    <div class="code"><div class="code-h"><span>urban_change.js — Google Earth Engine</span><button type="button">Copy</button></div><pre><span class="k">var</span> aoi = ee.Geometry.Rectangle([<span class="n">46.55</span>, <span class="n">24.60</span>, <span class="n">46.85</span>, <span class="n">24.85</span>]);   <span class="c">// example: part of Riyadh</span>
+
+<span class="c">// Mask clouds, shadows, cirrus & snow using the Scene Classification Layer</span>
+<span class="k">function</span> <span class="f">maskS2</span>(img) {
+  <span class="k">var</span> scl = img.select(<span class="s">'SCL'</span>);
+  <span class="k">var</span> ok = scl.neq(<span class="n">3</span>).and(scl.neq(<span class="n">8</span>)).and(scl.neq(<span class="n">9</span>)).and(scl.neq(<span class="n">10</span>)).and(scl.neq(<span class="n">11</span>));
+  <span class="k">return</span> img.updateMask(ok).divide(<span class="n">10000</span>).copyProperties(img, [<span class="s">'system:time_start'</span>]);
+}
+<span class="k">function</span> <span class="f">composite</span>(start, end) {
+  <span class="k">return</span> ee.ImageCollection(<span class="s">'COPERNICUS/S2_SR_HARMONIZED'</span>)
+    .filterBounds(aoi).filterDate(start, end)
+    .filter(ee.Filter.lt(<span class="s">'CLOUDY_PIXEL_PERCENTAGE'</span>, <span class="n">30</span>))
+    .map(maskS2).median().clip(aoi);
+}
+<span class="k">function</span> <span class="f">addIdx</span>(img) {
+  <span class="k">return</span> img.addBands([
+    img.normalizedDifference([<span class="s">'B8'</span>, <span class="s">'B4'</span>]).rename(<span class="s">'NDVI'</span>),
+    img.normalizedDifference([<span class="s">'B11'</span>, <span class="s">'B8'</span>]).rename(<span class="s">'NDBI'</span>),
+    img.normalizedDifference([<span class="s">'B3'</span>, <span class="s">'B11'</span>]).rename(<span class="s">'MNDWI'</span>)
+  ]);
+}
+<span class="k">var</span> t1 = addIdx(composite(<span class="s">'2019-01-01'</span>, <span class="s">'2019-12-31'</span>));
+<span class="k">var</span> t2 = addIdx(composite(<span class="s">'2025-01-01'</span>, <span class="s">'2025-12-31'</span>));
+<span class="k">var</span> bands = [<span class="s">'B2'</span>,<span class="s">'B3'</span>,<span class="s">'B4'</span>,<span class="s">'B8'</span>,<span class="s">'B11'</span>,<span class="s">'B12'</span>,<span class="s">'NDVI'</span>,<span class="s">'NDBI'</span>,<span class="s">'MNDWI'</span>];
+
+<span class="c">// Train one classifier per date (samples1 / samples2 interpreted for each year)</span>
+<span class="k">function</span> <span class="f">classify</span>(img, samples) {
+  <span class="k">var</span> tr = img.select(bands).sampleRegions({collection: samples, properties: [<span class="s">'class'</span>], scale: <span class="n">10</span>});
+  <span class="k">var</span> rf = ee.Classifier.smileRandomForest(<span class="n">300</span>).train(tr, <span class="s">'class'</span>, bands);
+  <span class="k">return</span> img.select(bands).classify(rf);
+}
+<span class="k">var</span> c1 = classify(t1, samples1), c2 = classify(t2, samples2);
+
+<span class="k">var</span> newBuilt = c1.neq(<span class="n">0</span>).and(c2.eq(<span class="n">0</span>)).selfMask();
+Map.centerObject(aoi, <span class="n">11</span>);
+Map.addLayer(t2, {bands: [<span class="s">'B4'</span>,<span class="s">'B3'</span>,<span class="s">'B2'</span>], min: <span class="n">0</span>, max: <span class="n">0.3</span>}, <span class="s">'Sentinel-2 2025'</span>);
+Map.addLayer(newBuilt, {palette: [<span class="s">'ff3b30'</span>]}, <span class="s">'New built-up 2019→2025'</span>);
+
+<span class="k">var</span> area = newBuilt.multiply(ee.Image.pixelArea()).reduceRegion({
+  reducer: ee.Reducer.sum(), geometry: aoi, scale: <span class="n">10</span>, maxPixels: <span class="n">1e10</span>});
+print(<span class="s">'Mapped new built-up (km²):'</span>, ee.Number(area.get(<span class="s">'classification'</span>)).divide(<span class="n">1e6</span>));</pre></div>
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>Tips to improve accuracy</b>Use a matching seasonal composite for both dates (for example the dry summer months) to reduce the effect of different vegetation conditions; add texture bands (GLCM) from B8 to capture coarse urban texture; and apply a majority filter (3×3) to the change map to remove "salt and pepper".</div></div>
+
+    <h2 id="accuracy"><span class="num">07</span>Accuracy assessment and correct area estimation</h2>
+    <p>Counting "change" pixels and multiplying by pixel area gives what is called the <em>mapped area</em>, which is always biased by classification errors. The accepted practice in Remote Sensing of Environment is <strong>stratified estimation</strong> using a stratified random validation sample<sup><a href="#r4">[4]</a></sup>:</p>
+    <div class="formula"><span class="lbl">Olofsson et al. 2014</span>
+      <div class="eq">Â<sub>j</sub> = A<sub>tot</sub> × Σ<sub>i</sub> W<sub>i</sub> · <span class="frac"><span>n<sub>ij</sub></span><span>n<sub>i·</sub></span></span></div>
+      <div class="where"><code>Wᵢ</code> the proportion of class i's area in the map, <code>nᵢⱼ</code> the number of validation samples mapped as i that are actually j, <code>nᵢ·</code> the total samples in stratum i. A standard error and a 95% confidence interval are computed for each estimate.</div>
+    </div>
+    <p>Alongside this, report producer's and user's accuracy for each class, and avoid relying on kappa alone given its methodological criticisms<sup><a href="#r11">[11]</a></sup>.</p>
+
+    <h2 id="research"><span class="num">08</span>What does the latest research say (2025–2026)?</h2>
+    <ul>
+      <li><strong>Statistical temporal composites + deep features:</strong> Tabatabaee and colleagues built a composite of the range, standard deviation and IQR of a decade of Sentinel-2 over Tehran, extracted features with a CNN, then filtered noise with a Max-Tree, detecting about 310.7 km² of expansion with 92.3% overall accuracy and kappa 0.89<sup><a href="#r7">[7]</a></sup>.</li>
+      <li><strong>U-Net++ ensembles:</strong> Hemmati and colleagues applied an ensemble of models to L2A imagery (2019–2023) for Mashhad and Maragheh. Their candid results (F1 = 0.65) are an important reminder that spectrally similar classes and fine boundaries remain a real challenge even for deep learning<sup><a href="#r6">[6]</a></sup>.</li>
+      <li><strong>Operational systems:</strong> ResNet50 and U-Net combined with NDVI, NDBI and NDWI, deployed through a web dashboard for real-time inference<sup><a href="#r8">[8]</a></sup>.</li>
+      <li><strong>Foundation models:</strong> Prithvi-EO-2.0, trained on 4.2 million HLS time series, can be fine-tuned for land-cover tasks with little labelled data<sup><a href="#r9">[9]</a></sup>, and Dynamic World provides ready 10 m probability maps as a reference or input<sup><a href="#r10">[10]</a></sup>.</li>
+    </ul>
+
+    <h2 id="apps"><span class="num">09</span>Practical applications in our region</h2>
+    <div class="compare">
+      <div class="cmp"><h5>Municipalities</h5><p>Detecting unlicensed construction and matching it against the permit database, and identifying encroachments on government land.</p></div>
+      <div class="cmp"><h5>Regional planning</h5><p>Measuring growth rates and directions to update master plans and anticipate infrastructure demand.</p></div>
+      <div class="cmp"><h5>Food security</h5><p>Estimating the loss of farmland to urban growth around cities.</p></div>
+      <div class="cmp"><h5>Urban climate</h5><p>Linking urban expansion to heat islands using Landsat thermal bands.</p></div>
+    </div>
+
+    <h2 id="faq"><span class="num">10</span>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is the difference between L1C and L2A?</summary><p>L1C is top-of-atmosphere reflectance, while L2A is atmospherically corrected surface reflectance with an SCL layer; it is the recommended level for computing indices and detecting change over time.</p></details>
+      <details><summary>Is NDBI enough to extract buildings?</summary><p>No, especially in arid environments, where bare soil gives similar positive values. It is better combined with NDVI, MNDWI and BSI in a machine classifier with a separate soil class.</p></details>
+      <details><summary>Can individual buildings be detected at 10 m?</summary><p>Urban clusters, blocks and new neighbourhoods can be detected, but small individual buildings need high-resolution commercial imagery or LiDAR.</p></details>
+      <details><summary>How many validation samples do I need?</summary><p>Olofsson and colleagues recommend computing the sample size statistically from the expected user's accuracy, with a practical minimum of 50 to 100 samples per class, and more samples for the rare "change" class.</p></details>
+    </div>
+
+    <h2 id="refs"><span class="num">11</span>References</h2>
+    <ol class="refs">
+      <li id="r1">Drusch, M., et al. (2012). Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services. <i>Remote Sensing of Environment</i>, 120, 25–36. <a href="https://doi.org/10.1016/j.rse.2011.11.026" target="_blank" rel="noopener">doi:10.1016/j.rse.2011.11.026</a></li>
+      <li id="r2">Zha, Y., Gao, J., &amp; Ni, S. (2003). Use of normalized difference built-up index in automatically mapping urban areas from TM imagery. <i>International Journal of Remote Sensing</i>, 24(3), 583–594. <a href="https://doi.org/10.1080/01431160304987" target="_blank" rel="noopener">doi:10.1080/01431160304987</a></li>
+      <li id="r3">Xu, H. (2006). Modification of normalised difference water index (NDWI) to enhance open water features in remotely sensed imagery. <i>International Journal of Remote Sensing</i>, 27(14), 3025–3033. <a href="https://doi.org/10.1080/01431160600589179" target="_blank" rel="noopener">doi:10.1080/01431160600589179</a></li>
+      <li id="r4">Olofsson, P., et al. (2014). Good practices for estimating area and assessing accuracy of land change. <i>Remote Sensing of Environment</i>, 148, 42–57. <a href="https://doi.org/10.1016/j.rse.2014.02.015" target="_blank" rel="noopener">doi:10.1016/j.rse.2014.02.015</a></li>
+      <li id="r5">Gorelick, N., et al. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <i>Remote Sensing of Environment</i>, 202, 18–27. <a href="https://doi.org/10.1016/j.rse.2017.06.031" target="_blank" rel="noopener">doi:10.1016/j.rse.2017.06.031</a></li>
+      <li id="r6">Hemmati, E., et al. (2026). Automated Urban Expansion and Land-Use Change Detection Using Deep Learning Ensembles on Sentinel-2 Imagery. <i>ISPRS Annals</i>. <a href="https://consensus.app/papers/details/w:96899692-695e-4d9a-9baa-da4659ce7f81/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r7">Tabatabaee, S. M., et al. (2026). Urban Growth Monitoring Using Temporal Statistical Composites, Deep Features and Max-Tree Spatial Filtering (Tehran 2015–2025). <i>ISPRS Annals</i>. <a href="https://consensus.app/papers/details/w:1a726c2d-5d75-47a9-82f0-3772d708f206/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r8">Madhu, S., et al. (2026). Smart Urban Land Cover Analysis. <i>ICCRTEE</i>. <a href="https://consensus.app/papers/details/w:2a185b53-cf3f-42fc-a97d-5e44764284cb/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r9">Szwarcman, D., et al. (2025). Prithvi-EO-2.0: A Versatile Multitemporal Foundation Model for Earth Observation Applications. <i>IEEE TGRS</i>. <a href="https://consensus.app/papers/details/w:10425ccc-1250-41f6-a439-1c24ad9a1eca/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r10">Brown, C. F., et al. (2022). Dynamic World, Near real-time global 10 m land use land cover mapping. <i>Scientific Data</i>, 9, 251. <a href="https://doi.org/10.1038/s41597-022-01307-4" target="_blank" rel="noopener">doi:10.1038/s41597-022-01307-4</a></li>
+      <li id="r11">Pontius, R. G., &amp; Millones, M. (2011). Death to Kappa: birth of quantity disagreement and allocation disagreement for accuracy assessment. <i>International Journal of Remote Sensing</i>, 32(15), 4407–4429. <a href="https://doi.org/10.1080/01431161.2011.552923" target="_blank" rel="noopener">doi:10.1080/01431161.2011.552923</a></li>
+    </ol>
+
+    <div class="cite">
+      <h4>Cite this article</h4>
+      <div class="txt" id="cite-txt">Bani Younes, B. (2026). Monitoring urban expansion with Sentinel-2: from NDBI to deep learning [in Arabic]. GeoAI Lab. https://bahabaniyounes.github.io/article-sentinel2-urban-change.html</div>
+      <button class="mini" data-copy="#cite-txt" data-msg="Citation copied ✓"><svg class="ic ic-sm"><use href="#i-copy"/></svg>Copy citation</button>
+    </div>
+    <div class="author">
+      <div class="av">BB</div>
+      <div><h4>Baha Aldeen Bani Younes</h4><small>MEng · GIS, GeoAI &amp; Remote Sensing</small>
+        <p>I apply urban change-detection methods to help municipalities and planning bodies track urban growth and encroachments and match building permits.</p>
+        <a href="index.html#contact" class="btn btn-p btn-sm">Request an urban change study</a></div>
+    </div>
+  </article>
+  <aside class="aside aside-r">
+    <div class="box"><h6>Share the article</h6><div class="share">
+      <button data-share aria-label="Share"><svg class="ic ic-sm"><use href="#i-share"/></svg></button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahabaniyounes.github.io%2Farticle-sentinel2-urban-change.html" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a>
+      <button data-copy="url" data-msg="Link copied ✓" aria-label="Copy link"><svg class="ic ic-sm"><use href="#i-link"/></svg></button>
+      <button data-print aria-label="Print"><svg class="ic ic-sm"><use href="#i-print"/></svg></button></div></div>
+    <div class="box"><h6>Methodology card</h6><div class="kf"><div><span>Sensor</span><b>Sentinel-2 MSI</b></div><div><span>Resolution</span><b>10 m</b></div><div><span>Platform</span><b>GEE</b></div><div><span>Classifier</span><b>Random Forest</b></div><div><span>Method</span><b>Post-classification</b></div><div><span>Assessment</span><b>Olofsson 2014</b></div></div></div>
+    <div class="box"><h6>In the research database</h6><a href="research.html" class="link-arrow" style="font-size:13px">Recent urban change studies <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+  </aside>
+</div>
+
+<section class="rel">
+  <div class="wrap">
+    <div class="split"><div class="sh" style="margin:0"><div class="eyebrow">Keep reading</div><h2 style="font-size:28px">Related articles</h2></div><a href="blog.html" class="btn btn-g btn-sm">All articles</a></div>
+    <div class="cards"><a class="card" href="article-svm-land-use-change.html"><div class="card-img"><img src="../assets/img/agriculture-in-saudi-arabia-esa344584-960.webp" alt="Centre-pivot irrigation fields in Saudi Arabia from satellite imagery — a classic land-cover classification example" loading="lazy" decoding="async"><span class="card-cat">Land-cover classification</span></div><div class="card-b"><h3>Land-use classification with SVM</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-remote-sensing-water-monitoring.html"><div class="card-img"><img src="../assets/img/dead-sea-satellite-2019-07-960.webp" alt="The Dead Sea and its southern evaporation ponds — Landsat 8, July 2019" loading="lazy" decoding="async"><span class="card-cat">Water resources</span></div><div class="card-b"><h3>Monitoring water bodies and floods</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-gis-business-intelligence.html"><div class="card-img"><img src="../assets/img/riyadh-saudi-arabia-s-capital-and-largest-city-i-960.webp" alt="Riyadh from the International Space Station — road network and urban fabric" loading="lazy" decoding="async"><span class="card-cat">Location & business intelligence</span></div><div class="card-b"><h3>GIS in business intelligence and location decisions</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab</small></span></a><p>GIS, remote sensing and geospatial AI — turning earth observation data into documented knowledge and actionable decisions.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="Email"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>Site</h5><a href="services.html">Services</a><a href="work.html">Work</a><a href="blog.html">Articles</a><a href="about.html">About</a><a href="quote.html">Request a quote</a><a href="researchers.html">For researchers</a><a href="index.html#contact">Contact</a></div>
+      <div class="ftr-l"><h5>Knowledge</h5><a href="research.html">Research database</a><a href="arcgis-tools.html">ArcGIS Pro library</a><a href="geoai.html">GeoAI hub</a><a href="glossary.html">Glossary</a><a href="learn.html">Learning paths</a><a href="tools.html">Interactive tools</a><a href="coordinates.html">Coordinate converter</a><a href="data-sources.html">Free data sources</a><a href="library.html">Library</a><a href="courses.html">University courses</a><a href="software.html">Software</a><a href="maps.html">Interactive maps</a><a href="resources.html">Resources</a></div>
+      <div><h5>CV</h5><p style="margin:0 0 10px">Up-to-date CV, ready to download.</p><a class="btn btn-g btn-sm" href="../assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>Download CV (PDF)</a></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> Baha Aldeen Bani Younes — All rights reserved</span><span><a href="credits.html" style="text-decoration:underline">Image credits</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="../assets/js/config.js?v=5.0"></script>
+<script src="../assets/js/site.js?v=5.0"></script>
+<script src="../assets/js/site-content.js?v=5.0"></script>
+<script src="../assets/js/integrations.js?v=5.0"></script>
+
+</body>
+</html>

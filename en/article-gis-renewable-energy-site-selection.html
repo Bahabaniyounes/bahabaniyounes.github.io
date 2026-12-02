@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar and Wind Site Selection with GIS and AHP: A Methodological Guide with a Worked Example | Baha Aldeen Bani Younes — GeoAI Lab</title>
+<meta name="description" content="A scientific guide to siting renewable-energy projects with spatial multi-criteria analysis: constraints and factors, a fully worked AHP matrix with consistency ratio, standardisation, sensitivity analysis, Python code and the latest 2025–2026 studies.">
+<meta name="author" content="Baha Aldeen Bani Younes">
+<link rel="canonical" href="https://bahabaniyounes.github.io/en/article-gis-renewable-energy-site-selection.html">
+<link rel="alternate" hreflang="en" href="https://bahabaniyounes.github.io/en/article-gis-renewable-energy-site-selection.html"><link rel="alternate" hreflang="ar" href="https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html"><link rel="alternate" hreflang="x-default" href="https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR"><meta property="og:site_name" content="Baha Aldeen Bani Younes — GeoAI Lab">
+<meta property="og:title" content="Solar and Wind Site Selection with GIS and AHP: A Methodological Guide with a Worked Example"><meta property="og:description" content="A scientific guide to siting renewable-energy projects with spatial multi-criteria analysis: constraints and factors, a fully worked AHP matrix with consistency ratio, standardisation, sensitivity analysis, Python code and the latest 2025–2026 studies."><meta property="og:url" content="https://bahabaniyounes.github.io/en/article-gis-renewable-energy-site-selection.html">
+<meta property="og:image" content="https://bahabaniyounes.github.io/assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--960.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2326'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23F4EFE6' text-anchor='middle'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=5.0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Solar and Wind Site Selection with GIS and AHP: A Methodological Guide with a Worked Example", "description": "A scientific guide to siting renewable-energy projects with spatial multi-criteria analysis: constraints and factors, a fully worked AHP matrix with consistency ratio, standardisation, sensitivity analysis, Python code and the latest 2025–2026 studies.", "inLanguage": "en", "author": {"@type": "Person", "name": "Baha Aldeen Eyad Bani Younes", "url": "https://bahabaniyounes.github.io/en/about.html"}, "image": "https://bahabaniyounes.github.io/assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--960.webp", "mainEntityOfPage": "https://bahabaniyounes.github.io/en/article-gis-renewable-energy-site-selection.html", "dateModified": "2026-11-29"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.9V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7h-4V9Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 9l10 6 10-6-10-6Z"/><path d="m2 15 10 6 10-6"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 7V4M14.5 7V4M9.5 20v-3M14.5 20v-3M7 9.5H4M7 14.5H4M20 9.5h-3M20 14.5h-3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-5.5 6L8 18M16 6l5.5 6-5.5 6"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol><symbol id="i-mount" viewBox="0 0 24 24"><path d="m3 20 6-11 4 6 2-3 6 8H3Z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol><symbol id="i-sat" viewBox="0 0 24 24"><path d="m13 7 4-4 4 4-4 4M7 13l-4 4 4 4 4-4"/><path d="m9 9 6 6M14 10l-4 4"/><path d="M16 21a5 5 0 0 0 5-5M16 17.5a1.5 1.5 0 0 0 1.5-1.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol></svg>
+<a class="sr" href="#main">Skip to content</a>
+<header class="hdr always">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Home"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab · GIS · RS</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="services.html">Services</a><a href="work.html">Work</a><div class="nav-dd"><button type="button" class="nav-dt" aria-expanded="false" aria-controls="dd-k">Knowledge</button><div class="dd dd2" id="dd-k"><div class="dd-col"><span class="dd-h">References</span><a href="research.html"><b>Research database</b><small>100+ peer-reviewed studies</small></a><a href="arcgis-tools.html"><b>ArcGIS Pro library</b><small>77 tools with ArcPy and docs</small></a><a href="geoai.html"><b>GeoAI hub</b><small>Algorithms and foundation models</small></a><a href="glossary.html"><b>Glossary</b><small>English – Arabic terms</small></a><a href="data-sources.html"><b>Free data sources</b><small>USGS, OSM, Saudi &amp; Jordan portals</small></a><a href="library.html"><b>Library</b><small>Textbooks, open books &amp; learning sites</small></a></div><div class="dd-col"><span class="dd-h">Learn & tools</span><a href="learn.html"><b>Learning paths</b><small>From beginner to advanced</small></a><a href="tools.html"><b>Interactive tools</b><small>AHP calculator and NDVI lab</small></a><a href="coordinates.html"><b>Coordinate converter</b><small>UTM, DMS, distance &amp; scale</small></a><a href="courses.html"><b>University courses</b><small>Topics &amp; textbooks per course</small></a><a href="software.html"><b>Software directory</b><small>GIS, RS, LiDAR &amp; Python tools</small></a><a href="maps.html"><b>Interactive maps</b><small>Before/after imagery</small></a><a href="resources.html"><b>Resources</b><small>Ready scripts and CV</small></a><a href="researchers.html"><b>For researchers</b><small>Thesis guidance with integrity</small></a></div></div></div><a href="blog.html" class="on">Articles</a><a href="about.html">About</a><a href="../article-gis-renewable-energy-site-selection.html" lang="ar" class="lang-sw">العربية</a></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"><svg class="ic theme-ic-light"><use href="#i-moon"/></svg><svg class="ic theme-ic-dark"><use href="#i-sun"/></svg></button>
+      <a href="quote.html" class="btn btn-p btn-sm">Start a project</a>
+      <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="ahero">
+  <div class="ahero-bg"><img src="../assets/img/egypt-s-benban-solar-park-turns-sunlight-in-the--1600.webp" alt="Benban Solar Park in the Egyptian desert as seen by Sentinel-2"></div><div class="img-credit ltr">Benban Solar Park, Egypt (Copernicus Sentinel-2) — European Union, Copernicus Sentinel-2 imagery · <a href="credits.html">Attribution (Copernicus)</a></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="blog.html">Articles</a><span>/</span><span>Renewable energy</span></div>
+    <span class="cat-pill">Renewable energy · multi-criteria analysis</span>
+    <h1>Solar and wind site selection with GIS and AHP: a methodological guide with a worked example</h1>
+    <p class="dek">Where do you build a solar plant of hundreds of megawatts? The decision combines irradiance, slope, grid proximity and environmental and regulatory constraints. This guide builds the framework step by step, computes AHP weights and the consistency ratio by hand, and reviews what 2025–2026 studies revealed about the gap between optimal and actual sites.</p>
+    <div class="ameta"><span class="au"><span class="av">BB</span>Baha Aldeen Bani Younes</span><span><svg class="ic ic-sm"><use href="#i-cal"/></svg>Published 11 July 2026 · updated 24 November 2026</span><span><svg class="ic ic-sm"><use href="#i-clock"/></svg>19 min read</span><span><svg class="ic ic-sm"><use href="#i-book"/></svg>10 peer-reviewed references</span></div>
+  </div>
+</section>
+
+<div class="alayout">
+  <aside class="aside"><div class="toc-t">Contents</div><ol class="toc" data-toc></ol></aside>
+  <article class="prose">
+    <div class="toc-m"><details><summary>Contents</summary><ol class="toc" data-toc></ol></details></div>
+
+    <div class="tldr">
+      <h4><svg class="ic ic-sm"><use href="#i-check"/></svg> The summary in 60 seconds</h4>
+      <ul>
+        <li>The framework works in two stages: <strong>a constraint mask</strong> excludes prohibited areas, then <strong>a weighted overlay</strong> of factors ranks suitability.</li>
+        <li><strong>AHP</strong> turns expert judgement into numerical weights through pairwise comparisons, provided that the <strong>consistency ratio CR &lt; 0.10</strong>.</li>
+        <li>In our worked example: irradiance 46.3%, slope 19.5%, grid proximity 19.5% — with a consistency ratio of 0.012.</li>
+        <li>A 2026 Portuguese study found that <strong>more than half</strong> of existing and planned plants sit in constrained areas — a real gap between planning and practice.</li>
+        <li>Do not adopt a result without <strong>sensitivity analysis</strong> that tests how stable the ranking is when the weights change.</li>
+      </ul>
+    </div>
+
+    <p class="lead">Our region has some of the highest solar irradiance in the world and vast desert areas, making solar power a strategic choice in the energy-transition plans of Saudi Arabia and Jordan. But not every sunny square metre is suitable: slope, distance from the grid, dust, protected areas, roads and existing land uses all decide whether a site is technically and economically viable and environmentally acceptable.</p>
+    <p>Spatial multi-criteria analysis (GIS-MCDA) has been the standard tool for this decision for decades<sup><a href="#r2">[2]</a></sup>, and Saaty's analytic hierarchy process (AHP)<sup><a href="#r1">[1]</a></sup> is its most used weighting method. We build both here with a complete numerical example.</p>
+
+    <h2 id="framework"><span class="num">01</span>The overall framework: constraints × weighted factors</h2>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 920 360" role="img" aria-label="The multi-criteria analysis framework">
+          <defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--ink-faint)"/></marker></defs>
+          <rect x="20" y="20" width="430" height="320" rx="18" class="bg"/>
+          <text x="235" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">Stage 1 — constraints (binary: 0 / 1)</text>
+          <g font-size="12.5">
+            <rect x="40" y="70" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="135" y="92" text-anchor="middle" class="ts">Protected areas and heritage sites</text>
+            <rect x="240" y="70" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="335" y="92" text-anchor="middle" class="ts">Steep slopes</text>
+            <rect x="40" y="112" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="135" y="134" text-anchor="middle" class="ts">Water bodies and wadis</text>
+            <rect x="240" y="112" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="335" y="134" text-anchor="middle" class="ts">Urban areas + buffer</text>
+            <rect x="40" y="154" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="135" y="176" text-anchor="middle" class="ts">Airports and security zones</text>
+            <rect x="240" y="154" width="190" height="34" rx="9" class="sf" stroke="var(--line)"/><text x="335" y="176" text-anchor="middle" class="ts">Flood-prone areas</text>
+          </g>
+          <path d="M235 196v34" stroke="var(--ink-faint)" stroke-width="1.6" marker-end="url(#ar7)"/>
+          <rect x="120" y="236" width="230" height="80" rx="14" class="fn"/>
+          <g transform="translate(140 252)"><rect width="16" height="16" class="tw" fill="#fff"/><rect x="18" width="16" height="16" fill="#fff"/><rect x="36" width="16" height="16" fill="#1a1a1a" opacity=".5"/><rect y="18" width="16" height="16" fill="#1a1a1a" opacity=".5"/><rect x="18" y="18" width="16" height="16" fill="#fff"/><rect x="36" y="18" width="16" height="16" fill="#fff"/><rect y="36" width="16" height="12" fill="#fff" opacity="0"/></g>
+          <text x="275" y="270" text-anchor="middle" class="tw" font-size="14" font-weight="700">Exclusion mask</text><text x="275" y="292" text-anchor="middle" class="tw mono" font-size="12" opacity=".8">C = Π cⱼ</text>
+          <rect x="470" y="20" width="430" height="320" rx="18" class="bg"/>
+          <text x="685" y="50" text-anchor="middle" class="t" font-size="15" font-weight="700">Stage 2 — factors (continuous: 0 → 1)</text>
+          <g font-size="12.5">
+            <rect x="490" y="70" width="270" height="30" rx="8" class="ft" opacity=".9"/><text x="500" y="90" class="tw">Global horizontal irradiance GHI</text><text x="750" y="90" text-anchor="end" class="tw mono">0.463</text>
+            <rect x="490" y="106" width="114" height="30" rx="8" class="ft" opacity=".7"/><text x="614" y="126" class="ts">Slope</text><text x="750" y="126" text-anchor="end" class="ts mono">0.195</text>
+            <rect x="490" y="142" width="114" height="30" rx="8" class="ft" opacity=".7"/><text x="614" y="162" class="ts">Grid proximity</text><text x="750" y="162" text-anchor="end" class="ts mono">0.195</text>
+            <rect x="490" y="178" width="43" height="30" rx="8" class="fg" opacity=".8"/><text x="543" y="198" class="ts">Road proximity</text><text x="750" y="198" text-anchor="end" class="ts mono">0.073</text>
+            <rect x="490" y="214" width="43" height="30" rx="8" class="fg" opacity=".8"/><text x="543" y="234" class="ts">Land cover</text><text x="750" y="234" text-anchor="end" class="ts mono">0.073</text>
+          </g>
+          <text x="685" y="282" text-anchor="middle" class="ft mono" font-size="15" font-weight="700">S = (Σ wᵢ · xᵢ) × C</text>
+          <text x="685" y="308" text-anchor="middle" class="tf" font-size="12">Final suitability index per pixel</text>
+          <text x="780" y="90" class="tf" font-size="11" dx="-2"></text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 1</b><span>The two-stage framework: the binary exclusion mask decides where building is allowed at all, then the weighted linear combination of standardised factors ranks the allowed areas. The weights come from the worked AHP example below.</span></figcaption>
+    </figure>
+    <p>This separation of constraints and factors is the core of modern methods: the Portugal study (2026) used ten constraints and five factors<sup><a href="#r3">[3]</a></sup>, and a Malaysian study comparing weighted overlay with AHP confirmed the need for this separation<sup><a href="#r5">[5]</a></sup>.</p>
+
+    <h2 id="criteria"><span class="num">02</span>Criteria: solar and wind</h2>
+    <h3>Solar photovoltaic (PV) plants</h3>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Criterion</th><th>Type</th><th>Common indicative values</th><th>Source</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td><b>Global horizontal irradiance GHI</b></td><td>Factor</td><td>Higher is better</td><td>Global Solar Atlas<sup><a href="#r7">[7]</a></sup></td><td>The primary driver of energy output</td></tr>
+        <tr><td><b>Slope</b></td><td>Constraint + factor</td><td>Lower preferred; exclude steep slopes</td><td>Copernicus DEM</td><td>Grading cost and self-shading</td></tr>
+        <tr><td><b>Aspect</b></td><td>Factor</td><td>South-facing slopes in the northern hemisphere</td><td>DEM</td><td>Solar incidence angle</td></tr>
+        <tr><td><b>Distance from the grid / substations</b></td><td>Factor</td><td>Closer is better</td><td>Utility data / OSM</td><td>Transmission-line cost and energy losses</td></tr>
+        <tr><td><b>Distance from roads</b></td><td>Factor</td><td>Close enough for access</td><td>OSM</td><td>Construction and maintenance</td></tr>
+        <tr><td><b>Land cover</b></td><td>Constraint + factor</td><td>Bare, non-agricultural land is best</td><td>ESA WorldCover<sup><a href="#r9">[9]</a></sup></td><td>Avoiding conflict with agriculture and forests</td></tr>
+        <tr><td><b>Temperature and dust</b></td><td>Factor</td><td>Lower is better</td><td>ERA5 / MERRA-2</td><td>Heat lowers cell efficiency and dust requires cleaning</td></tr>
+        <tr><td><b>Protected areas, heritage and airports</b></td><td>Constraint</td><td>Exclude with a buffer</td><td>Government agencies</td><td>Regulatory and environmental requirements</td></tr>
+      </tbody></table></div>
+    <h3>Wind farms</h3>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th>Criterion</th><th>Type</th><th>Common indicative values</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td><b>Wind speed at hub height</b></td><td>Factor + constraint</td><td>Exclude very low speeds (typically &lt; 5–6 m/s at 100 m)</td><td>Power is proportional to the cube of wind speed</td></tr>
+        <tr><td><b>Distance from dwellings</b></td><td>Constraint</td><td>A buffer typically between 500 m and 2 km depending on regulations</td><td>Noise and shadow flicker</td></tr>
+        <tr><td><b>Airports and radars</b></td><td>Constraint</td><td>Protection zones set by aviation authorities</td><td>Air-navigation safety</td></tr>
+        <tr><td><b>Bird migration routes</b></td><td>Constraint / factor</td><td>Avoid known corridors</td><td>Environmental impact (the region lies on a major migration corridor)</td></tr>
+        <tr><td><b>Slope and access</b></td><td>Factor</td><td>Roads able to carry long blades</td><td>Logistics</td></tr>
+      </tbody></table></div>
+    <div class="call note"><div class="ci"><svg class="ic"><use href="#i-info"/></svg></div><div><b>Indicative values are not binding standards</b>The thresholds in both tables are common in the literature but differ between countries and regulators. In any official study, values must come from the local regulations in force and the requirements of electricity, environment and aviation authorities, with the source of each value documented.</div></div>
+
+    <h2 id="ahp"><span class="num">03</span>AHP step by step: a fully worked example</h2>
+    <p><strong>Step 1 — pairwise comparisons:</strong> Experts compare every two criteria on Saaty's scale from 1 (equal importance) to 9 (extreme importance), with even values (2, 4, 6, 8) as intermediates. If A is more important than B with a score of 3, then B versus A is 1/3.</p>
+    <div class="tbl-w"><table class="tbl">
+      <thead><tr><th></th><th>GHI</th><th>Slope</th><th>Grid</th><th>Roads</th><th>Cover</th><th>Geometric mean</th><th>Weight</th></tr></thead>
+      <tbody>
+        <tr><td><b>GHI</b></td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">5</td><td class="num">5</td><td class="num">2.954</td><td class="num" style="color:var(--teal);font-weight:700">0.463</td></tr>
+        <tr><td><b>Slope</b></td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">1.246</td><td class="num" style="color:var(--teal);font-weight:700">0.195</td></tr>
+        <tr><td><b>Grid</b></td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">1.246</td><td class="num" style="color:var(--teal);font-weight:700">0.195</td></tr>
+        <tr><td><b>Roads</b></td><td class="num">1/5</td><td class="num">1/3</td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">0.467</td><td class="num" style="color:var(--teal);font-weight:700">0.073</td></tr>
+        <tr><td><b>Cover</b></td><td class="num">1/5</td><td class="num">1/3</td><td class="num">1/3</td><td class="num">1</td><td class="num">1</td><td class="num">0.467</td><td class="num" style="color:var(--teal);font-weight:700">0.073</td></tr>
+        <tr><td colspan="6"><b>Total</b></td><td class="num">6.380</td><td class="num">1.000</td></tr>
+      </tbody></table></div>
+    <p><strong>Step 2 — the weights:</strong> The geometric mean of each row divided by the sum of the means, an excellent approximation of the principal eigenvector. For GHI, for example: (1 × 3 × 3 × 5 × 5)<sup>1/5</sup> = 225<sup>0.2</sup> = 2.954, and the weight = 2.954 ÷ 6.380 = 0.463.</p>
+    <p><strong>Step 3 — consistency check:</strong> We multiply the matrix by the weight vector and divide each result by its weight, giving (5.111, 5.039, 5.039, 5.044, 5.044), whose mean is λ<sub>max</sub> = 5.055.</p>
+    <div class="formula"><span class="lbl">Consistency · Saaty</span>
+      <div class="eq">CI = <span class="frac"><span>λ<sub>max</sub> − n</span><span>n − 1</span></span> = <span class="frac"><span>5.055 − 5</span><span>4</span></span> = 0.014 &nbsp;&nbsp;→&nbsp;&nbsp; CR = <span class="frac"><span>CI</span><span>RI</span></span> = <span class="frac"><span>0.014</span><span>1.12</span></span> = <span class="v-t">0.012</span></div>
+      <div class="where"><code>RI</code> The random consistency index: n=3 → 0.58, n=4 → 0.90, n=5 → 1.12, n=6 → 1.24, n=7 → 1.32. Since CR = 0.012 &lt; 0.10, the judgements are consistent and the weights are acceptable<sup><a href="#r1">[1]</a></sup>.</div>
+    </div>
+    <div class="call tip"><div class="ci"><svg class="ic"><use href="#i-bulb"/></svg></div><div><b>Where do the comparisons come from?</b>Best practice: a questionnaire for several experts (electrical engineers, planners, environmental specialists), then combining their judgements with the geometric mean for each cell, documented in the appendices. The Portugal study based its comparisons on regulatory logic and planning principles, which improved traceability and repeatability<sup><a href="#r3">[3]</a></sup>.</div></div>
+
+    <h2 id="standardize"><span class="num">04</span>Standardising factors and aggregation</h2>
+    <p>Irradiance (kWh/m²) cannot be added directly to distance (km). Each factor is converted to a common scale (0–1 or 1–5) with a membership function: linear increasing for irradiance, decreasing for distance from the grid and slope, or sigmoid fuzzy functions reflecting that the difference between 1 and 2 km matters more than between 40 and 41 km.</p>
+    <div class="formula"><span class="lbl">Linear rescaling + WLC</span>
+      <div class="eq">x′ = <span class="frac"><span>x − x<sub>min</sub></span><span>x<sub>max</sub> − x<sub>min</sub></span></span> &nbsp;&nbsp; (or 1 − x′ for inverse factors) &nbsp;&nbsp;&nbsp; S = Σ<sub>i</sub> w<sub>i</sub> x′<sub>i</sub> × Π<sub>j</sub> c<sub>j</sub></div>
+      <div class="where">The suitability index S is then classified (unsuitable, marginal, moderate, high, optimal) with natural breaks or agreed thresholds.</div>
+    </div>
+    <figure class="fig">
+      <div class="fig-b">
+        <svg class="dg" viewBox="0 0 880 210" role="img" aria-label="Distribution of suitability classes in the Ikorodu study">
+          <text x="440" y="30" text-anchor="middle" class="t" font-size="14" font-weight="700">Distribution of suitability classes — Ikorodu study, Nigeria (Onuoha et al. 2025)</text>
+          <g transform="translate(40 60)">
+            <rect x="0" y="0" width="550.2" height="54" class="fr" opacity=".75"/>
+            <rect x="550.2" y="0" width="5.8" height="54" class="fa"/>
+            <rect x="556" y="0" width="101.4" height="54" class="fg"/>
+            <rect x="657.4" y="0" width="142.2" height="54" class="ft"/>
+            <rect x="799.6" y="0" width="0.4" height="54" class="fgr"/>
+            <text x="275" y="33" text-anchor="middle" class="tw mono" font-size="15" font-weight="700">68.77%</text>
+            <text x="606.7" y="33" text-anchor="middle" class="tw mono" font-size="13" font-weight="700">12.67%</text>
+            <text x="728.5" y="33" text-anchor="middle" class="tw mono" font-size="14" font-weight="700">17.78%</text>
+          </g>
+          <g font-size="12" transform="translate(40 146)">
+            <rect width="12" height="12" class="fr" opacity=".75"/><text x="18" y="11" class="ts">Unsuitable 68.77%</text>
+            <rect x="150" width="12" height="12" class="fa"/><text x="168" y="11" class="ts">Marginal 0.73%</text>
+            <rect x="275" width="12" height="12" class="fg"/><text x="293" y="11" class="ts">Moderate 12.67%</text>
+            <rect x="400" width="12" height="12" class="ft"/><text x="418" y="11" class="ts">High suitability 17.78%</text>
+            <rect x="565" width="12" height="12" class="fgr"/><text x="583" y="11" class="ts">Optimal 0.04%</text>
+          </g>
+          <text x="440" y="196" text-anchor="middle" class="tf" font-size="11.5">Data published in reference [4] — note how rare "optimal" sites are even in a sunny area</text>
+        </svg>
+      </div>
+      <figcaption><b>Figure 2</b><span>Results of a real study: more than two thirds of the area is unsuitable after applying constraints and factors, and only 0.04% is "optimal". This pattern is common; in Portugal only 19% of land was suitable<sup><a href="#r3">[3]</a></sup>.</span></figcaption>
+    </figure>
+
+    <h2 id="sensitivity"><span class="num">05</span>Sensitivity analysis: is your result robust?</h2>
+    <p>Because weights carry some subjectivity, the effect of changing them must be tested. The simplest method is <strong>one-at-a-time (OAT)</strong>: increase or decrease one criterion's weight by, say, ±10% and ±20%, redistributing the difference to the other criteria in proportion to their weights, then measure:</p>
+    <ul>
+      <li>The change in the area of the "high suitability" class.</li>
+      <li>The stability of the ranking of the best candidate sites (for example the top 10 parcels).</li>
+      <li>The spatial agreement between maps (the share of pixels that stayed in their class).</li>
+    </ul>
+    <p>If the best sites stay stable despite weight changes, the decision is robust. If they shift sharply, the decision is sensitive to that criterion and deserves more discussion with experts or better data.</p>
+
+    <h2 id="code"><span class="num">06</span>Code: AHP and weighted overlay in Python</h2>
+    <div class="code"><div class="code-h"><span>ahp_site_selection.py</span><button type="button">Copy</button></div><pre><span class="k">import</span> numpy <span class="k">as</span> np, rasterio
+
+<span class="c"># 1) AHP weights via principal eigenvector + consistency ratio</span>
+M = np.array([[<span class="n">1</span>,   <span class="n">3</span>,   <span class="n">3</span>,   <span class="n">5</span>, <span class="n">5</span>],
+              [<span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>,   <span class="n">1</span>,   <span class="n">3</span>, <span class="n">3</span>],
+              [<span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>,   <span class="n">1</span>,   <span class="n">3</span>, <span class="n">3</span>],
+              [<span class="n">1</span>/<span class="n">5</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>, <span class="n">1</span>],
+              [<span class="n">1</span>/<span class="n">5</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>/<span class="n">3</span>, <span class="n">1</span>, <span class="n">1</span>]])
+vals, vecs = np.linalg.eig(M)
+k = np.argmax(vals.real)
+w = np.abs(vecs[:, k].real); w /= w.sum()
+n = M.shape[<span class="n">0</span>]; RI = {<span class="n">3</span>: <span class="n">.58</span>, <span class="n">4</span>: <span class="n">.90</span>, <span class="n">5</span>: <span class="n">1.12</span>, <span class="n">6</span>: <span class="n">1.24</span>, <span class="n">7</span>: <span class="n">1.32</span>}[n]
+CR = ((vals.real[k] - n) / (n - <span class="n">1</span>)) / RI
+print(<span class="s">"weights:"</span>, w.round(<span class="n">3</span>), <span class="s">"CR ="</span>, round(CR, <span class="n">3</span>))      <span class="c"># CR must be &lt; 0.10</span>
+
+<span class="c"># 2) Rescale factors to 0–1 (benefit vs cost criteria)</span>
+<span class="k">def</span> <span class="f">read</span>(p): <span class="k">return</span> rasterio.open(p).read(<span class="n">1</span>).astype(<span class="s">"float32"</span>)
+<span class="k">def</span> <span class="f">benefit</span>(a): <span class="k">return</span> (a - np.nanmin(a)) / (np.nanmax(a) - np.nanmin(a))
+<span class="k">def</span> <span class="f">cost</span>(a):    <span class="k">return</span> <span class="n">1</span> - benefit(a)
+
+F = np.stack([benefit(read(<span class="s">"ghi.tif"</span>)), cost(read(<span class="s">"slope.tif"</span>)), cost(read(<span class="s">"dist_grid.tif"</span>)),
+              cost(read(<span class="s">"dist_road.tif"</span>)), read(<span class="s">"landcover_score.tif"</span>)])   <span class="c"># all aligned rasters</span>
+C = read(<span class="s">"constraints_mask.tif"</span>)                                   <span class="c"># 1 = allowed, 0 = excluded</span>
+
+S = np.tensordot(w, F, axes=<span class="n">1</span>) * C                                 <span class="c"># weighted linear combination</span>
+classes = np.digitize(S, [<span class="n">0.2</span>, <span class="n">0.4</span>, <span class="n">0.6</span>, <span class="n">0.8</span>]) * (C &gt; <span class="n">0</span>)        <span class="c"># 0 = excluded, 1..4 suitability</span>
+
+prof = rasterio.open(<span class="s">"ghi.tif"</span>).profile | {<span class="s">"dtype"</span>: <span class="s">"float32"</span>, <span class="s">"count"</span>: <span class="n">1</span>}
+<span class="k">with</span> rasterio.open(<span class="s">"suitability.tif"</span>, <span class="s">"w"</span>, **prof) <span class="k">as</span> dst: dst.write(S, <span class="n">1</span>)</pre></div>
+
+    <h2 id="research"><span class="num">07</span>What does recent research reveal?</h2>
+    <ul>
+      <li><strong>The planning–practice gap:</strong> Maad and colleagues (2026) applied a framework built entirely on remote-sensing indicators in Portugal and found that only 19% of land was suitable, and that <strong>more than 50% of existing and planned plants sit inside constrained areas</strong> even in moderate scenarios<sup><a href="#r3">[3]</a></sup>.</li>
+      <li><strong>A repeatable approach:</strong> The Ikorodu study combined environmental, technical, economic and social factors and offered a transferable framework for policy makers<sup><a href="#r4">[4]</a></sup>.</li>
+      <li><strong>Converging methods:</strong> Comparing weighted overlay with AHP showed similar site choices and acceptance of both methods<sup><a href="#r5">[5]</a></sup>.</li>
+      <li><strong>The next trend — MCDM + machine learning:</strong> A systematic review of 189 studies (2015–2025) found a clear shift towards hybrid frameworks that combine AHP's transparency with the predictive power of machine learning<sup><a href="#r6">[6]</a></sup>.</li>
+      <li><strong>Saudi applications:</strong> A GIS-AHP framework was used early on to select PV sites in the Kingdom<sup><a href="#r10">[10]</a></sup>, and it can be updated today with more accurate dust, temperature and grid data.</li>
+    </ul>
+
+    <h2 id="local"><span class="num">08</span>Considerations specific to desert environments</h2>
+    <div class="compare">
+      <div class="cmp"><h5>Dust and soiling</h5><p>Dust accumulation noticeably reduces output; add a factor for dust-storm frequency or proximity to dust sources, and cleaning cost.</p></div>
+      <div class="cmp"><h5>Heat</h5><p>PV cell efficiency falls as cell temperature rises; higher irradiance does not always mean higher output.</p></div>
+      <div class="cmp"><h5>Water</h5><p>Cleaning panels needs water; proximity to non-potable water sources is an operational advantage.</p></div>
+      <div class="cmp"><h5>Dunes and flash floods</h5><p>Exclude moving dunes and wadi channels; use flood-susceptibility maps as a constraint.</p></div>
+    </div>
+
+    <h2 id="faq"><span class="num">09</span>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is the difference between a constraint and a factor?</summary><p>A constraint is a binary criterion that excludes an area entirely (such as protected areas or steep slopes), while a factor is a continuous criterion that is standardised and weighted to contribute to suitability (such as irradiance or distance from the grid). Some criteria play both roles: slope above a certain limit is a constraint, and below it a factor.</p></details>
+      <details><summary>What do I do if the consistency ratio exceeds 0.1?</summary><p>Review the most contradictory pairwise comparisons (for example A over B, B over C, but C over A) and reassess them with the experts; do not adopt the weights until the ratio falls below 0.1.</p></details>
+      <details><summary>Is AHP too subjective?</summary><p>It does carry expert subjectivity, so the source of each comparison is documented and a sensitivity analysis is run. Alternatives include objective methods such as entropy weighting, and hybrid frameworks with machine learning.</p></details>
+      <details><summary>Is this analysis enough for an investment decision?</summary><p>No. GIS-MCDA is an initial screening stage that identifies candidate sites, followed by a detailed assessment: a feasibility study, on-site irradiance measurements, a grid-connection study, an environmental impact assessment, a field survey and land ownership.</p></details>
+    </div>
+
+    <h2 id="refs"><span class="num">10</span>References</h2>
+    <ol class="refs">
+      <li id="r1">Saaty, T. L. (1977). A scaling method for priorities in hierarchical structures. <i>Journal of Mathematical Psychology</i>, 15(3), 234–281. <a href="https://doi.org/10.1016/0022-2496(77)90033-5" target="_blank" rel="noopener">doi:10.1016/0022-2496(77)90033-5</a></li>
+      <li id="r2">Malczewski, J. (2006). GIS-based multicriteria decision analysis: a survey of the literature. <i>International Journal of Geographical Information Science</i>, 20(7), 703–726. <a href="https://doi.org/10.1080/13658810600661508" target="_blank" rel="noopener">doi:10.1080/13658810600661508</a></li>
+      <li id="r3">Maad, N., et al. (2026). GIS-based suitability mapping for photovoltaic farms: an AHP-based multi-criteria decision system using remote sensing-driven indicators. <i>Proc. SPIE — Earth Resources and Environmental Remote Sensing/GIS Applications XVII</i>. <a href="https://consensus.app/papers/details/w:43c059c9-6df4-41c5-a2d1-f73a68dc19c2/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r4">Onuoha, H., et al. (2025). Integrating GIS and AHP for Photovoltaic Farm Site Selection: A Case Study of Ikorodu, Nigeria. <i>Processes</i>. <a href="https://consensus.app/papers/details/w:64d32bf1-8cb1-43a9-92c2-74d3acdfebfc/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r5">Tuan Mohd Nor, T. N. A., et al. (2025). Assessment of GIS-Based Multi-Criteria Decision Making (MCDM) Techniques for Solar PV Power Plant Site Suitability. <i>IOP Conference Series: Earth and Environmental Science</i>. <a href="https://consensus.app/papers/details/w:a851d0a1-3695-4084-8a0c-c4eb9c787451/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r6">Upadhyay, D., et al. (2026). Machine learning assisted multi-criteria decision-making approaches for site selection: A systematic review. <i>MethodsX</i>. <a href="https://consensus.app/papers/details/w:d1c70e53-fa40-4c8e-b63a-c011a35a9e75/" target="_blank" rel="noopener">Link</a></li>
+      <li id="r7">World Bank &amp; Solargis. Global Solar Atlas. <a href="https://globalsolaratlas.info/" target="_blank" rel="noopener">globalsolaratlas.info</a></li>
+      <li id="r8">DTU Wind Energy &amp; World Bank. Global Wind Atlas. <a href="https://globalwindatlas.info/" target="_blank" rel="noopener">globalwindatlas.info</a></li>
+      <li id="r9">Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo. <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">doi:10.5281/zenodo.7254221</a></li>
+      <li id="r10">Al Garni, H. Z., &amp; Awasthi, A. (2017). Solar PV power plant site selection using a GIS-AHP based approach with application in Saudi Arabia. <i>Applied Energy</i>, 206. <a href="https://scholar.google.com/scholar?q=Solar+PV+power+plant+site+selection+using+a+GIS-AHP+based+approach+with+application+in+Saudi+Arabia" target="_blank" rel="noopener">Google Scholar</a></li>
+    </ol>
+
+    <div class="cite">
+      <h4>Cite this article</h4>
+      <div class="txt" id="cite-txt">Bani Younes, B. (2026). Solar and wind site selection with GIS and AHP: a methodological guide with a worked example [in Arabic]. GeoAI Lab. https://bahabaniyounes.github.io/article-gis-renewable-energy-site-selection.html</div>
+      <button class="mini" data-copy="#cite-txt" data-msg="Citation copied ✓"><svg class="ic ic-sm"><use href="#i-copy"/></svg>Copy citation</button>
+    </div>
+    <div class="author">
+      <div class="av">BB</div>
+      <div><h4>Baha Aldeen Bani Younes</h4><small>MEng · GIS, GeoAI &amp; Remote Sensing</small>
+        <p>I deliver multi-criteria site-selection studies for energy and infrastructure projects, with full documentation of weights, assumptions and sensitivity analysis.</p>
+        <a href="index.html#contact" class="btn btn-p btn-sm">Request a site-selection study</a></div>
+    </div>
+  </article>
+  <aside class="aside aside-r">
+    <div class="box"><h6>Share the article</h6><div class="share">
+      <button data-share aria-label="Share"><svg class="ic ic-sm"><use href="#i-share"/></svg></button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbahabaniyounes.github.io%2Farticle-gis-renewable-energy-site-selection.html" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a>
+      <button data-copy="url" data-msg="Link copied ✓" aria-label="Copy link"><svg class="ic ic-sm"><use href="#i-link"/></svg></button>
+      <button data-print aria-label="Print"><svg class="ic ic-sm"><use href="#i-print"/></svg></button></div></div>
+    <div class="box"><h6>Methodology card</h6><div class="kf"><div><span>Framework</span><b>GIS-MCDA</b></div><div><span>Weights</span><b>AHP (Saaty)</b></div><div><span>Consistency</span><b>CR &lt; 0.10</b></div><div><span>Aggregation</span><b>Weighted Linear Comb.</b></div><div><span>Validation</span><b>Sensitivity (OAT)</b></div><div><span>Data</span><b>GSA · GWA · DEM</b></div></div></div>
+    <div class="box"><h6>In the research database</h6><a href="research.html" class="link-arrow" style="font-size:13px">Recent renewable-energy studies <svg class="ic ic-sm"><use href="#i-arrow"/></svg></a></div>
+  </aside>
+</div>
+
+<section class="rel">
+  <div class="wrap">
+    <div class="split"><div class="sh" style="margin:0"><div class="eyebrow">Keep reading</div><h2 style="font-size:28px">Related articles</h2></div><a href="blog.html" class="btn btn-g btn-sm">All articles</a></div>
+    <div class="cards"><a class="card" href="article-gis-business-intelligence.html"><div class="card-img"><img src="../assets/img/riyadh-saudi-arabia-s-capital-and-largest-city-i-960.webp" alt="Riyadh from the International Space Station — road network and urban fabric" loading="lazy" decoding="async"><span class="card-cat">Location & business intelligence</span></div><div class="card-b"><h3>GIS in business intelligence and location decisions</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-sentinel2-urban-change.html"><div class="card-img"><img src="../assets/img/earth-from-space-riyadh-saudi-arabia-esa502576-900.webp" alt="Riyadh captured by Sentinel-2 — Copernicus programme" loading="lazy" decoding="async"><span class="card-cat">Urban change</span></div><div class="card-b"><h3>Monitoring urban expansion with Sentinel-2</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a><a class="card" href="article-ai-disaster-risk-prediction.html"><div class="card-img"><img src="../assets/img/02-landslides-cedar-river-16-9-ratio-7200x4050-p-960.webp" alt="Shaded LiDAR elevation model revealing old landslide scars along the Cedar River, Washington" loading="lazy" decoding="async"><span class="card-cat">Hazards & disasters</span></div><div class="card-b"><h3>Landslide susceptibility with AI and LiDAR</h3><span class="link-arrow">Read <svg class="ic ic-sm"><use href="#i-arrow"/></svg></span></div></a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div><a class="brand" href="index.html"><span class="brand-mk">BB</span><span class="brand-tx"><b>Baha Aldeen Eyad Bani Younes</b><small>GeoAI Lab</small></span></a><p>GIS, remote sensing and geospatial AI — turning earth observation data into documented knowledge and actionable decisions.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/baha-aldeen-baniyounes-meng-a08475223" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-sm"><use href="#i-in"/></svg></a><a href="mailto:bahaaldeeneyad@gmail.com" aria-label="Email"><svg class="ic ic-sm"><use href="#i-mail"/></svg></a></div></div>
+      <div class="ftr-l"><h5>Site</h5><a href="services.html">Services</a><a href="work.html">Work</a><a href="blog.html">Articles</a><a href="about.html">About</a><a href="quote.html">Request a quote</a><a href="researchers.html">For researchers</a><a href="index.html#contact">Contact</a></div>
+      <div class="ftr-l"><h5>Knowledge</h5><a href="research.html">Research database</a><a href="arcgis-tools.html">ArcGIS Pro library</a><a href="geoai.html">GeoAI hub</a><a href="glossary.html">Glossary</a><a href="learn.html">Learning paths</a><a href="tools.html">Interactive tools</a><a href="coordinates.html">Coordinate converter</a><a href="data-sources.html">Free data sources</a><a href="library.html">Library</a><a href="courses.html">University courses</a><a href="software.html">Software</a><a href="maps.html">Interactive maps</a><a href="resources.html">Resources</a></div>
+      <div><h5>CV</h5><p style="margin:0 0 10px">Up-to-date CV, ready to download.</p><a class="btn btn-g btn-sm" href="../assets/cv/Baha-Aldeen-Baniyounes-CV.pdf" download>Download CV (PDF)</a></div>
+    </div>
+    <div class="ftr-b"><span>© <span data-year>2026</span> Baha Aldeen Bani Younes — All rights reserved</span><span><a href="credits.html" style="text-decoration:underline">Image credits</a> · <span class="mono">GeoAI Lab</span></span></div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+<script src="../assets/js/config.js?v=5.0"></script>
+<script src="../assets/js/site.js?v=5.0"></script>
+<script src="../assets/js/site-content.js?v=5.0"></script>
+<script src="../assets/js/integrations.js?v=5.0"></script>
+
+</body>
+</html>
