@@ -16,5 +16,5 @@ window.BB_CONFIG = {
   /* إحصاءات الزوار عبر GoatCounter (مجاني، بلا ملفات تعريف ارتباط)
      مثال: 'https://your-site.goatcounter.com/count'
      فارغ = لا توجد إحصاءات */
-  analytics: ''
+  analytics: 'https://bahabaniyounes.goatcounter.com/count'
 };
