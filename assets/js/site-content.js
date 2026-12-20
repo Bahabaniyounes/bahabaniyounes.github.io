@@ -6,6 +6,6 @@ window.BB_CONTENT = {
   "_pwHash": "6b22d199a3afd1817a4e9ba3a31fce3049aec140305bd59cadaeb237b99f6c79",
   "_fbUrl": "",
   "fields": {
-    "brand_name": "بهاء الدين اياد بني يونس"
+    "brand_name": "بهاء الدين بني يونس"
   }
 };
