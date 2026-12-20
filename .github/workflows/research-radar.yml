@@ -1,0 +1,69 @@
+name: Research radar
+
+# Weekly: find new GeoAI / GIS / remote-sensing papers on OpenAlex.
+# - With the ANTHROPIC_API_KEY secret: Claude writes Arabic summaries and the
+#   papers are proposed as a pull request against research-data.js.
+# - Without it: the candidate list is posted as an issue for manual review.
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # Mondays 05:00 UTC
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "Maximum papers to add"
+        default: "6"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: research-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Anthropic SDK
+        if: env.HAS_KEY == 'true'
+        run: pip install --quiet anthropic
+
+      - name: Find and summarise new papers
+        id: radar
+        run: python .github/scripts/research_radar.py . "$RUNNER_TEMP/radar-digest.md"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_MAX_NEW: ${{ github.event.inputs.max_new || '6' }}
+
+      - name: Open a pull request with the new papers
+        if: steps.radar.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: research-radar
+          delete-branch: true
+          commit-message: "Research radar: add ${{ steps.radar.outputs.count }} paper(s)"
+          title: "Research radar: ${{ steps.radar.outputs.count }} new paper(s)"
+          body-path: ${{ runner.temp }}/radar-digest.md
+          labels: research-radar
+
+      - name: Post candidates as an issue (no API key)
+        if: steps.radar.outputs.issue == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create research-radar --color 0E8A16 --force >/dev/null 2>&1 || true
+          gh issue create \
+            --title "Research radar candidates — $(date -u +%Y-%m-%d)" \
+            --body-file "$RUNNER_TEMP/radar-digest.md" \
+            --label research-radar

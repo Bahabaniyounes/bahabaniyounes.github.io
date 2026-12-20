@@ -138,7 +138,8 @@
         var a=chk('name',form.name.value.trim().length>=2),b=chk('email',re.test(form.email.value.trim())),c=chk('message',form.message.value.trim().length>=10);
         if(!(a&&b&&c)){var first=form.querySelector('.fld.bad input,.fld.bad textarea');if(first)first.focus();return}
         btn.disabled=true;var lbl=btn.innerHTML;btn.textContent=T('جارٍ الإرسال…','Sending…');
-        fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(function(r){
+        var fd=new FormData(form);if(window.BB_lead)window.BB_lead(fd,'contact');
+        fetch(form.action,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){
           if(r.ok){st.className='f-status ok';var fn=form.name.value.trim().split(' ')[0].replace(/[<>&"]/g,'');st.innerHTML=T('✓ وصلت رسالتك بنجاح، شكرًا '+fn+'! سأرد عليك خلال 24–48 ساعة عمل. للأمور العاجلة: <a href="https://wa.me/966562495853" target="_blank" rel="noopener">راسلني على واتساب</a>.','✓ Message received — thank you, '+fn+'! I usually reply within 24–48 working hours. For anything urgent: <a href="https://wa.me/966562495853" target="_blank" rel="noopener">WhatsApp</a>.');form.reset()}
           else{st.className='f-status no';st.innerHTML=T('تعذّر الإرسال عبر النموذج (خطأ '+r.status+'). <a href="'+mailto()+'">أرسلها عبر البريد مباشرة ←</a>','The form could not be sent (error '+r.status+'). <a href="'+mailto()+'">Send it by email instead →</a>')}
         }).catch(function(){st.className='f-status no';st.innerHTML=T('تعذّر الاتصال بخادم الاستقبال. <a href="'+mailto()+'">أرسلها عبر البريد مباشرة ←</a>','Could not reach the form server. <a href="'+mailto()+'">Send it by email instead →</a>')})

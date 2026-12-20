@@ -94,6 +94,7 @@
     fd.append('timeline',vals('timeline').join(''));fd.append('preferred_contact',vals('contact_pref').join(''));
     fd.append('message',form.goal.value.trim());fd.append('language',EN?'en':'ar');fd.append('_gotcha',form._gotcha.value);
     send.disabled=true;var lbl=send.textContent;send.textContent=T('جارٍ الإرسال…','Sending…');
+    if(window.BB_lead)window.BB_lead(fd,'quote');
     fetch(ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){
       if(!r.ok)throw 0;
       var fn=esc(form.name.value.trim().split(' ')[0]);

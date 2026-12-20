@@ -16,5 +16,11 @@ window.BB_CONFIG = {
   /* إحصاءات الزوار عبر GoatCounter (مجاني، بلا ملفات تعريف ارتباط)
      مثال: 'https://your-site.goatcounter.com/count'
      فارغ = لا توجد إحصاءات */
-  analytics: 'https://bahabaniyounes.goatcounter.com/count'
+  analytics: 'https://bahabaniyounes.goatcounter.com/count',
+
+  /* نسخة من كل طلب إلى Google Sheet مع إشعار ورد تلقائي (Google Apps Script)
+     مثال: 'https://script.google.com/macros/s/XXXX/exec'
+     طريقة الإعداد في .github/leads/README.md
+     فارغ = الطلبات تصل عبر Formspree فقط كما هو الآن */
+  leads: ''
 };
