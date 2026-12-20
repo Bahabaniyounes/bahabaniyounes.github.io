@@ -1731,3 +1731,23 @@ html.sx-open{overflow:hidden}
 .enc-card h3{font:600 18px/1.4 var(--ff-d);margin:0 0 6px}
 .enc-card p{font-size:14px;color:var(--ink-soft);margin:0}
 @media (max-width:640px){.bk-grid{grid-template-columns:minmax(0,1fr)}.cs-c{padding:0 14px}}
+/* About: career narrative + timeline */
+.story p{color:var(--ink-soft);font-size:16.5px;line-height:1.95;margin-bottom:14px}
+.story .story-lead{font-size:19px;line-height:1.85;color:var(--ink);font-weight:500}
+.story strong{color:var(--ink);font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.proof div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.proof b{display:block;font:700 21px var(--ff-d);color:var(--teal);margin-bottom:2px}
+.proof small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.55}
+@media(max-width:720px){.proof{grid-template-columns:1fr 1fr}}
+.tl{position:relative;max-width:860px;margin:0 auto;padding-inline-start:28px;border-inline-start:2px solid var(--line)}
+.tl-i{position:relative;padding:0 0 30px}
+.tl-i:last-child{padding-bottom:0}
+.tl-i::before{content:"";position:absolute;inset-inline-start:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.tl-i.edu::before{background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+.tl-d{font:600 13.5px var(--ff-d);color:var(--teal)}
+:lang(en) .tl-d{font-family:var(--ff-m);letter-spacing:.02em}
+.tl-i.edu .tl-d{color:var(--gold)}
+.tl-i h3{font:700 18px var(--ff-d);margin:4px 0 2px;color:var(--ink)}
+.tl-o{color:var(--ink);font-weight:500;font-size:15px}
+.tl-i p{color:var(--ink-soft);font-size:15px;line-height:1.85;margin-top:6px}
